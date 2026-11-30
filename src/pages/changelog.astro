@@ -1,0 +1,6 @@
+---
+import Site from '../layouts/Site.astro';
+import data from '../data/releases.json';
+type Release = {tag:string;url:string;prerelease:boolean;publishedAt:string};
+---
+<Site title="Changelog"><section class="page"><div class="wrap"><h1>Changelog</h1><p class="lead">Release notes are maintained with the code on GitHub.</p>{[['Desktop', data.client, 'https://github.com/MJKhaani/Shellumi/releases'], ['Server',data.server,'https://github.com/MJKhaani/Shellumi-Server/releases']].map(([label, entries, link]) => <section><h2>{label}</h2>{(entries as Release[]).map(r => <p><a href={r.url}>{r.tag}</a> — {r.prerelease ? 'Pre-release' : 'Release'} · {r.publishedAt?.slice(0,10)}</p>)}<p><a href={link as string}>All {label} releases ↗</a></p></section>)}</div></section></Site>

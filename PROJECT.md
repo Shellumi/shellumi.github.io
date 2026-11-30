@@ -1,0 +1,16 @@
+# Shellumi official website
+
+## Goal
+Free, static product website and searchable documentation for the MIT-licensed Shellumi client and optional Shellumi Server.
+
+## Architecture
+Astro with Starlight, responsive custom CSS, GitHub Pages, GitHub Actions and build-time release metadata from public GitHub APIs. No paid hosting, runtime backend or database. Existing source repositories stay at MJKhaani. English is the initial language.
+
+## Scope
+Landing page, downloads, server overview, changelog, documentation, security/privacy, contribution links, roadmap link and source links. Use real upstream logo and screenshot. Clearly mark alpha software and verification limits.
+
+## Acceptance
+Successful dependency install, static build and route smoke tests; responsive and keyboard-accessible UI in both themes; correct release URLs and pre-release labels; no fake release metadata or secrets; GitHub Pages deployment confirmed by live URL. Keep the site usable if the GitHub release API fails.
+
+## Follow-ups
+Commit a reproducible npm lockfile; validate live deployment; add browser automation, complete docs import with attribution and versioning, local copies of upstream approved brand assets, accessibility audit, broader platform screenshot coverage and release-triggered dispatch if requested.
