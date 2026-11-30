@@ -1,5 +1,6 @@
 ---
 import Site from '../layouts/Site.astro';
+import AnimatedHero from '../components/AnimatedHero.astro';
 const features = [
 ['01 / Terminal','One workspace for SSH','GPU-accelerated terminal, reusable snippets, split panes, session recording and SSH tunnels.'],
 ['02 / Files','Move files with SFTP','Dual-pane browsing, local and remote transfers, permissions and remote text editing.'],
@@ -10,14 +11,12 @@ const features = [
 ];
 ---
 <Site title="Your infrastructure. One workspace.">
-<section class="hero"><div class="wrap"><span class="eyebrow">Open source · MIT licensed · Built in Rust</span>
+<AnimatedHero><span class="eyebrow">Open source · MIT licensed · Built in Rust</span>
 <h1>Your infrastructure.<br/><span class="accent">One workspace.</span></h1>
 <p class="lead">Manage remote connections, terminals, files and encrypted vaults without a mandatory cloud account or subscription.</p>
 <div class="actions"><a class="btn primary" href="/download/">Download Shellumi</a><a class="btn" href="https://github.com/MJKhaani/Shellumi">View source on GitHub ↗</a></div>
 <p class="meta">macOS · Linux · Windows builds • Alpha software</p>
-<figure class="shot"><img src="https://raw.githubusercontent.com/MJKhaani/Shellumi/main/resources/screenshots/shellumi-macos.png" alt="Shellumi macOS application showing host inventory and vault navigation" fetchpriority="high" /></figure>
-<p class="meta">Actual application screenshot from the Shellumi repository.</p>
-</div></section>
+</AnimatedHero>
 <section class="section" id="features"><div class="wrap"><span class="eyebrow">Made for engineers</span><h2>Everything in reach.</h2><p>One local-first workspace for infrastructure operations, from terminal sessions to remote desktops.</p><div class="grid">{features.map(([tag,title,body]) => <article class="card"><span class="tag">{tag}</span><h3>{title}</h3><p>{body}</p></article>)}</div><div class="notice">Shellumi is in alpha. Builds are available for multiple platforms, but native interactive acceptance testing and selected remote desktop, onboarding and sync flows remain incomplete. <a href="https://github.com/MJKhaani/Shellumi/blob/main/docs/qa/verification-status.md">Read verification status</a>.</div></div></section>
 <section class="section alt"><div class="wrap"><span class="eyebrow">Your data, your choice</span><h2>Three ways to work.</h2><div class="grid"><article class="card"><h3>Local only</h3><p>No account or server needed for local workspace management.</p></article><article class="card"><h3>Personal sync</h3><p>Optional encrypted Google Drive synchronization, under development and validation.</p></article><article class="card"><h3>Self-hosted teams</h3><p>Run your own sync and collaboration server. <a href="/server/">Explore Shellumi Server</a>.</p></article></div></div></section>
 <section class="section"><div class="wrap"><h2>Built in the open.</h2><p>Inspect the code, report problems and help shape a free alternative to proprietary infrastructure managers.</p><div class="actions"><a class="btn primary" href="/docs/">Read the docs</a><a class="btn" href="https://github.com/MJKhaani/Shellumi/issues">Join development ↗</a></div></div></section>

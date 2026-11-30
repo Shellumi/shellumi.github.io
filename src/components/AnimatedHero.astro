@@ -1,0 +1,50 @@
+---
+import MatrixBackground from './MatrixBackground.astro';
+import VaultGateway from './VaultGateway.astro';
+import '../styles/hero-motion.css';
+---
+<section class="hero hero-motion" data-motion="off" id="animated-hero">
+  <MatrixBackground />
+  <div class="wrap">
+    <slot />
+    <div class="hero-visuals">
+      <figure class="shot"><img src="https://raw.githubusercontent.com/MJKhaani/Shellumi/main/resources/screenshots/shellumi-macos.png" alt="Shellumi macOS application showing host inventory and vault navigation" fetchpriority="high" /><figcaption><strong>The Shellumi desktop workspace</strong><span>Actual application screenshot from the Shellumi repository.</span></figcaption></figure>
+      <VaultGateway />
+    </div>
+    <div class="motion-controls"><button type="button" class="motion-toggle" aria-pressed="false" hidden>Pause animations</button></div>
+  </div>
+</section>
+<script>
+const hero = document.querySelector<HTMLElement>('#animated-hero');
+if (hero) {
+  const toggle = hero.querySelector<HTMLButtonElement>('.motion-toggle');
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let userPaused = false;
+  function syncMotion() {
+    if (!hero) return;
+    const reduced = preference.matches;
+    hero.dataset.motion = !reduced && !userPaused && !document.hidden ? 'on' : 'off';
+    if (toggle) {
+      toggle.hidden = false;
+      toggle.disabled = reduced;
+      toggle.setAttribute('aria-pressed', String(reduced || userPaused));
+      toggle.textContent = reduced ? 'Motion off · system preference' : userPaused ? 'Resume animations' : 'Pause animations';
+    }
+  }
+  toggle?.addEventListener('click', () => { userPaused = !userPaused; syncMotion(); });
+  preference.addEventListener('change', syncMotion);
+  document.addEventListener('visibilitychange', syncMotion);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        (entry.target as HTMLElement).dataset.inView = String(entry.isIntersecting);
+      }
+    }, { threshold: 0 });
+    hero.querySelectorAll<HTMLElement>('[data-motion-region]').forEach(region => {
+      region.dataset.inView = 'false';
+      observer.observe(region);
+    });
+  }
+  syncMotion();
+}
+</script>

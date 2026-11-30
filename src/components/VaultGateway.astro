@@ -1,0 +1,56 @@
+---
+const vaults = [
+  { x: 95, title: 'Work vault', subtitle: 'Organization A', color: 'work', servers: ['Web server','Database'] },
+  { x: 270, title: 'Lab vault', subtitle: 'Organization B', color: 'lab', servers: ['Linux host','Windows host'] },
+  { x: 445, title: 'Personal vault', subtitle: 'Private workspace', color: 'personal', servers: ['Home NAS','VPS'] },
+];
+const logo = 'https://raw.githubusercontent.com/MJKhaani/Shellumi/main/resources/icon_pack/icons/64/regular/shellumi_logo.png';
+---
+<figure class="gateway-shot" data-motion-region>
+  <div class="gateway-heading"><span class="gateway-kicker"><span class="gateway-dot"></span> WORKSPACE TOPOLOGY</span><span class="gateway-demo">ILLUSTRATIVE</span></div>
+  <div class="gateway-scroll" tabindex="0" role="region" aria-label="Vault topology diagram"><svg class="gateway-diagram" viewBox="0 0 540 374" role="img" aria-labelledby="gateway-title gateway-description" xmlns="http://www.w3.org/2000/svg">
+    <title id="gateway-title">Shellumi: one client, three isolated vaults, six remote hosts</title>
+    <desc id="gateway-description">The desktop client provides a unified interface for separately protected work, lab and personal vaults. Each vault contains its own host profiles. Animated paths illustrate selecting connections, not live network traffic or a proxy server.</desc>
+    <defs>
+      <pattern id="gateway-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="currentColor" opacity=".14"/></pattern>
+      <symbol id="gateway-lock" viewBox="0 0 20 20"><rect x="4.5" y="8.5" width="11" height="8" rx="2"/><path d="M7 8.5V6a3 3 0 0 1 6 0v2.5M10 12v1.5"/></symbol>
+      <symbol id="gateway-server" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="6" rx="1.7"/><rect x="3" y="11" width="14" height="6" rx="1.7"/><path d="M6 6h.1M6 14h.1M10 6h4M10 14h4"/></symbol>
+    </defs>
+    <rect x="2" y="2" width="536" height="370" rx="13" class="gateway-backdrop"/>
+    <rect x="2" y="2" width="536" height="370" rx="13" fill="url(#gateway-grid)" class="gateway-grid"/>
+    <text x="270" y="24" class="gateway-label" text-anchor="middle">ONE DESKTOP CLIENT</text>
+    {vaults.map((vault, i) => {
+      const path = `M270 92 V109 Q270 120 ${(270+vault.x)/2} 120 H${vault.x} V155`;
+      return (
+        <g class={`gateway-route ${vault.color}`} style={`--route-delay:${-i*1.65}s`}>
+          <path d={path} class="gateway-wire"/>
+          <path d={path} class="gateway-flow" pathLength="100"/>
+          <path d={`M${vault.x} 215 V247`} class="gateway-wire"/>
+          <path d={`M${vault.x} 215 V247`} class="gateway-flow gateway-flow-secondary" pathLength="100"/>
+          <path d={`M${vault.x} 230 H${vault.x-82} V324 H${vault.x-72}`} class="gateway-wire"/>
+          <path d={`M${vault.x} 230 H${vault.x-82} V324 H${vault.x-72}`} class="gateway-flow gateway-flow-tertiary" pathLength="100"/>
+          <circle cx={vault.x} cy="144" r="2.5" class="gateway-port"/>
+          <rect x={vault.x-78} y="155" width="156" height="60" rx="10" class="gateway-vault"/>
+          <use href="#gateway-lock" x={vault.x-65} y="168" width="20" height="20" class="gateway-icon"/>
+          <text x={vault.x-38} y="177" class="gateway-node-title">{vault.title}</text>
+          <text x={vault.x-38} y="193" class="gateway-node-subtitle">{vault.subtitle}</text>
+          {vault.servers.map((server,j) => (
+            <g>
+              <rect x={vault.x-72} y={247+j*56} width="144" height="42" rx="8" class="gateway-host"/>
+              <use href="#gateway-server" x={vault.x-61} y={258+j*56} width="19" height="19" class="gateway-icon"/>
+              <text x={vault.x-34} y={272+j*56} class="gateway-host-label">{server}</text>
+              <circle cx={vault.x+59} cy={268+j*56} r="2.5" class="gateway-port"/>
+            </g>
+          ))}
+        </g>
+      );
+    })}
+    <rect x="183" y="38" width="174" height="54" rx="12" class="gateway-root"/>
+    <image href={logo} x="194" y="49" width="32" height="32"/>
+    <text x="236" y="61" class="gateway-root-title">Shellumi</text>
+    <text x="236" y="76" class="gateway-node-subtitle">Unified workspace</text>
+    <text x="270" y="363" class="gateway-label" text-anchor="middle">SEPARATE VAULTS · INDEPENDENT HOST PROFILES</text>
+  </svg></div>
+  <p class="gateway-scroll-hint">Scroll horizontally to explore the diagram.</p>
+  <figcaption><strong>One workspace. Multiple vaults.</strong><span>Switch between independently protected vaults to reach different infrastructure. Connections shown are conceptual, not live telemetry.</span></figcaption>
+</figure>

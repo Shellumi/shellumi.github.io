@@ -1,0 +1,21 @@
+---
+const streams = [
+  [3, 23, -12, '01A7F0λ10⌘0011'],
+  [9, 31, -19, '1010∷C001B1010'],
+  [15, 26, -4, 'F01λ00110110A'],
+  [22, 35, -21, '00110D∷100101'],
+  [30, 29, -17, '1100A101λ0100'],
+  [70, 32, -9, '0F10110∷00101'],
+  [78, 26, -18, '1001λB0011010'],
+  [85, 35, -24, '00110A⌘101100'],
+  [91, 29, -7, '10C0011∷01010'],
+  [97, 24, -15, '0101F1010λ001']
+];
+---
+<div class="matrix-field" data-motion-region aria-hidden="true">
+  {streams.map(([left, duration, delay, glyphs]) => (
+    <div class="matrix-column" style={`--x:${left}%;--duration:${duration}s;--delay:${delay}s`}>
+      <div class="matrix-stream"><span>{glyphs}</span><span>{glyphs}</span></div>
+    </div>
+  ))}
+</div>

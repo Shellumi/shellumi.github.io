@@ -14,3 +14,6 @@ Successful dependency install, static build and route smoke tests; responsive an
 
 ## Follow-ups
 Commit a reproducible npm lockfile; validate live deployment; add browser automation, complete docs import with attribution and versioning, local copies of upstream approved brand assets, accessibility audit, broader platform screenshot coverage and release-triggered dispatch if requested.
+
+## Landing-page motion
+Use a sparse, edge-weighted Matrix-inspired background and an illustrative animated diagram showing the client, isolated vaults and their host profiles alongside the actual screenshot. No animation framework, canvas loop, telemetry or implication of network proxying. Respect system reduced motion, provide a pause control, suspend offscreen/hidden motion, and stack panels on small screens.

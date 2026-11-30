@@ -3,3 +3,8 @@
 - Initial scaffold: product landing page, downloads, changelog, server page, Starlight documentation, custom CSS, theme switching, upstream assets, release metadata script, static smoke test and deployment workflow proposed.
 - Source: client and server README files and their linked docs. Native verification limitations explicitly surfaced.
 - Verification: npm registry cannot be accessed from the current authoring environment. No local dependency installation, production build or browser test has been executed. CI and live deployment must be checked before marking complete.
+
+## 2026-11-30 — Landing-page motion
+- Baseline CI and Pages deployment succeeded for ed91336 (run 46405856789; nine generated HTML pages, eight required routes verified).
+- Added a sparse CSS glyph background and a responsive, animated SVG topology showing three illustrative vaults and independent host profiles next to the real screenshot. Added manual pause, reduced-motion support, offscreen/hidden-tab suspension, and static build assertions. No new dependencies.
+- New revision: source reviewed; production build and browser motion/layout tests not yet executed in authoring environment. The topology is illustrative, not live monitoring or a proxy. Actual visual performance must be measured in a browser.
