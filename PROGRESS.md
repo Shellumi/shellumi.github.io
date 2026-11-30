@@ -8,3 +8,8 @@
 - Baseline CI and Pages deployment succeeded for ed91336 (run 46405856789; nine generated HTML pages, eight required routes verified).
 - Added a sparse CSS glyph background and a responsive, animated SVG topology showing three illustrative vaults and independent host profiles next to the real screenshot. Added manual pause, reduced-motion support, offscreen/hidden-tab suspension, and static build assertions. No new dependencies.
 - New revision: source reviewed; production build and browser motion/layout tests not yet executed in authoring environment. The topology is illustrative, not live monitoring or a proxy. Actual visual performance must be measured in a browser.
+
+## 2026-11-30 — Full-height Matrix loop and original icon pack
+- Fixed the visible mid-hero reset by animating each trail from fully above the hero to fully below it. Removed the on-page pause button at maintainer request; system reduced motion and automatic offscreen/tab suspension remain.
+- Imported 14 original PNGs byte-for-byte, using the exact 256×256 hover Shellumi logo and 128×128 regular feature/platform icons. Added icons to home, downloads and server cards, and used the local logo in header, favicon, topology and documentation. Asset source and hashes recorded.
+- Added static checks for full travel declaration, absence of pause control, original PNG bytes/dimensions, and local icon references. New revision build and browser visual/performance tests pending.

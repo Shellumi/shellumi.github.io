@@ -13,7 +13,10 @@ Landing page, downloads, server overview, changelog, documentation, security/pri
 Successful dependency install, static build and route smoke tests; responsive and keyboard-accessible UI in both themes; correct release URLs and pre-release labels; no fake release metadata or secrets; GitHub Pages deployment confirmed by live URL. Keep the site usable if the GitHub release API fails.
 
 ## Follow-ups
-Commit a reproducible npm lockfile; validate live deployment; add browser automation, complete docs import with attribution and versioning, local copies of upstream approved brand assets, accessibility audit, broader platform screenshot coverage and release-triggered dispatch if requested.
+Commit a reproducible npm lockfile; validate live deployment; add browser automation, complete docs import with attribution and versioning, accessibility audit, broader platform screenshot coverage and release-triggered dispatch if requested.
 
 ## Landing-page motion
-Use a sparse, edge-weighted Matrix-inspired background and an illustrative animated diagram showing the client, isolated vaults and their host profiles alongside the actual screenshot. No animation framework, canvas loop, telemetry or implication of network proxying. Respect system reduced motion, provide a pause control, suspend offscreen/hidden motion, and stack panels on small screens.
+Use a sparse, edge-weighted Matrix-inspired background and an illustrative animated diagram showing the client, isolated vaults and their host profiles alongside the actual screenshot. No animation framework, canvas loop, telemetry or implication of network proxying. Respect system reduced motion, avoid an on-page pause button, suspend offscreen/hidden motion, and stack panels on small screens.
+
+## Icon assets
+Use original Shellumi icons stored in public/icons, 128px regular for feature and platform cards and the exact 256px hover logo for branding, topology, favicon and documentation. Preserve upstream bytes and record source blob hashes in the manifest. Matrix trails travel the entire hero height plus their own height and reset only outside the clipping region.

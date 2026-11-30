@@ -11,27 +11,17 @@ import '../styles/hero-motion.css';
       <figure class="shot"><img src="https://raw.githubusercontent.com/MJKhaani/Shellumi/main/resources/screenshots/shellumi-macos.png" alt="Shellumi macOS application showing host inventory and vault navigation" fetchpriority="high" /><figcaption><strong>The Shellumi desktop workspace</strong><span>Actual application screenshot from the Shellumi repository.</span></figcaption></figure>
       <VaultGateway />
     </div>
-    <div class="motion-controls"><button type="button" class="motion-toggle" aria-pressed="false" hidden>Pause animations</button></div>
   </div>
 </section>
 <script>
 const hero = document.querySelector<HTMLElement>('#animated-hero');
 if (hero) {
-  const toggle = hero.querySelector<HTMLButtonElement>('.motion-toggle');
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let userPaused = false;
   function syncMotion() {
     if (!hero) return;
     const reduced = preference.matches;
-    hero.dataset.motion = !reduced && !userPaused && !document.hidden ? 'on' : 'off';
-    if (toggle) {
-      toggle.hidden = false;
-      toggle.disabled = reduced;
-      toggle.setAttribute('aria-pressed', String(reduced || userPaused));
-      toggle.textContent = reduced ? 'Motion off · system preference' : userPaused ? 'Resume animations' : 'Pause animations';
-    }
+    hero.dataset.motion = !reduced && !document.hidden ? 'on' : 'off';
   }
-  toggle?.addEventListener('click', () => { userPaused = !userPaused; syncMotion(); });
   preference.addEventListener('change', syncMotion);
   document.addEventListener('visibilitychange', syncMotion);
   if ('IntersectionObserver' in window) {

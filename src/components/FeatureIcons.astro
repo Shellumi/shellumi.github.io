@@ -1,0 +1,7 @@
+---
+interface Props { names: string[] }
+const { names } = Astro.props;
+---
+<div class:list={['feature-icons', { 'feature-icons-pair': names.length > 1 }]} aria-hidden="true">
+  {names.map(name => <img src={`/icons/${name}.png`} width="64" height="64" alt="" loading="lazy" decoding="async" />)}
+</div>

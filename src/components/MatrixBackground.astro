@@ -1,5 +1,5 @@
 ---
-const streams = [
+const streams: [number, number, number, string][] = [
   [3, 23, -12, '01A7F0λ10⌘0011'],
   [9, 31, -19, '1010∷C001B1010'],
   [15, 26, -4, 'F01λ00110110A'],
@@ -14,8 +14,8 @@ const streams = [
 ---
 <div class="matrix-field" data-motion-region aria-hidden="true">
   {streams.map(([left, duration, delay, glyphs]) => (
-    <div class="matrix-column" style={`--x:${left}%;--duration:${duration}s;--delay:${delay}s`}>
-      <div class="matrix-stream"><span>{glyphs}</span><span>{glyphs}</span></div>
+    <div class="matrix-column" style={`--x:${left}%;--duration:${duration}s;--delay:${delay}s;--trail-height:${Array.from(glyphs).length * 18}px`}>
+      <div class="matrix-stream"><div class="matrix-trail">{Array.from(glyphs).map((glyph) => <span>{glyph}</span>)}</div></div>
     </div>
   ))}
 </div>

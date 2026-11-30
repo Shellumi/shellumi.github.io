@@ -11,4 +11,4 @@ These are design goals and documented behaviors, not an independent security aud
 - [Report a vulnerability privately](https://github.com/MJKhaani/Shellumi/blob/main/SECURITY.md)
 
 ## Website privacy
-This static website does not implement accounts, analytics, tracking scripts or contact forms. It stores an optional appearance preference locally. GitHub hosts the website, logo, screenshot and downloads; GitHub may process requests under its own privacy policies. Build-time release metadata requests use public GitHub release information and no visitor credentials.
+This static website does not implement accounts, analytics, tracking scripts or contact forms. It stores an optional appearance preference locally. GitHub hosts the website and downloads; the imported icon pack assets are served locally by the website, and the screenshot is loaded from the upstream GitHub repository; GitHub may process requests under its own privacy policies. Build-time release metadata requests use public GitHub release information and no visitor credentials.

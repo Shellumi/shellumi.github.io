@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 const paths = ['index','download/index','server/index','changelog/index','docs/index','docs/getting-started/index','docs/security/index','docs/contributing/index'];
 for (const path of paths) {
   const html = await readFile(new URL('../dist/' + path + '.html', import.meta.url),'utf8');
@@ -10,11 +11,29 @@ for (const path of paths) {
 console.log('Verified ' + paths.length + ' built pages and their internal directory links.');
 
 const home = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
-for (const marker of ['matrix-field', 'gateway-diagram', 'gateway-title', 'gateway-description', 'Work vault', 'Lab vault', 'Personal vault', 'motion-toggle', 'data-motion="off"', 'ILLUSTRATIVE']) {
+for (const marker of ['matrix-field', 'gateway-diagram', 'gateway-title', 'gateway-description', 'Work vault', 'Lab vault', 'Personal vault', 'matrix-trail', 'feature-icons', 'data-motion="off"', 'ILLUSTRATIVE']) {
   if (!home.includes(marker)) throw Error('Missing accessible hero visual: ' + marker);
 }
 const motionCss = await readFile(new URL('../src/styles/hero-motion.css', import.meta.url), 'utf8');
-for (const marker of ['prefers-reduced-motion:reduce', 'animation-play-state:paused', 'data-in-view="false"', '@keyframes matrix-drift', '@keyframes gateway-packet']) {
+for (const marker of ['prefers-reduced-motion:reduce', 'animation-play-state:paused', 'data-in-view="false"', '@keyframes matrix-drift', 'height:calc(100% + var(--trail-height))', 'translateY(100%)', '@keyframes gateway-packet']) {
   if (!motionCss.includes(marker)) throw Error('Missing motion safeguard: ' + marker);
 }
 console.log('Verified hero topology markup and motion safeguard declarations (static checks, not browser tests).');
+
+if (home.includes('motion-toggle') || home.includes('Pause animations')) throw Error('Unrequested motion control still present');
+const assets = JSON.parse(await readFile(new URL('../public/icons/manifest.json', import.meta.url),'utf8'));
+for (const [name, info] of Object.entries(assets)) {
+  const file = await readFile(new URL('../dist/icons/' + name + '.png', import.meta.url));
+  const expected = name === 'shellumi_logo' ? 256 : 128;
+  if (file.subarray(0,8).toString('hex') !== '89504e470d0a1a0a' || file.readUInt32BE(16) !== expected || file.readUInt32BE(20) !== expected) throw Error('Incorrect PNG dimensions: ' + name);
+  const sha = createHash('sha1').update('blob ' + file.length + '\0').update(file).digest('hex');
+  if (sha !== info.sha) throw Error('Icon differs from upstream: ' + name);
+}
+for (const [page, names] of [['index',['terminal','sftp','rdp','vnc','hosts','vaults','server_sync','local_terminal','google_drive','server']],['download/index',['os_macos','os_linux','os_windows']],['server/index',['server_sync','vaults','server']]]) {
+  const html = await readFile(new URL('../dist/' + page + '.html',import.meta.url),'utf8');
+  for (const name of ['shellumi_logo', ...names]) if (!html.includes('/icons/' + name + '.png')) throw Error('Missing local icon ' + name + ' on ' + page);
+}
+const docLogo = await readFile(new URL('../src/assets/shellumi_logo.png',import.meta.url));
+const publicLogo = await readFile(new URL('../dist/icons/shellumi_logo.png',import.meta.url));
+if (!docLogo.equals(publicLogo)) throw Error('Documentation logo differs');
+console.log('Verified original icon bytes, dimensions, local references, and motion markup.');

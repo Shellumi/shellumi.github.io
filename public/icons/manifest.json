@@ -1,0 +1,58 @@
+{
+  "shellumi_logo": {
+    "sha": "8cec11736cbcf418b7674cbcc673cfe5cee50dbf",
+    "source": "https://github.com/MJKhaani/Shellumi/blob/main/resources/icon_pack/icons/256/hover/shellumi_logo.png"
+  },
+  "terminal": {
+    "sha": "7c43a4f7d484cc56adb4924fb76488e9c1900c77",
+    "source": "https://github.com/MJKhaani/Shellumi/blob/main/resources/icon_pack/icons/128/regular/terminal.png"
+  },
+  "sftp": {
+    "sha": "bbb4c64d9040d24f6f287483d61a2e9252cbc557",
+    "source": "https://github.com/MJKhaani/Shellumi/blob/main/resources/icon_pack/icons/128/regular/sftp.png"
+  },
+  "rdp": {
+    "sha": "aa05afd57feef9b9f1870851f9aa22db78a02897",
+    "source": "https://github.com/MJKhaani/Shellumi/blob/main/resources/icon_pack/icons/128/regular/rdp.png"
+  },
+  "vnc": {
+    "sha": "f426bfc56e0b5531c96822817d39be725ea3e32a",
+    "source": "https://github.com/MJKhaani/Shellumi/blob/main/resources/icon_pack/icons/128/regular/vnc.png"
+  },
+  "hosts": {
+    "sha": "f76538cb7129f243eff05f6f9cddfa87f9571120",
+    "source": "https://github.com/MJKhaani/Shellumi/blob/main/resources/icon_pack/icons/128/regular/hosts.png"
+  },
+  "vaults": {
+    "sha": "b7a45e51ace5616c1f084cd4dee0f24fd5631c1e",
+    "source": "https://github.com/MJKhaani/Shellumi/blob/main/resources/icon_pack/icons/128/regular/vaults.png"
+  },
+  "server_sync": {
+    "sha": "d3bfcf13fc85c42336374952f41bda97d48b8867",
+    "source": "https://github.com/MJKhaani/Shellumi/blob/main/resources/icon_pack/icons/128/regular/server_sync.png"
+  },
+  "local_terminal": {
+    "sha": "188bd9ac8f5187a7b237e9b5fc51495290c7fd09",
+    "source": "https://github.com/MJKhaani/Shellumi/blob/main/resources/icon_pack/icons/128/regular/local_terminal.png"
+  },
+  "google_drive": {
+    "sha": "755df073c426c488ca93de2daf194d1c212dfab4",
+    "source": "https://github.com/MJKhaani/Shellumi/blob/main/resources/icon_pack/icons/128/regular/google_drive.png"
+  },
+  "server": {
+    "sha": "86cd78babfa7e138b6848e0e51f96027b03d27d8",
+    "source": "https://github.com/MJKhaani/Shellumi/blob/main/resources/icon_pack/icons/128/regular/server.png"
+  },
+  "os_macos": {
+    "sha": "1f49d5d702a617f0174482ee7fb780a176a92351",
+    "source": "https://github.com/MJKhaani/Shellumi/blob/main/resources/icon_pack/icons/128/regular/os_macos.png"
+  },
+  "os_linux": {
+    "sha": "f3a842bec50a5efee3e5177f02eac17efc7ba227",
+    "source": "https://github.com/MJKhaani/Shellumi/blob/main/resources/icon_pack/icons/128/regular/os_linux.png"
+  },
+  "os_windows": {
+    "sha": "b16bcdc59ef80de1381654ee8fbf82ae9e29a30e",
+    "source": "https://github.com/MJKhaani/Shellumi/blob/main/resources/icon_pack/icons/128/regular/os_windows.png"
+  }
+}

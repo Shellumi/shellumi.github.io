@@ -1,5 +1,6 @@
 ---
 import Site from '../layouts/Site.astro';
+import FeatureIcons from '../components/FeatureIcons.astro';
 import data from '../data/releases.json';
 type Asset = {name:string;url:string;size:number;digest:string|null};
 type Release = {tag:string;url:string;prerelease:boolean;publishedAt:string;assets:Asset[]};
@@ -7,7 +8,7 @@ const releases = data.client as Release[];
 ---
 <Site title="Download">
 <section class="page"><div class="wrap"><span class="eyebrow">Install Shellumi</span><h1>Download Shellumi.</h1><p class="lead">Choose a build for your operating system. Alpha releases may contain bugs; maintain backups of important vaults.</p>
-<div class="grid"><article class="card"><h3>macOS</h3><p>Apple Silicon and Intel builds, typically DMG.</p></article><article class="card"><h3>Linux</h3><p>x86-64 builds, including Debian packages where published.</p></article><article class="card"><h3>Windows</h3><p>x86-64 builds, typically ZIP archives.</p></article></div>
+<div class="grid"><article class="card feature-card"><FeatureIcons names={["os_macos"]} /><h3>macOS</h3><p>Apple Silicon and Intel builds, typically DMG.</p></article><article class="card feature-card"><FeatureIcons names={["os_linux"]} /><h3>Linux</h3><p>x86-64 builds, including Debian packages where published.</p></article><article class="card feature-card"><FeatureIcons names={["os_windows"]} /><h3>Windows</h3><p>x86-64 builds, typically ZIP archives.</p></article></div>
 <p><a class="btn primary" href="https://github.com/MJKhaani/Shellumi/releases">All official releases ↗</a> <a href="https://github.com/MJKhaani/Shellumi/blob/main/docs/getting-started/installation.md">Installation guide ↗</a></p>
 <h2>Published builds</h2>
 {data.updatedAt && <p class="meta">Release metadata refreshed: {data.updatedAt}</p>}
