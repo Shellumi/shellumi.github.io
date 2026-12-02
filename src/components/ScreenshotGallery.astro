@@ -1,0 +1,102 @@
+---
+import { gallery, galleryReady } from '../data/gallery';
+---
+{galleryReady && (
+<section class="section" id="gallery" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <span class="eyebrow">Inside Shellumi</span>
+    <h2 id="gallery-title">See the workspace in action.</h2>
+    <p>Explore actual macOS alpha screenshots of the connection manager, terminal, keychain and settings. Infrastructure identifiers have been replaced with illustrative values for privacy.</p>
+    <div class="gallery-grid">
+      {gallery.map(({ id, title, description }, index) => (
+        <figure class="gallery-card">
+          <a class="gallery-image" href={`/gallery/${id}.webp`} data-gallery-index={index} aria-label={`Enlarge ${title}`}>
+            <img src={`/gallery/${id}.webp`} alt={`Shellumi: ${title}`} width="1425" height="893" loading="lazy" decoding="async" />
+            <span class="gallery-expand" aria-hidden="true">↗</span>
+          </a>
+          <figcaption><h3>{title}</h3><p>{description}</p></figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="meta">Alpha interface shown. Features and appearance may change between releases.</p>
+    <dialog id="gallery-dialog" aria-labelledby="gallery-dialog-title">
+      <div class="gallery-dialog-bar">
+        <h3 id="gallery-dialog-title">Screenshot</h3>
+        <button type="button" class="gallery-close" aria-label="Close screenshot">×</button>
+      </div>
+      <img class="gallery-full" alt="" />
+      <div class="gallery-dialog-bar">
+        <button type="button" class="gallery-prev" aria-label="Previous screenshot">← Previous</button>
+        <span class="gallery-count" aria-live="polite"></span>
+        <button type="button" class="gallery-next" aria-label="Next screenshot">Next →</button>
+      </div>
+    </dialog>
+  </div>
+</section>
+)}
+<style>
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:32px 0 16px}
+.gallery-card{margin:0;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gallery-image{position:relative;display:block;background:#0e1420;aspect-ratio:1425/893;overflow:hidden}
+.gallery-image img{display:block;width:100%;height:100%;object-fit:contain}
+.gallery-image:focus-visible{outline-offset:-4px}
+.gallery-expand{position:absolute;right:10px;bottom:10px;background:#0c1419e6;color:#fff;border:1px solid #ffffff44;border-radius:8px;padding:1px 9px;font-size:19px}
+.gallery-card:hover{border-color:var(--accent)}
+.gallery-card figcaption{padding:18px}
+.gallery-card h3{font-size:18px;margin:0 0 6px}
+.gallery-card p{font-size:14px;margin:0}
+#gallery-dialog{max-width:min(1120px,94vw);max-height:94vh;width:100%;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:14px;border-radius:14px}
+#gallery-dialog::backdrop{background:#000c}
+.gallery-dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
+.gallery-dialog-bar h3{font-size:18px;margin:0}
+.gallery-dialog-bar button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+.gallery-close{font-size:22px!important;line-height:1}
+.gallery-full{display:block;width:100%;max-height:70vh;object-fit:contain;background:#0e1420;border-radius:8px}
+.gallery-count{color:var(--muted);font-size:14px}
+@media(max-width:900px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.gallery-grid{grid-template-columns:1fr}.gallery-card figcaption{padding:14px}.gallery-dialog-bar button{padding:6px 9px}}
+</style>
+<script>
+const dialog = document.querySelector<HTMLDialogElement>('#gallery-dialog');
+const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-gallery-index]'));
+if (dialog && typeof dialog.showModal === 'function' && links.length) {
+  const full = dialog.querySelector<HTMLImageElement>('.gallery-full')!;
+  const title = dialog.querySelector<HTMLElement>('#gallery-dialog-title')!;
+  const count = dialog.querySelector<HTMLElement>('.gallery-count')!;
+  const close = dialog.querySelector<HTMLButtonElement>('.gallery-close')!;
+  let current = 0;
+  let trigger: HTMLAnchorElement | undefined;
+  function show(index: number) {
+    current = (index + links.length) % links.length;
+    const link = links[current];
+    const label = link.closest('figure')?.querySelector('h3')?.textContent || 'Shellumi screenshot';
+    full.src = link.href;
+    full.alt = label;
+    title.textContent = label;
+    count.textContent = (current + 1) + ' / ' + links.length;
+  }
+  links.forEach((link, index) => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    trigger = link;
+    show(index);
+    dialog.showModal();
+    close.focus();
+  }));
+  close.addEventListener('click', () => dialog.close());
+  dialog.querySelector('.gallery-prev')?.addEventListener('click', () => show(current - 1));
+  dialog.querySelector('.gallery-next')?.addEventListener('click', () => show(current + 1));
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      show(current + (event.key === 'ArrowLeft' ? -1 : 1));
+    }
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => trigger?.focus());
+}
+</script>
