@@ -37,3 +37,20 @@ const docLogo = await readFile(new URL('../src/assets/shellumi_logo.png',import.
 const publicLogo = await readFile(new URL('../dist/icons/shellumi_logo.png',import.meta.url));
 if (!docLogo.equals(publicLogo)) throw Error('Documentation logo differs');
 console.log('Verified original icon bytes, dimensions, local references, and motion markup.');
+
+// Gallery is enabled only when the full sanitized asset set is present.
+const galleryNames = ['hosts','dashboard','terminal-splits','save-workspace','keys-and-identities','known-hosts','command-palette','synchronization','appearance','light-theme','graphite-theme'];
+const galleryAssets = await Promise.all(galleryNames.map(name => readFile(new URL('../dist/gallery/' + name + '.webp', import.meta.url)).catch(error => { if (error.code === 'ENOENT') return null; throw error; })));
+if (galleryAssets.every(Boolean)) {
+  if (!home.includes('id="gallery"') || !home.includes('id="gallery-dialog"') || !home.includes('href="/#gallery"')) throw Error('Gallery navigation or lightbox missing');
+  for (const [index, bytes] of galleryAssets.entries()) {
+    const name = galleryNames[index];
+    if (bytes.toString('ascii', 0, 4) !== 'RIFF' || bytes.toString('ascii', 8, 12) !== 'WEBP') throw Error('Invalid WebP: ' + name);
+    if (!home.includes('/gallery/' + name + '.webp')) throw Error('Missing gallery image: ' + name);
+  }
+  console.log('Verified all 11 screenshot assets and gallery markup.');
+} else if (home.includes('id="gallery"') || home.includes('href="/#gallery"')) {
+  throw Error('Incomplete gallery must remain hidden');
+} else {
+  console.log('Gallery awaiting complete sanitized screenshot asset upload.');
+}
