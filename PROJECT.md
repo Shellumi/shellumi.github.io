@@ -20,3 +20,6 @@ Use a sparse, edge-weighted Matrix-inspired background and an illustrative anima
 
 ## Icon assets
 Use original Shellumi icons stored in public/icons, 128px regular for feature and platform cards and the exact 256px hover logo for branding, topology, favicon and documentation. Preserve upstream bytes and record source blob hashes in the manifest. Matrix trails travel the entire hero height plus their own height and reset only outside the clipping region.
+
+## Product architecture pages
+The public server, vault-security and multi-company workflow pages explain the encrypted core directory, opt-in manual Google Drive sync, independent company servers and per-device enrollment. Keep architecture claims aligned with upstream verification and deployment warnings; no independent audit or production readiness is implied. The gallery uses eleven locally served sanitized WebP screenshots.

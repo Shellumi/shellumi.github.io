@@ -1,0 +1,46 @@
+---
+import Site from '../layouts/Site.astro';
+import FeatureIcons from '../components/FeatureIcons.astro';
+import '../styles/architecture.css';
+const docs = 'https://github.com/MJKhaani/Shellumi/blob/main/docs/';
+const companies = [
+  { title: 'Company A', caption: 'Manufacturing', detail: 'Core switches · virtualization · Windows servers' },
+  { title: 'Company B', caption: 'Software studio', detail: 'Linux hosts · Kubernetes · application servers' },
+  { title: 'Company C', caption: 'Managed services', detail: 'Firewalls · customer infrastructure · remote desktops' }
+];
+---
+<Site title="Multi-company Workflows — One IT professional, many organizations" description="Restore your encrypted core vault directory from Google Drive, enroll each new device with each organization's server, and synchronize remote vaults independently.">
+<section class="page architecture-page"><div class="wrap">
+<span class="eyebrow">For IT consultants · MSPs · infrastructure engineers</span>
+<h1>Manage many companies.<br/><span class="accent">Never mix their vaults.</span></h1>
+<p class="lead">Work across different organizations from a single Shellumi application while keeping their infrastructure, credentials, permissions and synchronization paths separate.</p>
+<div class="actions"><a class="btn primary" href="/vault-security/">Understand vault security</a><a class="btn" href="/server/">Explore Shellumi Server</a></div>
+<div class="architecture-frame multi-architecture"><span class="eyebrow">Illustrative multi-company design</span>
+<div class="arch-node arch-main"><FeatureIcons names={['google_drive']} /><strong>Your Google Drive</strong><small>Opt-in encrypted core registry · no corporate vault contents</small></div>
+<div class="arch-link">↕ Core vault directory backup / restore</div>
+<div class="arch-clients"><div class="arch-node"><FeatureIcons names={['os_macos']} /><strong>Device A — laptop</strong><small>Core vault + separately authorized vault caches</small></div><div class="arch-node"><FeatureIcons names={['os_windows']} /><strong>Device B — workstation</strong><small>Restored registry; independent device enrollment</small></div></div>
+<div class="arch-link">↕ Independent authenticated connection to each company</div>
+<div class="arch-clients arch-three">{companies.map(c=><article class="arch-node company-node"><FeatureIcons names={['server']} /><strong>{c.title} Server</strong><small>{c.caption} · independent trust boundary</small><div class="company-vault"><FeatureIcons names={['vaults']} /><strong>{c.title} vault</strong><small>{c.detail}</small></div></article>)}</div>
+<p class="arch-note">Both devices establish separate authorized connections to each organization’s own server. There is no company-to-company synchronization or shared corporate storage in Google Drive.</p>
+</div>
+<h2>Day-to-day: one app, independent companies</h2>
+<div class="grid">{companies.map(c=><article class="card feature-card"><FeatureIcons names={['hosts']} /><span class="tag">{c.caption}</span><h3>{c.title}</h3><p>{c.detail}. Open its own vault, use its own authorized identities, and keep changes scoped to its server.</p></article>)}</div>
+<h2>How the core vault works</h2>
+<p>The core (default) vault is your encrypted address book for vaults: IDs, display names, location types and server reconnect coordinates. It does not contain other vaults’ records or DEKs. The default vault can hold local records, but its documented Drive sync exports directory discovery metadata only, not those local records.</p>
+<div class="grid arch-two"><article class="card"><FeatureIcons names={['google_drive']} /><h3>Google Drive restores discovery</h3><p>With explicit consent, encrypted directory data and its protected unlock envelope can be synchronized to your personal Drive app-data area. This lets another device discover your company vaults without granting it access to them.</p></article><article class="card"><FeatureIcons names={['server_sync']} /><h3>Company servers restore access</h3><p>Each organization’s server handles only its own vault authorization, enrolled devices, encrypted updates and key envelopes. A discovered vault remains unavailable until device enrollment, authorization and local unlock are satisfied.</p></article></div>
+<h2>Adding a second computer</h2>
+<ol class="arch-steps">
+<li><strong>Install Shellumi.</strong> Start the setup flow on the new device; sign in to the same personal Google account if directory sync was enabled.</li>
+<li><strong>Restore and unlock the core vault.</strong> Recover the encrypted directory with the correct password or supported recovery material. Company entries are discovered, not automatically unlocked.</li>
+<li><strong>Connect to Company A’s verified server.</strong> Authenticate using that organization’s account. Generate new device signing and key-agreement keys locally, then complete the server’s enrollment challenge.</li>
+<li><strong>Authorize the device for the vault.</strong> An authorized member or administrator follows the applicable approval and key-distribution process. The vault DEK is wrapped for the new device, not copied from the old keychain.</li>
+<li><strong>Download and reconcile.</strong> The device unwraps its authorized envelope locally, initializes its own encrypted cache and fetches the company’s encrypted records. Rebind any required device-local credentials.</li>
+<li><strong>Repeat independently for Companies B and C.</strong> Each server checks enrollment and vault membership; success with one company does not authorize another.</li>
+</ol>
+<div class="architecture-frame"><span class="eyebrow">One company’s synchronization path</span><div class="arch-clients"><div class="arch-node"><strong>Device A</strong><small>Edit Company A host · encrypted local outbox</small></div><div class="arch-node"><strong>Device B</strong><small>Receive change hint · reconcile through REST</small></div></div><div class="arch-link">↕ Encrypted records · revision checks · change feed</div><div class="arch-node arch-main"><FeatureIcons names={['server_sync']} /><strong>Company A’s own Shellumi Server</strong><small>Authorized devices only; Company B and C are unaffected</small></div></div>
+<h2>When a device is offline or lost</h2>
+<div class="grid arch-two"><article class="card"><h3>Offline work</h3><p>The encrypted cache is intended to let authorized users work locally, queue vault edits and reconcile after reconnecting. Conflicts are resolved through revision-aware sync; actual remote host access still requires connectivity.</p></article><article class="card"><h3>Lost device / leaving a company</h3><p>Revoke that device or account with the relevant organization, rotate keys when supported and rotate affected infrastructure credentials if necessary. Revocation does not erase previously decrypted data on the old device. Other companies retain their own independent access policies.</p></article></div>
+<div class="notice"><strong>Architecture vs. current alpha:</strong> this is the intended multi-company experience. The documented Google Drive flow is opt-in manual sync; automatic sync is not enabled. Live multi-server, second-device enrollment and end-to-end remote vault synchronization remain under validation. The server deployment guide also warns of in-memory persistence. Confirm the relevant workflows before storing business-critical data.</div>
+<div class="arch-doc-links"><a href={docs+'synchronization/google-drive.md'}>Google Drive sync ↗</a><a href={docs+'synchronization/device-enrollment.md'}>Device enrollment ↗</a><a href={docs+'synchronization/shellumi-server.md'}>Server reconciliation ↗</a><a href={docs+'qa/verification-status.md'}>Verification status ↗</a></div>
+<div class="actions"><a class="btn primary" href="/download/">Download Shellumi</a><a class="btn" href="/server/">Host your own server</a></div>
+</div></section></Site>

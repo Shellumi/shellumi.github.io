@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-const paths = ['index','download/index','server/index','changelog/index','docs/index','docs/getting-started/index','docs/security/index','docs/contributing/index'];
+const paths = ['index','download/index','server/index','vault-security/index','workflows/index','changelog/index','docs/index','docs/getting-started/index','docs/security/index','docs/contributing/index'];
 for (const path of paths) {
   const html = await readFile(new URL('../dist/' + path + '.html', import.meta.url),'utf8');
   if (!html.includes('Shellumi') || !html.includes('<title>')) throw Error('Missing branding or title: ' + path);
@@ -54,3 +54,10 @@ if (galleryAssets.every(Boolean)) {
 } else {
   console.log('Gallery awaiting complete sanitized screenshot asset upload.');
 }
+
+for (const [route, markers] of [['server',['in-memory','WebSocket','enrollment','DEPLOYMENT.md']],['vault-security',['Argon2id','AES-256-GCM','X25519','known-limitations.md']],['workflows',['Google Drive','Company A','Company B','Company C','enrollment','manual sync']]]) {
+  const html = await readFile(new URL('../dist/'+route+'/index.html',import.meta.url),'utf8');
+  for (const marker of markers) if (!html.includes(marker)) throw Error('Missing architecture page marker: '+route+' '+marker);
+  if (!home.includes('href="/'+route+'/"')) throw Error('Missing homepage link: '+route);
+}
+console.log('Verified architecture pages, cross-links and alpha limitations.');

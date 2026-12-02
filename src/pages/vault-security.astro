@@ -1,0 +1,39 @@
+---
+import Site from '../layouts/Site.astro';
+import FeatureIcons from '../components/FeatureIcons.astro';
+import '../styles/architecture.css';
+const client = 'https://github.com/MJKhaani/Shellumi/blob/main/docs/';
+const server = 'https://github.com/MJKhaani/Shellumi-Server/blob/main/docs/security/';
+---
+<Site title="Vault Security — Separate by design" description="Understand independent vault encryption, local credentials, device identity, recovery and Shellumi's security boundaries.">
+<section class="page architecture-page"><div class="wrap">
+<span class="eyebrow">Local-first · Independent encryption · Explicit trust</span>
+<h1>One workspace.<br/><span class="accent">Separate security boundaries.</span></h1>
+<p class="lead">A vault is more than a folder. Shellumi’s documented architecture uses separate encrypted databases and independent keys for each vault, keeping personal infrastructure and company environments apart.</p>
+<div class="actions"><a class="btn primary" href="/workflows/">See vaults in practice</a><a class="btn" href={client+'security/cryptography.md'}>Cryptographic specification ↗</a></div>
+<div class="architecture-frame"><span class="eyebrow">Illustrative local vault isolation</span>
+<div class="arch-node arch-main"><FeatureIcons names={['vaults']} /><strong>Core / default vault</strong><small>Encrypted registry of vault IDs, names and server coordinates</small></div>
+<div class="arch-link">↓ Discovery references only · not other vault keys</div>
+<div class="arch-clients arch-three"><div class="arch-node"><strong>Personal vault</strong><small>Own database · own random DEK</small></div><div class="arch-node"><strong>Company A vault</strong><small>Own database · own random DEK</small></div><div class="arch-node"><strong>Company B vault</strong><small>Own database · own random DEK</small></div></div>
+<p class="arch-note">Unlocking the core vault reveals the registry, not the contents of another vault. Access to each secondary vault requires its own authorization and local unlock material.</p>
+</div>
+<h2>How vault encryption works</h2>
+<div class="architecture-frame">
+<div class="arch-node arch-main"><strong>Vault password or recovery code</strong><small>Entered on the client</small></div>
+<div class="arch-link">↓ Argon2id · 64 MiB · 3 iterations · 1 lane · unique salt</div>
+<div class="arch-node arch-main"><strong>256-bit key encryption key (KEK)</strong><small>Derived locally; unwraps the authenticated DEK envelope</small></div>
+<div class="arch-link">↓ AES-256-GCM · fresh nonce · vault-bound associated data</div>
+<div class="arch-node arch-main"><strong>Random 256-bit data encryption key (DEK)</strong><small>Independent per vault; not derived directly from the password</small></div>
+<div class="arch-link">↓ AES-256-GCM database page encryption</div>
+<div class="arch-node arch-main"><strong>Encrypted vault database</strong><small>Hosts · groups · identities · snippets · workspaces</small></div>
+<p class="arch-note">Documented v2 envelope architecture; database encryption relies on Turso’s experimental encryption feature. No independent audit is claimed.</p>
+</div>
+<div class="grid"><article class="card"><h3>Native credential stores</h3><p>macOS Keychain, Windows Credential Manager and Linux Secret Service protect device-local secrets. Remembering a vault on a device stores its DEK, not its password, in the OS credential store.</p></article><article class="card"><h3>Separate device keys</h3><p>Dedicated Ed25519 signing and X25519 agreement keys are not SSH login keys. Private device keys remain local; remote vault keys are wrapped for authorized recipients.</p></article><article class="card"><h3>Recovery and password changes</h3><p>A separately protected recovery envelope can unlock a vault. Password changes re-wrap the DEK; they do not invalidate old copies of the key or historical backups.</p></article></div>
+<h2>Where your data goes</h2>
+<div class="arch-table"><table><thead><tr><th>Destination</th><th>What belongs there</th><th>What must not be sent in plaintext</th></tr></thead><tbody><tr><th>Core vault / Google Drive (opt-in)</th><td>Encrypted vault discovery metadata and protected core unlock envelope</td><td>Company records, company DEKs, device private keys or server session tokens</td></tr><tr><th>Company’s own Shellumi Server</th><td>Encrypted vault records, wrapped recipient keys, public device keys and operational metadata</td><td>Vault DEKs, SSH secrets and plaintext vault contents</td></tr><tr><th>Local OS credential store</th><td>Device private keys, session tokens, device-local credentials and optional remembered unlock keys</td><td>These local secrets are not a portable cloud credential store</td></tr></tbody></table></div>
+<p>Personal secondary vaults can separately opt in to encrypted Google Drive synchronization. This is different from the core directory sync and must not be confused with corporate server synchronization. Some encrypted export paths can include non-portable credential references; these cannot unlock another device’s keychain.</p>
+<h2>Threats and limits</h2>
+<div class="grid arch-two"><article class="card"><h3>Designed to protect against</h3><ul><li>Unauthorized access to a locked vault database.</li><li>Cross-vault key reuse and record substitution.</li><li>Disclosure of plaintext vault contents to a sync storage provider.</li><li>Unauthorized future server access after effective revocation and key rotation.</li></ul></article><article class="card"><h3>Not a guarantee against</h3><ul><li>Compromised or already-unlocked endpoints.</li><li>Weak passwords, exposed recovery codes or stolen decrypted copies.</li><li>Metadata visibility, denial of service or malicious deletion by a server.</li><li>Previously downloaded data after membership revocation.</li></ul></article></div>
+<div class="notice"><strong>Security status:</strong> Shellumi is alpha software, not independently audited. Live Google Drive and Shellumi Server workflows, native credential backend acceptance, and team epoch-key rotation have outstanding verification items. Session recording redaction is best-effort. See <a href={client+'security/known-limitations.md'}>known security limitations</a> and <a href={client+'qa/verification-status.md'}>verification status</a>.</div>
+<div class="arch-doc-links"><a href={client+'security/vault-isolation.md'}>Vault isolation ↗</a><a href={client+'security/credential-storage.md'}>Credential storage ↗</a><a href={client+'security/recovery.md'}>Recovery ↗</a><a href={server+'THREAT_MODEL.md'}>Server threat model ↗</a><a href="https://github.com/MJKhaani/Shellumi/blob/main/SECURITY.md">Report a vulnerability ↗</a></div>
+</div></section></Site>

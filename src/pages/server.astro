@@ -1,6 +1,48 @@
 ---
 import Site from '../layouts/Site.astro';
 import FeatureIcons from '../components/FeatureIcons.astro';
+import '../styles/architecture.css';
+const upstream = 'https://github.com/MJKhaani/Shellumi-Server';
+const docs = upstream + '/blob/main/docs/';
 ---
-<Site title="Shellumi Server"><section class="page"><div class="wrap"><span class="eyebrow">Optional · Self-hosted</span><h1>Own your sync infrastructure.</h1><p class="lead">Shellumi Server is the companion Rust service for encrypted vault synchronization and team collaboration on infrastructure you control.</p><div class="actions"><a class="btn primary" href="https://github.com/MJKhaani/Shellumi-Server">Server repository ↗</a><a class="btn" href="https://github.com/MJKhaani/Shellumi-Server/releases">Server releases ↗</a></div>
-<div class="grid"><article class="card feature-card"><FeatureIcons names={["server_sync"]} /><h3>Encrypted sync</h3><p>Designed to store client-encrypted records and recipient-wrapped vault keys, rather than plaintext credentials.</p></article><article class="card feature-card"><FeatureIcons names={["vaults"]} /><h3>Team sharing</h3><p>Vault roles, enrolled devices, invitations and key rotation.</p></article><article class="card feature-card"><FeatureIcons names={["server"]} /><h3>Self-hosted deployment</h3><p>Rust service with PostgreSQL storage and WebSocket change notifications.</p></article></div><div class="notice">Review the upstream deployment guide, security model and current verification status before operating a production instance. Collaboration and multi-process behavior have additional limitations.</div><h2>Get started</h2><p><a href="https://github.com/MJKhaani/Shellumi-Server#5-deployment">Deployment documentation ↗</a> · <a href="https://github.com/MJKhaani/Shellumi-Server/blob/main/docs/security/THREAT_MODEL.md">Threat model ↗</a> · <a href="https://github.com/MJKhaani/Shellumi-Server/issues">Server issues ↗</a></p></div></section></Site>
+<Site title="Shellumi Server — Self-hosted vault synchronization" description="Host your own encrypted vault synchronization and device enrollment infrastructure with Shellumi Server.">
+<section class="page architecture-page"><div class="wrap">
+<span class="eyebrow">Optional · Self-hosted · MIT licensed</span>
+<h1>Own your sync infrastructure.</h1>
+<p class="lead">Bring your team’s infrastructure inventory together without giving a hosted service your plaintext vault contents. Shellumi Server is the optional Rust backend for encrypted synchronization, device trust and shared vaults.</p>
+<div class="actions"><a class="btn primary" href={upstream}>Explore source ↗</a><a class="btn" href={docs+'DEPLOYMENT.md'}>Deployment guide ↗</a><a class="btn" href={upstream+'/releases'}>Releases ↗</a></div>
+<div class="notice"><strong>Alpha / development deployment.</strong> The upstream deployment guide warns that the running service uses in-memory storage even with PostgreSQL configured; a restart can lose data. Persistent production deployment, live multi-device interoperability and multi-process operation are not established. Do not rely on this as the only copy of business-critical data. <a href={docs+'DEPLOYMENT.md'}>Read the current deployment warning</a>.</div>
+<div class="architecture-frame">
+<span class="eyebrow">Synchronization architecture</span>
+<div class="arch-clients"><div class="arch-node"><FeatureIcons names={['os_macos']} /><strong>Enrolled laptop</strong><small>Encrypted local vault</small></div><div class="arch-node"><FeatureIcons names={['os_windows']} /><strong>Enrolled workstation</strong><small>Encrypted local vault</small></div></div>
+<div class="arch-link">↕ HTTPS · signed encrypted changes · WebSocket hints</div>
+<div class="arch-node arch-main"><FeatureIcons names={['server_sync']} /><strong>Your Shellumi Server</strong><small>REST API v1 · authentication · vault permissions · key envelopes</small></div>
+<div class="arch-link">↕ Ciphertext and operational metadata</div>
+<div class="arch-node arch-main"><FeatureIcons names={['server']} /><strong>Storage layer</strong><small>In-memory development mode · PostgreSQL design / deployment validation pending</small></div>
+<p class="arch-note">Illustrative architecture. Ordinary SSH, RDP and VNC traffic goes directly to target infrastructure (or a separately configured gateway), not through this sync service.</p>
+</div>
+<h2>What the server is designed to do</h2>
+<div class="grid">
+<article class="card feature-card"><FeatureIcons names={['server_sync']} /><h3>Encrypted sync</h3><p>Client-side encryption, revision checks, change feeds, snapshots and conflict-aware reconciliation.</p></article>
+<article class="card feature-card"><FeatureIcons names={['vaults']} /><h3>Team vaults</h3><p>Vault-scoped invitations, membership and Owner, Administrator, Editor and Viewer roles.</p></article>
+<article class="card feature-card"><FeatureIcons names={['server']} /><h3>Independent deployments</h3><p>Each organization operates its own server, policy and storage. Independent installations do not federate.</p></article>
+<article class="card"><h3>Device enrollment</h3><p>Dedicated Ed25519 signing and X25519 agreement keys. New devices must establish trust and receive their authorized key envelopes.</p></article>
+<article class="card"><h3>Offline-first reconciliation</h3><p>Encrypted local caches and queued changes. WebSocket notifications are hints; REST reconciliation is authoritative.</p></article>
+<article class="card"><h3>Administration</h3><p>Documented token rotation, revocation, audit events, health endpoints, diagnostics and backup tooling. Verify operational readiness before use.</p></article>
+</div>
+<h2>How a team gets connected</h2>
+<ol class="arch-steps"><li><strong>Deploy a dedicated instance.</strong> Set up a supported Linux host, secure TLS endpoint and restricted network access.</li><li><strong>Bootstrap an administrator.</strong> Follow the upstream one-time bootstrap procedure with unique credentials.</li><li><strong>Create a vault and invite members.</strong> Assign only the required vault permissions.</li><li><strong>Enroll every device.</strong> Verify the server identity, register device public keys and authorize the device for the vault.</li><li><strong>Distribute the wrapped key and reconcile.</strong> An authorized device seals the vault key to the recipient; the recipient decrypts locally.</li></ol>
+<h2>Deployment and operations</h2>
+<div class="grid arch-two"><article class="card"><h3>Docker Compose evaluation</h3><p>Use an isolated test instance. Inspect the example environment and configure TLS and secrets before starting.</p><pre><code>git clone https://github.com/MJKhaani/Shellumi-Server.git
+cd Shellumi-Server/deploy
+cp .env.example .env
+# Configure .env securely first
+docker compose --profile tls up -d</code></pre><a href={docs+'DEPLOYMENT.md'}>Full deployment instructions ↗</a></article>
+<article class="card"><h3>Native Linux deployment</h3><p>Upstream documents native binaries and systemd. Check supported artifacts, configuration names and storage behavior for your selected revision.</p><pre><code>shellumi-server --help
+shellumi-server doctor
+shellumi-server serve --config /etc/shellumi/config.toml</code></pre><a href={docs+'CONFIGURATION.md'}>Configuration reference ↗</a></article></div>
+<div class="card"><h3>Operational acceptance checklist</h3><ul><li>Require HTTPS, trusted proxy configuration and working WebSocket upgrades.</li><li>Protect administrator credentials, signing secrets, database access and backups.</li><li>Test restart persistence, backup restoration, enrollment, permissions and revocation.</li><li>Use one process per independent installation; do not assume shared-database high availability.</li><li>Test client compatibility, disconnect/reconnect, conflict recovery and key rotation before deployment.</li></ul></div>
+<h2>Technical documentation</h2>
+<div class="arch-doc-links"><a href={docs+'ARCHITECTURE.md'}>Architecture ↗</a><a href={docs+'API.md'}>REST API ↗</a><a href={docs+'security/THREAT_MODEL.md'}>Threat model ↗</a><a href={docs+'security/KEY_MANAGEMENT.md'}>Key management ↗</a><a href={docs+'BACKUP_RESTORE.md'}>Backup and recovery ↗</a><a href={docs+'ROADMAP.md'}>Roadmap ↗</a></div>
+<div class="actions"><a class="btn primary" href="/workflows/">See the multi-company workflow</a><a class="btn" href="/vault-security/">Explore vault security</a></div>
+</div></section></Site>

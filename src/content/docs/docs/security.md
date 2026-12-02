@@ -10,5 +10,11 @@ These are design goals and documented behaviors, not an independent security aud
 - [Server threat model](https://github.com/MJKhaani/Shellumi-Server/blob/main/docs/security/THREAT_MODEL.md)
 - [Report a vulnerability privately](https://github.com/MJKhaani/Shellumi/blob/main/SECURITY.md)
 
+## Explore the architecture
+
+- [Vault security](/vault-security/)
+- [Multi-company workflows](/workflows/)
+- [Self-hosted Shellumi Server](/server/)
+
 ## Website privacy
-This static website does not implement accounts, analytics, tracking scripts or contact forms. It stores an optional appearance preference locally. GitHub hosts the website and downloads; the imported icon pack assets are served locally by the website, and the screenshot is loaded from the upstream GitHub repository; GitHub may process requests under its own privacy policies. Build-time release metadata requests use public GitHub release information and no visitor credentials.
+This static website does not implement accounts, analytics, tracking scripts or contact forms. It stores an optional appearance preference locally. GitHub hosts the website and downloads; the imported icon pack assets are served locally by the website, and the sanitized gallery screenshots are served locally; GitHub may process requests under its own privacy policies. Build-time release metadata requests use public GitHub release information and no visitor credentials.
