@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import { galleryReady } from '../data/gallery';
 const { title, description = 'Shellumi is a free, open-source, local-first remote infrastructure manager built in Rust.' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, 'https://shellumi.github.io');
 ---
@@ -10,7 +11,7 @@ const canonical = new URL(Astro.url.pathname, 'https://shellumi.github.io');
 <title>{title} | Shellumi</title><meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 <link rel="icon" type="image/png" sizes="256x256" href="/icons/shellumi_logo.png" />
-<meta property="og:title" content={title + ' | Shellumi'} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content="https://raw.githubusercontent.com/MJKhaani/Shellumi/main/resources/screenshots/shellumi-macos.png" />
+<meta property="og:title" content={title + ' | Shellumi'} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={galleryReady ? "https://shellumi.github.io/gallery/hosts.webp" : "https://raw.githubusercontent.com/MJKhaani/Shellumi/main/resources/screenshots/shellumi-macos.png"} />
 <script is:inline>
 try { const saved = localStorage.getItem('shellumi-theme'); if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved; } catch {}
 </script>
@@ -19,7 +20,7 @@ try { const saved = localStorage.getItem('shellumi-theme'); if (saved === 'light
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="wrap nav">
 <a class="brand" href="/"><img src="/icons/shellumi_logo.png" width="44" height="44" alt="" /> Shellumi</a>
-<nav aria-label="Main navigation"><a href="/#features">Features</a><a href="/download/">Download</a><a href="/server/">Server</a><a href="/docs/">Docs</a><a href="https://github.com/MJKhaani/Shellumi">GitHub ↗</a></nav>
+<nav aria-label="Main navigation"><a href="/#features">Features</a>{galleryReady && <a href="/#gallery">Gallery</a>}<a href="/download/">Download</a><a href="/server/">Server</a><a href="/docs/">Docs</a><a href="https://github.com/MJKhaani/Shellumi">GitHub ↗</a></nav>
 <button id="theme" class="theme" type="button" aria-label="Toggle color theme">◐</button>
 </div></header>
 <main id="main"><slot /></main>
