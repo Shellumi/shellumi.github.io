@@ -11,7 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "releases": "node scripts/releases.mjs",
-    "verify": "npm run build && node scripts/verify.mjs"
+    "verify": "node scripts/downloads.test.mjs && npm run build && node scripts/verify.mjs"
   },
   "dependencies": {
     "astro": "7.4.5",

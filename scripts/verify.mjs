@@ -61,3 +61,7 @@ for (const [route, markers] of [['server',['in-memory','WebSocket','enrollment',
   if (!home.includes('href="/'+route+'/"')) throw Error('Missing homepage link: '+route);
 }
 console.log('Verified architecture pages, cross-links and alpha limitations.');
+
+const download = await readFile(new URL('../dist/download/index.html',import.meta.url),'utf8');
+for (const marker of ['data-platform-choice="macos"','data-platform-choice="windows"','data-platform-choice="linux"','data-build="macos/arm64"','data-build="macos/x86_64"','data-build="windows/x86_64"','data-build="linux/x86_64"','data-check-command','data-install','id="release-status"']) if(!download.includes(marker))throw Error('Missing download markup: '+marker);
+console.log('Verified platform download markup and no-JS fallback structure.');

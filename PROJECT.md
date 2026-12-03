@@ -23,3 +23,6 @@ Use original Shellumi icons stored in public/icons, 128px regular for feature an
 
 ## Product architecture pages
 The public server, vault-security and multi-company workflow pages explain the encrypted core directory, opt-in manual Google Drive sync, independent company servers and per-device enrollment. Keep architecture claims aligned with upstream verification and deployment warnings; no independent audit or production readiness is implied. The gallery uses eleven locally served sanitized WebP screenshots.
+
+## Platform-aware downloads
+Use the public releases list (including previews), select the highest semantic version containing a matching desktop package or executable per platform/architecture, and prefer the package within that release. Build-time snapshot and live browser refresh share validation and selection logic. Platform hints are processed locally; ambiguous CPU or unsupported OS requires manual selection. Never guess Apple Silicon from a MacIntel user agent or trigger automatic downloads. Daily Pages refresh remains a fallback.

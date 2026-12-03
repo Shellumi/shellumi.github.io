@@ -2,17 +2,116 @@
 import Site from '../layouts/Site.astro';
 import FeatureIcons from '../components/FeatureIcons.astro';
 import data from '../data/releases.json';
-type Asset = {name:string;url:string;size:number;digest:string|null};
-type Release = {tag:string;url:string;prerelease:boolean;publishedAt:string;assets:Asset[]};
-const releases = data.client as Release[];
+import { platforms, latestBuild, sizeLabel, installCommand, checksumCommand, releaseURL } from '../data/downloads.mjs';
+import '../styles/download.css';
 ---
-<Site title="Download">
-<section class="page"><div class="wrap"><span class="eyebrow">Install Shellumi</span><h1>Download Shellumi.</h1><p class="lead">Choose a build for your operating system. Alpha releases may contain bugs; maintain backups of important vaults.</p>
-<div class="grid"><article class="card feature-card"><FeatureIcons names={["os_macos"]} /><h3>macOS</h3><p>Apple Silicon and Intel builds, typically DMG.</p></article><article class="card feature-card"><FeatureIcons names={["os_linux"]} /><h3>Linux</h3><p>x86-64 builds, including Debian packages where published.</p></article><article class="card feature-card"><FeatureIcons names={["os_windows"]} /><h3>Windows</h3><p>x86-64 builds, typically ZIP archives.</p></article></div>
-<p><a class="btn primary" href="https://github.com/MJKhaani/Shellumi/releases">All official releases ↗</a> <a href="https://github.com/MJKhaani/Shellumi/blob/main/docs/getting-started/installation.md">Installation guide ↗</a></p>
-<h2>Published builds</h2>
-{data.updatedAt && <p class="meta">Release metadata refreshed: {data.updatedAt}</p>}
-{releases.length === 0 && <p class="notice">No release metadata available in this build. Check the official releases for current downloads.</p>}
-{releases.map(r => <article class="release"><h3><a href={r.url}>{r.tag}</a> · {r.prerelease ? 'Pre-release' : 'Release'}</h3><p class="meta">{r.publishedAt?.slice(0,10)}</p>{r.assets.map(a => <div class="asset"><a href={a.url}>{a.name}</a> <span class="meta">({(a.size / 1048576).toFixed(1)} MiB)</span>{a.digest && <details><summary>Published checksum</summary><code>{a.digest}</code></details>}</div>)}</article>)}
-<p class="notice">Native Windows and Linux GUI acceptance and live protocol interoperability are not fully verified. Check the <a href="https://github.com/MJKhaani/Shellumi/blob/main/docs/qa/verification-status.md">QA status</a> before relying on Shellumi for critical work.</p></div></section>
+<Site title="Download Shellumi" description="Download the latest published Shellumi builds for macOS, Windows and Linux with installation instructions and checksums.">
+<section class="page"><div class="wrap">
+<span class="eyebrow">Install Shellumi</span><h1>Download Shellumi.</h1><p class="lead">The latest published desktop builds for your operating system. Alpha releases may contain bugs; keep backups of important vaults.</p>
+<div class="download-platforms" aria-label="Choose operating system">
+{platforms.map(p=><a class="download-platform" href={'#'+p.id} data-platform-choice={p.id}><FeatureIcons names={[p.icon]}/><strong>{p.label}</strong></a>)}
+<a class="download-platform all-platforms" href="#all" data-platform-choice="all"><strong>All platforms</strong></a>
+</div>
+<p class="meta" id="platform-status" aria-live="polite">Choose your operating system and processor architecture.</p>
+<p class="meta" id="release-status" aria-live="polite">{data.updatedAt ? 'Showing release metadata from '+data.updatedAt.slice(0,10)+'.' : 'Release metadata unavailable. See GitHub for downloads.'}</p>
+{platforms.map(p=><section class="download-os" id={p.id} data-download-os={p.id} aria-labelledby={p.id+'-heading'}>
+<h2 id={p.id+'-heading'}>{p.label}</h2>
+<div class="download-builds">
+{p.targets.map(t=>{
+const b=latestBuild(data.client,p.id,t.arch);
+return <article class="card download-build" data-build={p.id+'/'+t.arch}>
+<h3>{t.label}</h3><span class="detected-arch" hidden>Detected architecture — confirm before downloading</span>
+<div data-available hidden={!b}>
+<div class="download-meta"><strong data-version>{b?.release.tag}</strong><span class="release-pill" data-channel>{b?.release.prerelease?'Preview / pre-release':'Stable release'}</span><span class="meta" data-date>{b?.release.publishedAt.slice(0,10)}</span></div>
+<a class="btn primary download-primary" data-primary href={b?.primary.url}>{b?'Download '+(b.packageAsset?(p.id==='macos'?'DMG':p.id==='windows'?'ZIP':'DEB'):'binary')+' · '+sizeLabel(b.primary):'Download'}</a>
+<p class="meta download-filename" data-filename>{b?.primary.name}</p>
+<div class="download-instructions">
+<h4>Installation</h4>
+<div data-package-instructions hidden={!b?.packageAsset}>
+{p.id==='macos'?<ol><li>Open the downloaded DMG.</li><li>Drag Shellumi.app into Applications.</li><li>Open Shellumi from Applications.</li></ol>:p.id==='windows'?<ol><li>Extract the ZIP to a folder of your choice.</li><li>Open the extracted folder and run <code>shellumi-app.exe</code>.</li><li>Optionally create a shortcut; run <code>shellumi-cli.exe</code> in a terminal for CLI use.</li></ol>:<ol><li>Open a terminal in the download directory.</li><li>Install the Debian/Ubuntu package with the command below.</li><li>Launch Shellumi from the application menu.</li></ol>}
+</div>
+<div data-raw-instructions hidden={!!b?.packageAsset}>{p.id==='windows'?<p>Open the downloaded desktop EXE after verifying its source and checksum.</p>:<p>Open a terminal in the download directory, make the binary executable and launch it. Install runtime dependencies for your distribution if required.</p>}</div>
+<pre data-install-block hidden={!installCommand(p.id,b)}><code data-install>{installCommand(p.id,b)}</code></pre>
+{p.id==='macos'&&<p class="meta">Check Apple menu → About This Mac for Chip (Apple Silicon) or Processor (Intel). If Gatekeeper blocks an unsigned build, verify its provenance before using Apple's documented app approval process.</p>}
+{p.id==='windows'&&<p class="meta">Check Settings → System → About → System type. If SmartScreen warns, verify the download and publisher before proceeding; do not disable system protections.</p>}
+{p.id==='linux'&&<p class="meta">Check <code>uname -m</code>. DEB packages are for compatible Debian/Ubuntu systems; other distributions may need the standalone binary and runtime libraries.</p>}
+</div>
+<details class="download-alternatives"><summary>Alternative binaries and integrity checks</summary>
+<p data-app-row hidden={!b?.app||b.app===b.primary}><a data-app href={b?.app?.url}>Standalone desktop binary</a></p>
+<p data-cli-row hidden={!b?.cli}><a data-cli href={b?.cli?.url}>Command-line binary (CLI)</a></p>
+<p data-sums-row hidden={!b?.checksums}><a data-sums href={b?.checksums?.url}>SHA256SUMS.txt</a></p>
+<p>Compare the downloaded file hash with the checksum published for the same release.</p>
+<pre><code data-check-command>{checksumCommand(p.id,b)}</code></pre>
+<p class="meta download-filename" data-digest hidden={!b?.primary.digest}>{b?.primary.digest}</p>
+<p><a data-release href={b?.release.url}>Release notes and all assets ↗</a></p>
+</details>
+</div>
+<p class="notice" data-unavailable hidden={!!b}>No compatible desktop binary for this architecture is listed in the available releases. Check <a href={releaseURL}>official releases</a> or the <a href="https://github.com/MJKhaani/Shellumi/blob/main/docs/getting-started/installation.md">source build guide</a>.</p>
+</article>})}
+</div></section>)}
+<div class="actions"><a class="btn" href={releaseURL}>All official releases ↗</a><a class="btn" href="https://github.com/MJKhaani/Shellumi/blob/main/docs/getting-started/installation.md">Installation documentation ↗</a></div>
+<p class="notice">Native GUI acceptance and live protocol interoperability are not fully verified. Check the <a href="https://github.com/MJKhaani/Shellumi/blob/main/docs/qa/verification-status.md">QA status</a> before relying on Shellumi for critical work. No download starts automatically.</p>
+</div></section>
 </Site>
+<script>
+import { platforms, detectPlatform, detectDevice, normalizeReleases, latestBuild, apiURL, sizeLabel, installCommand, checksumCommand } from '../data/downloads.mjs';
+const choices=Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-platform-choice]'));
+const sections=Array.from(document.querySelectorAll<HTMLElement>('[data-download-os]'));
+const status=document.querySelector<HTMLElement>('#platform-status')!;
+const releaseStatus=document.querySelector<HTMLElement>('#release-status')!;
+const initial=detectPlatform(navigator);
+let manual=false;
+let detected=initial;
+function choose(os:string|null, reason:string){
+  const selected=os||'all';
+  for(const section of sections)section.hidden=selected!=='all'&&section.dataset.downloadOs!==selected;
+  for(const link of choices){if(link.dataset.platformChoice===selected)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current');}
+  status.textContent=reason;
+}
+function autoSelect(){
+  const label=platforms.find(p=>p.id===detected.os)?.label;
+  choose(detected.os,label?'Detected '+label+'. Confirm your processor architecture or choose a different platform.':'Platform not reliably detected or not a supported desktop OS. Choose a desktop platform.');
+}
+function markArch(){
+  for(const el of document.querySelectorAll<HTMLElement>('[data-build]')){
+    const match=!!detected.arch&&el.dataset.build===detected.os+'/'+detected.arch;
+    el.classList.toggle('recommended-build',match);
+    const hint=el.querySelector<HTMLElement>('.detected-arch');if(hint)hint.hidden=!match;
+  }
+}
+function hashChoice(){const value=location.hash.slice(1);return value==='all'||platforms.some(p=>p.id===value)?value:null;}
+function manualChoice(value:string){manual=true;choose(value==='all'?null:value,'Selected '+(platforms.find(p=>p.id===value)?.label||'all platforms')+'.');}
+const hash=hashChoice();if(hash)manualChoice(hash);else autoSelect();
+for(const link of choices)link.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();const value=link.dataset.platformChoice!;manualChoice(value);history.replaceState(null,'','#'+value);});
+window.addEventListener('hashchange',()=>{const v=hashChoice();if(v)manualChoice(v);else{manual=false;autoSelect();}});
+markArch();
+detectDevice(navigator).then(value=>{detected=value;markArch();if(!manual)autoSelect();});
+function text(el:Element,selector:string,value:string){const node=el.querySelector(selector);if(node)node.textContent=value;}
+function hide(el:Element,selector:string,hidden:boolean){const node=el.querySelector<HTMLElement>(selector);if(node)node.hidden=hidden;}
+function link(el:Element,selector:string,url?:string,label?:string){const node=el.querySelector<HTMLAnchorElement>(selector);if(!node)return;if(url)node.href=url;else node.removeAttribute('href');if(label!==undefined)node.textContent=label;}
+async function refresh(){
+  try {
+    const res=await fetch(apiURL('Shellumi'),{headers:{Accept:'application/vnd.github+json'},credentials:'omit',signal:AbortSignal.timeout(10000)});
+    if(!res.ok)throw Error('HTTP '+res.status);
+    const releases=normalizeReleases(await res.json());
+    for(const el of document.querySelectorAll<HTMLElement>('[data-build]')){
+      const [os,arch]=el.dataset.build!.split('/');
+      const b=latestBuild(releases,os,arch);
+      hide(el,'[data-available]',!b);hide(el,'[data-unavailable]',!!b);
+      if(!b)continue;
+      text(el,'[data-version]',b.release.tag);text(el,'[data-channel]',b.release.prerelease?'Preview / pre-release':'Stable release');text(el,'[data-date]',b.release.publishedAt.slice(0,10));
+      link(el,'[data-primary]',b.primary.url,'Download '+(b.packageAsset?(os==='macos'?'DMG':os==='windows'?'ZIP':'DEB'):'binary')+' · '+sizeLabel(b.primary));
+      text(el,'[data-filename]',b.primary.name);
+      hide(el,'[data-package-instructions]',!b.packageAsset);hide(el,'[data-raw-instructions]',!!b.packageAsset);
+      const cmd=installCommand(os,b);text(el,'[data-install]',cmd);hide(el,'[data-install-block]',!cmd);
+      link(el,'[data-app]',b.app?.url);hide(el,'[data-app-row]',!b.app||b.app===b.primary);
+      link(el,'[data-cli]',b.cli?.url);hide(el,'[data-cli-row]',!b.cli);
+      link(el,'[data-sums]',b.checksums?.url);hide(el,'[data-sums-row]',!b.checksums);
+      link(el,'[data-release]',b.release.url);text(el,'[data-check-command]',checksumCommand(os,b));
+      text(el,'[data-digest]',b.primary.digest||'');hide(el,'[data-digest]',!b.primary.digest);
+    }
+    releaseStatus.textContent='Release information refreshed directly from GitHub. Latest compatible published version per architecture (including previews).';
+  }catch{releaseStatus.textContent=(releaseStatus.textContent||'')+' Live GitHub refresh unavailable; showing the bundled snapshot. See official releases for changes.';}
+}
+refresh();
+</script>
