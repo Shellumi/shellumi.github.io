@@ -76,3 +76,5 @@ const homepageDownloads = await readFile(new URL('../dist/home-download.js',impo
 if (!homepageDownloads.includes('export const snapshot =') || !homepageDownloads.includes('function latestBuild')) throw Error('Missing shared homepage release selector');
 for (const match of home.matchAll(/src="(\/gallery\/[a-z0-9-]+\.webp)"/g)) await readFile(new URL('../dist'+match[1],import.meta.url));
 console.log('Verified real screenshot references, discovery tab and shared homepage download module.');
+
+if (home.includes('class="chrome"') || home.includes('shellumi — dashboard</span>')) throw Error("Duplicate decorative dashboard window chrome");
