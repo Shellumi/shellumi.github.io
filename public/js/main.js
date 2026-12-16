@@ -527,44 +527,79 @@ const OS = {
   });
 
   /* ============ GALLERY ============ */
-  // Native horizontal scrolling remains independent of the page's vertical scroll.
+  // The page supplies vertical travel; the sticky gallery never intercepts wheel events.
+  const gallery = $('#gallery'), galleryPin = $('.gallery__pin', gallery);
   const galleryTrack = $('#gTrack'), galleryShots = $$('.shot', galleryTrack);
-  const galleryPrev = $('#gPrev'), galleryNext = $('#gNext');
-  let galleryCurrent = 0, galleryFrame = 0;
+  const galleryPrev = $('#gPrev'), galleryNext = $('#gNext'), galleryHint = $('#gHint');
+  const galleryMedia = matchMedia('(min-width: 760px) and (min-height: 480px)');
+  const gallerySpeed = 1.65;
+  let galleryCurrent = 0, galleryFrame = 0, galleryTravel = 0, galleryRange = 0;
+  let galleryMode = false;
+  function galleryLimit() { return Math.max(0, galleryTrack.scrollWidth - galleryTrack.clientWidth); }
+  function galleryStart() { return scrollY + gallery.getBoundingClientRect().top; }
   function updateGallery() {
     galleryFrame = 0;
-    const rect = galleryTrack.getBoundingClientRect();
-    const center = rect.left + rect.width / 2;
+    if (galleryMode) {
+      const fraction = Math.max(0, Math.min(1, (scrollY - galleryStart()) / Math.max(1, galleryTravel)));
+      galleryTrack.scrollLeft = fraction * galleryRange;
+    }
+    const rect = galleryTrack.getBoundingClientRect(), center = rect.left + rect.width / 2;
     let nearest = 0, best = Infinity;
     galleryShots.forEach((shot, i) => {
-      const r = shot.getBoundingClientRect();
-      const distance = Math.abs(r.left + r.width / 2 - center);
+      const r = shot.getBoundingClientRect(), distance = Math.abs(r.left + r.width / 2 - center);
       if (distance < best) { best = distance; nearest = i; }
     });
-    const limit = Math.max(0, galleryTrack.scrollWidth - galleryTrack.clientWidth);
-    const left = galleryTrack.scrollLeft;
+    const limit = galleryLimit(), left = galleryTrack.scrollLeft;
     galleryCurrent = left < 2 ? 0 : left >= limit - 2 ? galleryShots.length - 1 : nearest;
     $('#gCount').textContent = String(galleryCurrent + 1).padStart(2, '0') + ' / ' + String(galleryShots.length).padStart(2, '0');
-    $('#gBar').style.transform = `scaleX(${(galleryCurrent + 1) / galleryShots.length})`;
+    $('#gBar').style.transform = `scaleX(${limit ? left / limit : 1})`;
     galleryPrev.disabled = left < 2;
     galleryNext.disabled = left >= limit - 2;
   }
   function queueGalleryUpdate() { if (!galleryFrame) galleryFrame = requestAnimationFrame(updateGallery); }
+  function measureGallery() {
+    const active = !reduce && galleryMedia.matches && CSS.supports('overflow', 'clip');
+    galleryMode = active;
+    gallery.classList.toggle('gallery--scroll', active);
+    gallery.style.removeProperty('--gallery-height');
+    galleryTrack.style.removeProperty('--gallery-card-width');
+    if (active) {
+      // The sticky element has a definite viewport height and three bounded rows.
+      // Measure the screenshot row after the header and controls have taken their space.
+      const cardWidth = Math.max(1, Math.min(780, galleryTrack.clientWidth * .78, (galleryTrack.clientHeight - 36) * 1.6));
+      galleryTrack.style.setProperty('--gallery-card-width', cardWidth + 'px');
+      galleryRange = galleryLimit();
+      galleryTravel = Math.ceil(galleryRange / gallerySpeed);
+      gallery.style.setProperty('--gallery-height', (galleryPin.offsetHeight + galleryTravel) + 'px');
+    } else {
+      galleryRange = galleryTravel = 0;
+    }
+    galleryHint.textContent = active ? 'Scroll to explore' : 'Swipe or use arrows';
+    updateGallery();
+  }
   function moveGallery(direction) {
     const next = Math.max(0, Math.min(galleryShots.length - 1, galleryCurrent + direction));
     const r = galleryShots[next].getBoundingClientRect(), trackRect = galleryTrack.getBoundingClientRect();
-    galleryTrack.scrollTo({left: galleryTrack.scrollLeft + r.left + r.width / 2 - trackRect.left - trackRect.width / 2, behavior: reduce ? 'auto' : 'smooth'});
+    const offset = Math.max(0, Math.min(galleryLimit(), galleryTrack.scrollLeft + r.left + r.width / 2 - trackRect.left - trackRect.width / 2));
+    if (galleryMode && galleryRange > 0) {
+      const top = galleryStart() + offset / galleryRange * galleryTravel;
+      if (lenis) lenis.scrollTo(top, {duration:.65});
+      else window.scrollTo({top, behavior:'smooth'});
+    } else galleryTrack.scrollTo({left:offset, behavior:reduce?'auto':'smooth'});
   }
   galleryPrev.hidden = false; galleryNext.hidden = false;
   galleryPrev.addEventListener('click', () => moveGallery(-1));
   galleryNext.addEventListener('click', () => moveGallery(1));
-  galleryTrack.addEventListener('scroll', queueGalleryUpdate, {passive:true});
+  galleryTrack.addEventListener('scroll', () => { if (!galleryMode) queueGalleryUpdate(); }, {passive:true});
   galleryTrack.addEventListener('keydown', e => {
     if (e.target !== galleryTrack || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
     e.preventDefault(); moveGallery(e.key === 'ArrowLeft' ? -1 : 1);
   });
-  addEventListener('resize', queueGalleryUpdate, {passive:true});
-  updateGallery();
+  addEventListener('scroll', () => { if (galleryMode) queueGalleryUpdate(); }, {passive:true});
+  addEventListener('resize', measureGallery, {passive:true});
+  galleryMedia.addEventListener('change', measureGallery);
+  if (document.fonts?.ready) document.fonts.ready.then(measureGallery);
+  measureGallery();
 
   /* ============ MOTION ============ */
   if (!hasGSAP || reduce) {

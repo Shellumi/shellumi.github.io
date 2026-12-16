@@ -92,6 +92,7 @@ if (designJs.includes("classList.add('is-hidden')") || designCss.includes('.nav.
 for (const marker of ['id="dlPlatforms"','id="dlReleaseGhost"','Browse for other releases']) if (!home.includes(marker)) throw Error('Missing download interface: '+marker);
 if (!designJs.includes('ghost.textContent = version ? version[1].padStart') || !designJs.includes('if (p.id === device.os) continue;') || !designJs.includes('other.href = LINKS.releases')) throw Error('Missing dynamic release watermark or alternative platform cards');
 
-if (designJs.includes('trigger: galleryPin') || designCss.includes('.gallery__pin.is-pinned')) throw Error('Gallery must remain in normal page flow');
 for(const marker of ['id="gPrev"','id="gNext"','data-lenis-prevent-horizontal']) if(!home.includes(marker))throw Error('Missing native gallery navigation: '+marker);
-if(!designJs.includes('galleryTrack.scrollTo')||!designCss.includes('scroll-snap-type:x mandatory'))throw Error('Native gallery scrolling missing');
+
+if(!designJs.includes('galleryTrack.scrollLeft = fraction * galleryRange') || !designCss.includes('.gallery--scroll .gallery__pin{position:sticky') || !designCss.includes('grid-template-rows:auto minmax(0,1fr) auto') || !designCss.includes('gallery__track::-webkit-scrollbar{display:none}'))throw Error('Missing vertical-to-horizontal gallery or viewport constraints');
+if(designJs.includes("addEventListener('wheel'") || designJs.includes('trigger: galleryPin'))throw Error('Gallery must not hijack wheel input or use ScrollTrigger pinning');
