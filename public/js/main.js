@@ -366,31 +366,72 @@ const OS = {
         main.href = '/download/#' + platform.id;
         detected.textContent = 'Detected for your system';
       }
+      const cards = $('#dlPlatforms'), ghost = $('#dlReleaseGhost');
       function render(releases){
-        other.href = releases[0]?.url || LINKS.releases;
+        const latest = releases[0];
+        other.href = LINKS.releases;
+        const version = latest?.tag.match(/^v?\d+\.\d+\.(\d+)(?:[-+].*)?$/);
+        ghost.textContent = version ? version[1].padStart(2, '0') : '';
+        ghost.title = latest?.tag || '';
         choices.replaceChildren(); choices.hidden = true;
         const build = device.arch && platform ? latestBuild(releases, platform.id, device.arch) : null;
         if (build) {
           main.href = build.primary.url;
           title.textContent = 'Download for ' + platform.label;
           detail.textContent = build.release.tag + ' · ' + device.arch + ' · ' + sizeLabel(build.primary) + (build.release.prerelease ? ' · Pre-release' : '');
-          other.href = build.release.url;
-          return;
+        } else {
+          main.href = platform ? '/download/#' + platform.id : '/download/';
+          title.textContent = platform ? 'Choose your ' + platform.label + ' build' : 'Browse desktop builds';
+          detail.textContent = latest?.tag ? latest.tag + ' · Select platform / architecture' : 'Choose platform / architecture';
+          if (platform) for (const target of platform.targets) {
+            const candidate = latestBuild(releases, platform.id, target.arch);
+            if (!candidate) continue;
+            const link = document.createElement('a');
+            link.className = 'dl-other mono';
+            link.href = candidate.primary.url;
+            link.textContent = target.label + ' · ' + candidate.release.tag + ' ↗';
+            choices.append(link);
+          }
+          choices.hidden = !choices.children.length;
         }
-        main.href = platform ? '/download/#' + platform.id : '/download/';
-        title.textContent = platform ? 'Choose your ' + platform.label + ' build' : 'Browse desktop builds';
-        detail.textContent = releases[0]?.tag ? releases[0].tag + ' · Select platform / architecture' : 'Choose platform / architecture';
-        if (!platform) return;
-        for (const target of platform.targets) {
-          const candidate = latestBuild(releases, platform.id, target.arch);
-          if (!candidate) continue;
-          const link = document.createElement('a');
-          link.className = 'dl-other mono';
-          link.href = candidate.primary.url;
-          link.textContent = target.label + ' · ' + candidate.release.tag + ' ↗';
-          choices.append(link);
+        cards.replaceChildren();
+        for (const p of platforms) {
+          if (p.id === device.os) continue;
+          const row = document.createElement('div');
+          row.className = 'dlrow dl-platform';
+          const icon = document.createElement('span');
+          icon.className = 'dl-platform__icon';
+          icon.setAttribute('aria-hidden', 'true');
+          icon.innerHTML = OS[{macos:'mac',windows:'win',linux:'linux'}[p.id]].icon;
+          const body = document.createElement('div');
+          const heading = document.createElement('b');
+          heading.textContent = p.label;
+          const targets = document.createElement('div');
+          targets.className = 'dl-platform__targets';
+          for (const target of p.targets) {
+            const candidate = latestBuild(releases, p.id, target.arch);
+            if (!candidate) continue;
+            const link = document.createElement('a');
+            link.href = candidate.primary.url;
+            link.textContent = (p.id === 'macos' ? (target.arch === 'arm64' ? 'Apple Silicon' : 'Intel') : target.arch === 'arm64' ? 'ARM64' : 'x64') + ' · ' + candidate.release.tag;
+            link.setAttribute('aria-label', 'Download Shellumi for ' + p.label + ' ' + target.label + ', ' + candidate.release.tag);
+            targets.append(link);
+          }
+          if (!targets.children.length) {
+            const link = document.createElement('a');
+            link.href = '/download/#' + p.id;
+            link.textContent = 'View builds and instructions';
+            targets.append(link);
+          }
+          body.append(heading, targets);
+          const guide = document.createElement('a');
+          guide.href = '/download/#' + p.id;
+          guide.className = 'dl-platform__guide';
+          guide.textContent = '↗';
+          guide.setAttribute('aria-label', p.label + ' download and installation guide');
+          row.append(icon, body, guide);
+          cards.append(row);
         }
-        choices.hidden = !choices.children.length;
       }
       render(snapshot);
       try {
@@ -458,16 +499,11 @@ const OS = {
   }
   const secObs = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; const link = navLinks.find(a => a.getAttribute('href') === '#' + en.target.id) || null; clearTimeout(actT); actT = setTimeout(() => applyActive(link), 140); }), { rootMargin: '-45% 0px -50% 0px' });
   ['topology', 'try', 'features', 'gallery', 'donate'].forEach(id => secObs.observe($('#' + id)));
-  let lastY = scrollY, acc = 0, ticking = false;
+  let ticking = false;
   function onScroll(){
-    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight, d = y - lastY; lastY = y;
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
     navEl.classList.toggle('is-scrolled', y > 60); document.body.classList.toggle('past-hero', y > innerHeight * .75);
     navProg.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
-    // hide on a deliberate scroll down, reveal on any scroll up (hysteresis stops flicker)
-    if (Math.sign(d) !== Math.sign(acc)) acc = 0; acc += d;
-    if (y < 400 || mmenu.classList.contains('open')) navEl.classList.remove('is-hidden');
-    else if (acc > 90) navEl.classList.add('is-hidden');
-    else if (acc < -24) navEl.classList.remove('is-hidden');
     if (y < innerHeight * .5 && activeLink) { clearTimeout(actT); applyActive(null); }
   }
   const onScrollRaf = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; onScroll(); }); } };

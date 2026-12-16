@@ -304,7 +304,7 @@
     <div class="shd">
       <div class="shd__top"><span class="shd__no">05</span><span class="shd__name mono">Get it</span><i class="shd__rule"></i><span class="shd__meta mono">Alpha builds</span></div>
       <div class="shd__main"><h2 class="h2 split">Download <em>Shellumi.</em></h2><p class="lede">Alpha builds for macOS, Linux and Windows. Free, MIT licensed, no account.</p></div>
-      <span class="shd__ghost" aria-hidden="true">05</span>
+      <span class="shd__ghost" id="dlReleaseGhost" aria-hidden="true"></span>
     </div>
     <div class="dlx">
       <a class="dlmain" id="dlMain" href="/download/" data-cursor="Download">
@@ -317,7 +317,7 @@
         </span>
         <span class="dlmain__go" aria-hidden="true">↗</span>
       </a>
-      <div class="dlside" id="dlSide"><a id="dlOther" class="dl-other mono" href="https://github.com/MJKhaani/Shellumi/releases">Browse other platform ↗</a><div id="dlChoices" class="dl-choices" hidden></div></div>
+      <div class="dlside" id="dlSide"><div id="dlChoices" class="dl-choices" hidden></div><div id="dlPlatforms" class="dl-platforms"><a class="dlrow" href="/download/#macos"><img src="/icons/os_macos.png" alt="" width="36" height="36"><span><b>macOS</b><small>Apple Silicon and Intel builds</small></span><i aria-hidden="true">↗</i></a><a class="dlrow" href="/download/#windows"><img src="/icons/os_windows.png" alt="" width="36" height="36"><span><b>Windows</b><small>Desktop builds</small></span><i aria-hidden="true">↗</i></a><a class="dlrow" href="/download/#linux"><img src="/icons/os_linux.png" alt="" width="36" height="36"><span><b>Linux</b><small>Desktop builds</small></span><i aria-hidden="true">↗</i></a></div><a id="dlOther" class="dl-other mono" href="https://github.com/MJKhaani/Shellumi/releases">Browse for other releases ↗</a></div>
       <div class="dlsrc">
         <p class="mono">Prefer source?</p>
         <div class="cmdbox mono"><span>$</span><code id="cloneCmd">git clone https://github.com/MJKhaani/Shellumi</code><button type="button" id="cloneCopy" aria-label="Copy clone command">Copy</button></div>

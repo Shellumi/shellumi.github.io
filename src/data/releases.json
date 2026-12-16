@@ -2,6 +2,300 @@
   "updatedAt": "2026-12-03T19:00:00Z",
   "client": [
     {
+      "tag": "v0.0.6-alpha",
+      "url": "https://github.com/MJKhaani/Shellumi/releases/tag/v0.0.6-alpha",
+      "prerelease": true,
+      "publishedAt": "2026-12-16T17:53:33Z",
+      "assets": [
+        {
+          "name": "release-provenance.json",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.6-alpha/release-provenance.json",
+          "size": 173,
+          "digest": "sha256:2bcc5a4e87e0c3263ae3830d12fa35d589d4bfbe7cdacc051dd6369cc9d75189"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.6-alpha/SHA256SUMS.txt",
+          "size": 1368,
+          "digest": "sha256:d05e5f15bbc87e7602e1c67d09a112d94fb145b444b925c7f36b49ce4f29ecb4"
+        },
+        {
+          "name": "Shellumi-0.0.6-alpha-macos-arm64.dmg",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.6-alpha/Shellumi-0.0.6-alpha-macos-arm64.dmg",
+          "size": 107368556,
+          "digest": "sha256:b7d66f6a38c694841f5ede4cbab100ac2ffe7335f32c9eabc8545a5a9dba6451"
+        },
+        {
+          "name": "Shellumi-0.0.6-alpha-macos-x86_64.dmg",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.6-alpha/Shellumi-0.0.6-alpha-macos-x86_64.dmg",
+          "size": 108700821,
+          "digest": "sha256:9199c0c268d17b702a4fb27892bec5fda239432a9adf68dd6996116304b071c4"
+        },
+        {
+          "name": "shellumi-0.0.6-alpha-windows-x86_64.zip",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.6-alpha/shellumi-0.0.6-alpha-windows-x86_64.zip",
+          "size": 127624598,
+          "digest": "sha256:6a1fbe0976d9264fef4e747184b250c1d0e546f90f6e1e757e244c5bbce0e618"
+        },
+        {
+          "name": "shellumi-app-linux-x86_64",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.6-alpha/shellumi-app-linux-x86_64",
+          "size": 164008296,
+          "digest": "sha256:117aa91bbc088cd3d549f858da1d133588f39100ed7ed82d4004651328a54617"
+        },
+        {
+          "name": "shellumi-app-macos-arm64",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.6-alpha/shellumi-app-macos-arm64",
+          "size": 126768912,
+          "digest": "sha256:7b818b4ca10cb46cbbdf0425b8ea25512057e33a442767980d0fb7ea181a902b"
+        },
+        {
+          "name": "shellumi-app-macos-x86_64",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.6-alpha/shellumi-app-macos-x86_64",
+          "size": 132598832,
+          "digest": "sha256:cd348aed025398b1a74b9a0f52177138dc0c51e9714cb3ee4bc6ee22d9ead7b3"
+        },
+        {
+          "name": "shellumi-app-windows-x86_64.exe",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.6-alpha/shellumi-app-windows-x86_64.exe",
+          "size": 138068480,
+          "digest": "sha256:dce4a4f85a7be8933ca37e15e5c0b74fdae0a4cc2d29b71d1d90d3494d940a58"
+        },
+        {
+          "name": "shellumi-cli-linux-x86_64",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.6-alpha/shellumi-cli-linux-x86_64",
+          "size": 38480984,
+          "digest": "sha256:6fc386c7f107736d2e8c983656a083bdcab8558c26a78be28b47610a12c29e46"
+        },
+        {
+          "name": "shellumi-cli-macos-arm64",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.6-alpha/shellumi-cli-macos-arm64",
+          "size": 32350496,
+          "digest": "sha256:b98ff77128a7353074f92deeb9c4bc2a2f13a6bd08e7127845d3b5ff7f65e3d1"
+        },
+        {
+          "name": "shellumi-cli-macos-x86_64",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.6-alpha/shellumi-cli-macos-x86_64",
+          "size": 35432272,
+          "digest": "sha256:abf929d9e8f97830af7a012e4b8a75c3a6899d5dbcaa7339d83616aba07dc757"
+        },
+        {
+          "name": "shellumi-cli-windows-x86_64.exe",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.6-alpha/shellumi-cli-windows-x86_64.exe",
+          "size": 35333632,
+          "digest": "sha256:7132f832cf305211d7f575b135b708666fb6b2bdfb624ede3ef601ab240fb157"
+        },
+        {
+          "name": "shellumi-sbom-metadata.json",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.6-alpha/shellumi-sbom-metadata.json",
+          "size": 4911485,
+          "digest": "sha256:be6b6660cdcd66436b2148e09f266b56f81aa833d0f5c12940d865a2bc9ad9a3"
+        },
+        {
+          "name": "shellumi_0.0.6-alpha_amd64.deb",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.6-alpha/shellumi_0.0.6-alpha_amd64.deb",
+          "size": 68831330,
+          "digest": "sha256:c42e57d901c27784e3114e11ba25ff335e9a601982b0c1e08d7d5996aa956202"
+        }
+      ]
+    },
+    {
+      "tag": "v0.0.5-alpha",
+      "url": "https://github.com/MJKhaani/Shellumi/releases/tag/v0.0.5-alpha",
+      "prerelease": true,
+      "publishedAt": "2026-12-08T11:07:09Z",
+      "assets": [
+        {
+          "name": "release-provenance.json",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.5-alpha/release-provenance.json",
+          "size": 173,
+          "digest": "sha256:722e316eee9cc29456a3ffa4e6cfaee40ae4cf236c0752916ca0523880ef1ae4"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.5-alpha/SHA256SUMS.txt",
+          "size": 1368,
+          "digest": "sha256:26239339a2602f51ebc694d7db9e9a9ec34845d0cacc7be5d0c4d4f70dcd4118"
+        },
+        {
+          "name": "Shellumi-0.0.5-alpha-macos-arm64.dmg",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.5-alpha/Shellumi-0.0.5-alpha-macos-arm64.dmg",
+          "size": 99870136,
+          "digest": "sha256:856a584ff393ddd701765ed2615666a84cb05c07a5d6b56ef3e1743543fa3a56"
+        },
+        {
+          "name": "Shellumi-0.0.5-alpha-macos-x86_64.dmg",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.5-alpha/Shellumi-0.0.5-alpha-macos-x86_64.dmg",
+          "size": 103185592,
+          "digest": "sha256:72aff935d440911b26e175084b6aec0e162d70e6d12557e0ab7a87d3e2180bb0"
+        },
+        {
+          "name": "shellumi-0.0.5-alpha-windows-x86_64.zip",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.5-alpha/shellumi-0.0.5-alpha-windows-x86_64.zip",
+          "size": 121846070,
+          "digest": "sha256:2bfa2ba95ea7f8b65bb836d4edc1644fef72feb4d1bf4071a878420f994702e5"
+        },
+        {
+          "name": "shellumi-app-linux-x86_64",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.5-alpha/shellumi-app-linux-x86_64",
+          "size": 153718688,
+          "digest": "sha256:4cd38e79e1e69002cb2adbf433dcd5eecf9e9d58e9f7c7d5b72e2a2200acab86"
+        },
+        {
+          "name": "shellumi-app-macos-arm64",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.5-alpha/shellumi-app-macos-arm64",
+          "size": 117797536,
+          "digest": "sha256:910c7c345fd4c1653b99a3e8a65104563b8100d7b3c6a14d896211b1c5a3c262"
+        },
+        {
+          "name": "shellumi-app-macos-x86_64",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.5-alpha/shellumi-app-macos-x86_64",
+          "size": 123114864,
+          "digest": "sha256:5c6415c46f74a9a73c083dbce2f4ee91bf42bb9d21475d08c248c636a666136f"
+        },
+        {
+          "name": "shellumi-app-windows-x86_64.exe",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.5-alpha/shellumi-app-windows-x86_64.exe",
+          "size": 128439808,
+          "digest": "sha256:cde53529d3d382e60b73bc6dff40817b70af68b4cdc29dfd39cfa56112ed96f9"
+        },
+        {
+          "name": "shellumi-cli-linux-x86_64",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.5-alpha/shellumi-cli-linux-x86_64",
+          "size": 37428960,
+          "digest": "sha256:039b70a500f27b1df8e4b6539e9809f3ef37636dfc85c1ebaa2b9a43bb68ec12"
+        },
+        {
+          "name": "shellumi-cli-macos-arm64",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.5-alpha/shellumi-cli-macos-arm64",
+          "size": 31419344,
+          "digest": "sha256:8e791ada68d9731712fbe28cfd00a6ba4744a4d75c2a664dd8e2ada3811553cc"
+        },
+        {
+          "name": "shellumi-cli-macos-x86_64",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.5-alpha/shellumi-cli-macos-x86_64",
+          "size": 34497368,
+          "digest": "sha256:dc99a07f43337a079e648b2e47301edcdbdae9e67d2caef2695e222e45151bed"
+        },
+        {
+          "name": "shellumi-cli-windows-x86_64.exe",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.5-alpha/shellumi-cli-windows-x86_64.exe",
+          "size": 34197504,
+          "digest": "sha256:8d728cd9034047b2bb0b58b3d4b38721686508628b2b587860e891682648538e"
+        },
+        {
+          "name": "shellumi-sbom-metadata.json",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.5-alpha/shellumi-sbom-metadata.json",
+          "size": 4870591,
+          "digest": "sha256:5b23c0d8d9dd9f02614c5e524406031c57b4fa7a6486895cb18ee5e0158af7c2"
+        },
+        {
+          "name": "shellumi_0.0.5-alpha_amd64.deb",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.5-alpha/shellumi_0.0.5-alpha_amd64.deb",
+          "size": 65378548,
+          "digest": "sha256:3c141dbe5816eb0819301ddb57fb41b1cc5e37709827f3d6e2b6e78fef0c9902"
+        }
+      ]
+    },
+    {
+      "tag": "v0.0.4-alpha",
+      "url": "https://github.com/MJKhaani/Shellumi/releases/tag/v0.0.4-alpha",
+      "prerelease": true,
+      "publishedAt": "2026-12-05T11:18:08Z",
+      "assets": [
+        {
+          "name": "release-provenance.json",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.4-alpha/release-provenance.json",
+          "size": 173,
+          "digest": "sha256:7fed7994f028a7462b8b79f407ad94ca86fdfa8693fc68eeb2cab7eec592b10e"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.4-alpha/SHA256SUMS.txt",
+          "size": 1368,
+          "digest": "sha256:2ed07bbe67a77beabda74d4567cb8ff1b56455cacbd9da833040ba0a26a2a361"
+        },
+        {
+          "name": "Shellumi-0.0.4-alpha-macos-arm64.dmg",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.4-alpha/Shellumi-0.0.4-alpha-macos-arm64.dmg",
+          "size": 97477970,
+          "digest": "sha256:8923be537b46f7580d1449b56008ba5b16a7b74b0f2274c152d099827d238baf"
+        },
+        {
+          "name": "Shellumi-0.0.4-alpha-macos-x86_64.dmg",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.4-alpha/Shellumi-0.0.4-alpha-macos-x86_64.dmg",
+          "size": 99499266,
+          "digest": "sha256:a3e4bf2a28d342cc7d5a59aaa6a48c15a968204da8ce710998af5879be029488"
+        },
+        {
+          "name": "shellumi-0.0.4-alpha-windows-x86_64.zip",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.4-alpha/shellumi-0.0.4-alpha-windows-x86_64.zip",
+          "size": 118025125,
+          "digest": "sha256:7d1a20fd39199f3cf6aa58c192ca10d9dffffa31a1b8467ce003c62630753e2e"
+        },
+        {
+          "name": "shellumi-app-linux-x86_64",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.4-alpha/shellumi-app-linux-x86_64",
+          "size": 143636280,
+          "digest": "sha256:0e89336e67c88f2a3fda1f98095662da626304b6bd3251553f2a70d8ae7ad207"
+        },
+        {
+          "name": "shellumi-app-macos-arm64",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.4-alpha/shellumi-app-macos-arm64",
+          "size": 111593488,
+          "digest": "sha256:c56481f624cc05ab5080ce6134c84bab37dcd59a205ceb95d8f8468503705d21"
+        },
+        {
+          "name": "shellumi-app-macos-x86_64",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.4-alpha/shellumi-app-macos-x86_64",
+          "size": 116605624,
+          "digest": "sha256:e3c764809f322c4725d21559629c90648d6ad696b573da92f03b1372c52b3c76"
+        },
+        {
+          "name": "shellumi-app-windows-x86_64.exe",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.4-alpha/shellumi-app-windows-x86_64.exe",
+          "size": 121229824,
+          "digest": "sha256:100945a7fb4db151d5251cef8151d08bc05b5c68cfde7f65d6b03bb8216d12e8"
+        },
+        {
+          "name": "shellumi-cli-linux-x86_64",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.4-alpha/shellumi-cli-linux-x86_64",
+          "size": 32008664,
+          "digest": "sha256:50a31934e52617fa3f34ee9f4979e0079492236ecd298d7ff82e545c4c295090"
+        },
+        {
+          "name": "shellumi-cli-macos-arm64",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.4-alpha/shellumi-cli-macos-arm64",
+          "size": 26785536,
+          "digest": "sha256:32d149496a026e3a039e7ff2b66523c4666d7b4350172dca2327e855a5ab99df"
+        },
+        {
+          "name": "shellumi-cli-macos-x86_64",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.4-alpha/shellumi-cli-macos-x86_64",
+          "size": 29785152,
+          "digest": "sha256:10d7f8bbad830d1d1da186a3e7590554410a421d1d5e2322c7fd26fd015367da"
+        },
+        {
+          "name": "shellumi-cli-windows-x86_64.exe",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.4-alpha/shellumi-cli-windows-x86_64.exe",
+          "size": 30378496,
+          "digest": "sha256:609f54ae086285faf614c7601de1190d6287a8e4318e14ed58de32715621593b"
+        },
+        {
+          "name": "shellumi-sbom-metadata.json",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.4-alpha/shellumi-sbom-metadata.json",
+          "size": 4760309,
+          "digest": "sha256:8236374161a7a01a3877fcc2164ebe786b72e3cbc7ea18a7300de66c9c5615de"
+        },
+        {
+          "name": "shellumi_0.0.4-alpha_amd64.deb",
+          "url": "https://github.com/MJKhaani/Shellumi/releases/download/v0.0.4-alpha/shellumi_0.0.4-alpha_amd64.deb",
+          "size": 61970288,
+          "digest": "sha256:18fe3c32b2a825501e6c7227d5822e1d2ea8144350747923581bc0cf7d86046b"
+        }
+      ]
+    },
+    {
       "tag": "v0.0.3-alpha",
       "url": "https://github.com/MJKhaani/Shellumi/releases/tag/v0.0.3-alpha",
       "prerelease": true,
