@@ -526,6 +526,46 @@ const OS = {
     walk(el);
   });
 
+  /* ============ GALLERY ============ */
+  // Native horizontal scrolling remains independent of the page's vertical scroll.
+  const galleryTrack = $('#gTrack'), galleryShots = $$('.shot', galleryTrack);
+  const galleryPrev = $('#gPrev'), galleryNext = $('#gNext');
+  let galleryCurrent = 0, galleryFrame = 0;
+  function updateGallery() {
+    galleryFrame = 0;
+    const rect = galleryTrack.getBoundingClientRect();
+    const center = rect.left + rect.width / 2;
+    let nearest = 0, best = Infinity;
+    galleryShots.forEach((shot, i) => {
+      const r = shot.getBoundingClientRect();
+      const distance = Math.abs(r.left + r.width / 2 - center);
+      if (distance < best) { best = distance; nearest = i; }
+    });
+    const limit = Math.max(0, galleryTrack.scrollWidth - galleryTrack.clientWidth);
+    const left = galleryTrack.scrollLeft;
+    galleryCurrent = left < 2 ? 0 : left >= limit - 2 ? galleryShots.length - 1 : nearest;
+    $('#gCount').textContent = String(galleryCurrent + 1).padStart(2, '0') + ' / ' + String(galleryShots.length).padStart(2, '0');
+    $('#gBar').style.transform = `scaleX(${(galleryCurrent + 1) / galleryShots.length})`;
+    galleryPrev.disabled = left < 2;
+    galleryNext.disabled = left >= limit - 2;
+  }
+  function queueGalleryUpdate() { if (!galleryFrame) galleryFrame = requestAnimationFrame(updateGallery); }
+  function moveGallery(direction) {
+    const next = Math.max(0, Math.min(galleryShots.length - 1, galleryCurrent + direction));
+    const r = galleryShots[next].getBoundingClientRect(), trackRect = galleryTrack.getBoundingClientRect();
+    galleryTrack.scrollTo({left: galleryTrack.scrollLeft + r.left + r.width / 2 - trackRect.left - trackRect.width / 2, behavior: reduce ? 'auto' : 'smooth'});
+  }
+  galleryPrev.hidden = false; galleryNext.hidden = false;
+  galleryPrev.addEventListener('click', () => moveGallery(-1));
+  galleryNext.addEventListener('click', () => moveGallery(1));
+  galleryTrack.addEventListener('scroll', queueGalleryUpdate, {passive:true});
+  galleryTrack.addEventListener('keydown', e => {
+    if (e.target !== galleryTrack || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    e.preventDefault(); moveGallery(e.key === 'ArrowLeft' ? -1 : 1);
+  });
+  addEventListener('resize', queueGalleryUpdate, {passive:true});
+  updateGallery();
+
   /* ============ MOTION ============ */
   if (!hasGSAP || reduce) {
     root.classList.remove('is-booting');
@@ -554,7 +594,7 @@ const OS = {
   }
 
   // section headers: number chip pops, rule draws, ghost numeral parallax
-  $$('.shd, .gallery__head, .manifesto .wrap').forEach(h => {
+  $('.shd, .manifesto .wrap').forEach(h => {
     const rule = $('.shd__rule', h), no = $('.shd__no', h), ghost = $('.shd__ghost', h); if (!rule) return;
     const st = { trigger: h, start: 'top 88%' };
     gsap.from(rule, { scaleX: 0, duration: 1.5, ease: 'expo.out', scrollTrigger: st });
@@ -587,25 +627,6 @@ const OS = {
   rise('.uses__grid > div', '.uses__grid');
   rise('.open__body', '.open__body', { y: 24, duration: .7 });
 
-  // Pin only when there is enough viewport space. Short/mobile screens use native horizontal scrolling.
-  const galleryPin = $('.gallery__pin'), track = $('#gTrack'), shots = $$('.shot', track);
-  function galleryProgress(progress) {
-    const value = Math.max(0, Math.min(1, progress));
-    $('#gBar').style.transform = `scaleX(${value})`;
-    $('#gCount').textContent = String(Math.min(shots.length, Math.floor(value * shots.length) + 1)).padStart(2, '0') + ' / ' + String(shots.length).padStart(2, '0');
-  }
-  track.addEventListener('scroll', () => {
-    if (!galleryPin.classList.contains('is-pinned')) galleryProgress(track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth));
-  }, {passive:true});
-  gsap.matchMedia().add('(min-width: 760px) and (min-height: 600px)', () => {
-    galleryPin.classList.add('is-pinned');
-    track.scrollLeft = 0;
-    const dist = () => Math.max(0, track.scrollWidth - galleryPin.clientWidth);
-    gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: galleryPin, start: 'top top', end: () => '+=' + Math.max(1, dist()), pin: true, scrub: .8, invalidateOnRefresh: true, anticipatePin: 1,
-      onUpdate: s => galleryProgress(s.progress) } });
-    return () => { galleryPin.classList.remove('is-pinned'); galleryProgress(0); };
-  });
-  // Never translate individual images inside their clipped frames.
   gsap.to('.hero__inner', { yPercent: 12, opacity: .25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   // Keep the curtain and entrance on one timeline so each frame has a single visual state.

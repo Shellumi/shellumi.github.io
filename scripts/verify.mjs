@@ -86,9 +86,12 @@ for(const name of ["overview","terminal","sftp","rdp","hosts","google-drive","cl
 if(!home.includes('class="mock real-panel real-panel--info real-panel--vault"')||!home.includes('src="/icons/vaults.png"')) throw Error("Missing original vault icon");
 if(home.includes('class="sr-only">Run shellumi-cli')||home.includes('/gallery/dashboard.webp')||home.includes('/gallery/terminal-splits.webp'))throw Error("Obsolete homepage asset or ticker content");
 
-if (!designCss.includes('grid-template-rows:auto minmax(0,1fr) auto') || !designCss.includes('height:100svh;min-height:0;max-height:100svh') || !designJs.includes('(min-width: 760px) and (min-height: 600px)')) throw Error('Gallery viewport fitting or short-screen fallback missing');
 if (designJs.includes('containerAnimation: gTween')) throw Error('Gallery screenshot parallax can clip image content');
 
 if (designJs.includes("classList.add('is-hidden')") || designCss.includes('.nav.is-hidden')) throw Error('Navigation must stay visible while scrolling');
 for (const marker of ['id="dlPlatforms"','id="dlReleaseGhost"','Browse for other releases']) if (!home.includes(marker)) throw Error('Missing download interface: '+marker);
 if (!designJs.includes('ghost.textContent = version ? version[1].padStart') || !designJs.includes('if (p.id === device.os) continue;') || !designJs.includes('other.href = LINKS.releases')) throw Error('Missing dynamic release watermark or alternative platform cards');
+
+if (designJs.includes('trigger: galleryPin') || designCss.includes('.gallery__pin.is-pinned')) throw Error('Gallery must remain in normal page flow');
+for(const marker of ['id="gPrev"','id="gNext"','data-lenis-prevent-horizontal']) if(!home.includes(marker))throw Error('Missing native gallery navigation: '+marker);
+if(!designJs.includes('galleryTrack.scrollTo')||!designCss.includes('scroll-snap-type:x mandatory'))throw Error('Native gallery scrolling missing');
