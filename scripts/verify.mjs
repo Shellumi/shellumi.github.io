@@ -11,7 +11,7 @@ for (const path of paths) {
 console.log('Verified ' + paths.length + ' built pages and their internal directory links.');
 
 const home = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
-for (const marker of ['id="topology"', 'id="vstage"', 'Work vault', 'Lab vault', 'Personal vault', 'Conceptual demo', 'id="termIn"', 'id="features"', 'id="cmdk"', 'id="download"', 'id="donate"', 'href="/download/"', 'href="/docs/"', 'href="/css/style.css"', 'src="/js/main.js"', 'donations are not enabled'.toLowerCase()]) {
+for (const marker of ['id="topology"', 'id="vstage"', 'Work vault', 'Lab vault', 'Personal vault', 'Conceptual demo', 'id="term"', 'id="dlOther"', '07 / Discovery', 'id="features"', 'id="cmdk"', 'id="download"', 'id="donate"', 'href="/download/"', 'href="/docs/"', 'href="/css/style.css"', 'src="/js/main.js"', 'donations are not enabled'.toLowerCase()]) {
   if (!home.toLowerCase().includes(marker.toLowerCase())) throw Error('Missing new homepage element: ' + marker);
 }
 const designCss = await readFile(new URL('../dist/css/style.css', import.meta.url), 'utf8');
@@ -19,7 +19,7 @@ const designJs = await readFile(new URL('../dist/js/main.js', import.meta.url), 
 for (const marker of ['prefers-reduced-motion:reduce', '.no-motion .gallery__pin']) {
   if (!designCss.includes(marker)) throw Error('Missing motion safeguard: ' + marker);
 }
-for (const marker of ["'no-motion'", "if (!hasGSAP || reduce)", "'/download/#' + routes[key]", "if (!selected.addr) return", "COINS.filter(c => c.addr)"]) {
+for (const marker of ["'no-motion'", "if (!hasGSAP || reduce)", "import('/home-download.js')", "if (!selected.addr) return", "COINS.filter(c => c.addr)"]) {
   if (!designJs.includes(marker)) throw Error('Missing homepage interaction safeguard: ' + marker);
 }
 if (/addr:\s*['"][^'"]+['"]/.test(designJs)) throw Error('Unapproved donation wallet address');
@@ -70,3 +70,9 @@ console.log('Verified architecture pages, cross-links and alpha limitations.');
 const download = await readFile(new URL('../dist/download/index.html',import.meta.url),'utf8');
 for (const marker of ['data-platform-choice="macos"','data-platform-choice="windows"','data-platform-choice="linux"','data-build="macos/arm64"','data-build="macos/x86_64"','data-build="windows/x86_64"','data-build="linux/x86_64"','data-check-command','data-install','id="release-status"']) if(!download.includes(marker))throw Error('Missing download markup: '+marker);
 console.log('Verified platform download markup and no-JS fallback structure.');
+
+if (home.includes('id="termIn"') || home.includes('mock__split')) throw Error('Simulated terminal or feature mockup remains');
+const homepageDownloads = await readFile(new URL('../dist/home-download.js',import.meta.url),'utf8');
+if (!homepageDownloads.includes('export const snapshot =') || !homepageDownloads.includes('function latestBuild')) throw Error('Missing shared homepage release selector');
+for (const match of home.matchAll(/src="(\/gallery\/[a-z0-9-]+\.webp)"/g)) await readFile(new URL('../dist'+match[1],import.meta.url));
+console.log('Verified real screenshot references, discovery tab and shared homepage download module.');

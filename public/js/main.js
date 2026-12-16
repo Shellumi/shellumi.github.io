@@ -351,102 +351,61 @@ const OS = {
     copyFeedback = setTimeout(resetCopyLabel, 1700);
   });
 
-  /* ============ DOWNLOAD (detects OS) ============ */
-  (function download(){
-    const ua = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '') + ' ' + navigator.userAgent;
-    const mobile = navigator.userAgentData?.mobile || /iphone|ipad|ipod|android/i.test(ua)
-      || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    const routes = { mac: 'macos', win: 'windows', linux: 'linux' };
-    let key = null, detected = false;
-    if (mobile) key = null;
-    else if (/win/i.test(ua)) { key = 'win'; detected = true; }
-    else if (/mac/i.test(ua)) { key = 'mac'; detected = true; }
-    else if (/linux|x11/i.test(ua) && !/cros/i.test(ua)) { key = 'linux'; detected = true; }
-    if (key) {
-      $('#dlTitle').textContent = 'Download for ' + OS[key].name;
-      $('#dlMain').href = '/download/#' + routes[key];
-      $('#dlOsIcon').innerHTML = OS[key].icon;
-      $('#dlDetected').textContent = detected ? 'Detected for your system' : 'Recommended';
-    } else {
-      $('#dlTitle').textContent = 'Browse desktop builds';
-      $('#dlDetected').textContent = 'Desktop releases';
-    }
-    $('#dlSide').innerHTML = Object.keys(OS).filter(k => k !== key).map(k => `<a class="dlrow" href="/download/#${routes[k]}">${OS[k].icon}<span><b>${OS[k].name}</b><small>Latest build · installation guide</small></span><i aria-hidden="true">↗</i></a>`).join('');
+  /* ============ DOWNLOAD (shared release selector) ============ */
+  (async function download(){
+    const main = $('#dlMain'), title = $('#dlTitle'), detected = $('#dlDetected'), detail = $('#dlVersion'), other = $('#dlOther'), choices = $('#dlChoices');
     $('#cloneCopy').addEventListener('click', async () => { await copy($('#cloneCmd').textContent); toast('Clone command copied'); });
+    try {
+      const { detectDevice, latestBuild, normalizeReleases, apiURL, platforms, sizeLabel, snapshot } = await import('/home-download.js');
+      const device = await detectDevice(navigator);
+      const platform = platforms.find(p => p.id === device.os);
+      const key = {macos:'mac',windows:'win',linux:'linux'}[device.os];
+      if (key) $('#dlOsIcon').innerHTML = OS[key].icon;
+      if (platform) {
+        title.textContent = 'Download for ' + platform.label;
+        main.href = '/download/#' + platform.id;
+        detected.textContent = 'Detected for your system';
+      }
+      function render(releases){
+        other.href = releases[0]?.url || LINKS.releases;
+        choices.replaceChildren(); choices.hidden = true;
+        const build = device.arch && platform ? latestBuild(releases, platform.id, device.arch) : null;
+        if (build) {
+          main.href = build.primary.url;
+          title.textContent = 'Download for ' + platform.label;
+          detail.textContent = build.release.tag + ' · ' + device.arch + ' · ' + sizeLabel(build.primary) + (build.release.prerelease ? ' · Pre-release' : '');
+          other.href = build.release.url;
+          return;
+        }
+        main.href = platform ? '/download/#' + platform.id : '/download/';
+        title.textContent = platform ? 'Choose your ' + platform.label + ' build' : 'Browse desktop builds';
+        detail.textContent = releases[0]?.tag ? releases[0].tag + ' · Select platform / architecture' : 'Choose platform / architecture';
+        if (!platform) return;
+        for (const target of platform.targets) {
+          const candidate = latestBuild(releases, platform.id, target.arch);
+          if (!candidate) continue;
+          const link = document.createElement('a');
+          link.className = 'dl-other mono';
+          link.href = candidate.primary.url;
+          link.textContent = target.label + ' · ' + candidate.release.tag + ' ↗';
+          choices.append(link);
+        }
+        choices.hidden = !choices.children.length;
+      }
+      render(snapshot);
+      try {
+        const response = await fetch(apiURL('Shellumi'), {headers:{Accept:'application/vnd.github+json'}, signal:AbortSignal.timeout(8000)});
+        if (!response.ok) throw Error('Release fetch failed');
+        const live = normalizeReleases(await response.json());
+        if (live.length) render(live);
+      } catch { /* Keep build-time release snapshot if API is unavailable. */ }
+    } catch { /* Keep accessible download page and release-list fallback. */ }
   })();
-
-  /* ============ TERMINAL ============ */
-  const out = $('#termOut'), inp = $('#termIn'), body = $('#termBody');
-  const hist = []; let hi = 0, lastAddr = null, busy = false, touched = false;
-  function line(html, cls = ''){ const d = document.createElement('div'); if (cls) d.className = cls; d.innerHTML = html; out.appendChild(d); body.scrollTop = body.scrollHeight; return d; }
-  function asciiQR(text){
-    const q = qrcode(0, 'L'); q.addData(text); q.make(); const n = q.getModuleCount(), m = 2;
-    const dark = (r, c) => r >= 0 && c >= 0 && r < n && c < n && q.isDark(r, c); const rws = [];
-    for (let r = -m; r < n + m; r += 2) { let s = ''; for (let c = -m; c < n + m; c++) { const a = !dark(r, c), b = !dark(r + 1, c); s += a && b ? '█' : a ? '▀' : b ? '▄' : ' '; } rws.push(s); }
-    return rws.join('\n');
-  }
-  const CMDS = {
-    help(){ line('<span class="c">commands</span>'); [['about','what is shellumi'],['features','what it can do'],['hosts','list illustrative hosts'],['vaults','list vaults'],['connect <host>','open a demo session'],['donate [coin]','support development'],['copy','copy the last shown address'],['download','get an alpha build'],['github','open the repo'],['clear','clear the screen']].forEach(([a, b]) => line(`  <span class="s">${esc(a.padEnd(16, ' '))}</span><span class="d">${b}</span>`)); },
-    about(){ line('Shellumi — open-source workspace for SSH, SFTP, RDP, VNC and encrypted vaults.'); line('<span class="d">Local-first · MIT licensed · built in Rust · alpha software</span>'); },
-    whoami(){ line('visitor — welcome. nothing here leaves your browser.'); },
-    features(){ ['Terminal   GPU-accelerated, snippets, split panes, recording, tunnels','SFTP       dual-pane, transfers, permissions, remote editing','RDP / VNC  native engines (under active validation)','Hosts      profiles, groups, identities, workspaces','Vaults     password-derived key protection + OS credential store','Sync       local-only, Google Drive, or your own Shellumi Server'].forEach(t => line('  ' + t)); },
-    hosts(){ line('<span class="d">illustrative inventory</span>'); Object.values(VAULTS).forEach(v => { line(`<span class="s">${v.name}</span>`); Object.entries(v.hosts).forEach(([h, d]) => line(`  ${h.padEnd(8)} <span class="d">${d}</span>`)); }); },
-    vaults(){ Object.values(VAULTS).forEach(v => line(`<span class="g">●</span> ${v.name.padEnd(16)} <span class="d">${Object.keys(v.hosts).length} host profiles · independently protected</span>`)); },
-    ls(){ line('hosts/  vaults/  snippets/  recordings/  tunnels/'); },
-    async connect(a){
-      const h = (a[0] || '').toLowerCase(); const all = Object.assign({}, ...Object.values(VAULTS).map(v => v.hosts));
-      if (!h) return line('usage: connect &lt;host&gt;   try: <span class="s">connect web-01</span>');
-      if (!all[h]) return line(`unknown host “${esc(h)}”. run <span class="s">hosts</span>.`);
-      for (const [m, t] of [[`resolving ${h}…`, 300], ['handshake ok', 260], ['key from credential store', 320]]) { line('<span class="d">' + m + '</span>'); await sleep(t); }
-      line(`<span class="g">✓ connected to ${h}</span> <span class="d">(demo — no real connection is made)</span>`);
-    },
-    download(){ line(`Alpha builds for macOS, Linux and Windows → <a href="/download/">Download &amp; installation guide ↗</a>`); },
-    github(){ line(`<a href="${LINKS.repo}" target="_blank" rel="noopener">${LINKS.repo} ↗</a>`); },
-    donate(a){
-      const id = (a[0] || '').toLowerCase();
-      if (!COINS.some(c => c.addr)) return line('Donations are not enabled. Verified wallet addresses have not been published.');
-      if (!id) { line('Shellumi is free. Support it in crypto:'); line('  ' + COINS.map(c => `<span class="s">${c.id}</span>`).join('  ')); return line('<span class="d">usage: donate &lt;coin&gt;</span>'); }
-      const c = COINS.find(x => x.id === id); if (!c) return line(`no such coin “${esc(id)}”.`);
-      if (!c.addr) return line('This wallet is not configured.');
-      lastAddr = c; line(`<span class="c">${c.name}</span> <span class="d">· ${c.net}</span>`);
-      try { const d = document.createElement('div'); d.className = 'qr'; d.textContent = asciiQR(c.addr); out.appendChild(d); } catch {}
-      line(`<span class="s">${esc(c.addr)}</span>`); line(`<span class="d">${c.warn} — type</span> copy <span class="d">to copy it.</span>`);  body.scrollTop = body.scrollHeight;
-    },
-    async copy(){ if (!lastAddr) return line('nothing to copy. try <span class="s">donate btc</span>.'); await copyCoin(lastAddr); line(`<span class="g">✓ ${lastAddr.sym} address copied</span>`); },
-    sudo(){ line('nice try. this is alpha software, not root.'); },
-    rm(){ line('permission denied. (also: why?)'); },
-    exit(){ line('there is no exit. only workspace.'); },
-    clear(){ out.innerHTML = ''; }
-  };
-  CMDS.cls = CMDS.clear; CMDS.who = CMDS.whoami; CMDS.dl = CMDS.download;
-  async function run(raw, echo = true){
-    const cmd = raw.trim(); if (echo) line(`<span class="d">visitor@shellumi</span> <span class="s">~</span> % ${esc(cmd)}`);
-    if (!cmd) return; hist.push(cmd); hi = hist.length;
-    const [name, ...args] = cmd.split(/\s+/); const f = CMDS[name.toLowerCase()];
-    busy = true; try { if (f) await f(args); else line(`command not found: ${esc(name)} — try <span class="s">help</span>`); } finally { busy = false; }
-    body.scrollTop = body.scrollHeight;
-  }
-  async function typeRun(cmd){
-    if (busy) return; inp.value = ''; touched = true;
-    for (const ch of cmd) { inp.value += ch; await sleep(reduce ? 0 : 36); }
-    await sleep(reduce ? 0 : 130); inp.value = ''; await run(cmd);
-  }
-  inp.addEventListener('keydown', e => {
-    if (e.key === 'Enter') { const v = inp.value; inp.value = ''; touched = true; run(v); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); if (hi > 0) inp.value = hist[--hi]; }
-    else if (e.key === 'ArrowDown') { e.preventDefault(); inp.value = hi < hist.length - 1 ? hist[++hi] : (hi = hist.length, ''); }
-    else if (e.key === 'Tab') { e.preventDefault(); const v = inp.value.trim(); if (v && !v.includes(' ')) { const m = Object.keys(CMDS).filter(k => k.startsWith(v)); if (m.length === 1) inp.value = m[0] + ' '; } }
-    else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); CMDS.clear(); }
-  });
-  $('#term').addEventListener('click', e => { if (!getSelection().toString() && !e.target.closest('a,button')) inp.focus({ preventScroll: true }); });
-  $$('#chips [data-run]').forEach(b => b.addEventListener('click', () => typeRun(b.dataset.run)));
-  line('<span class="c">shellumi demo shell</span> <span class="d">— illustrative only. nothing connects anywhere.</span>');
-  line('type <span class="s">help</span>, or press a quick command above.');
 
   /* ============ COMMAND PALETTE ============ */
   const ck = $('#cmdk'), ckIn = $('#cmdkIn'), ckList = $('#cmdkList'); let ckItems = [], ckSel = 0;
   const ACTIONS = [
-    ...[['Vaults', '#topology'], ['Try the terminal', '#try'], ['Features', '#features'], ['Gallery', '#gallery'], ['Download', '#download'], ['Donate', '#donate'], ['Back to top', '#top']].map(([t, s]) => ({ t: 'Go to · ' + t, k: 'navigate', fn: () => go(s) })),
+    ...[['Vaults', '#topology'], ['Terminal workspace', '#try'], ['Features', '#features'], ['Gallery', '#gallery'], ['Download', '#download'], ['Donate', '#donate'], ['Back to top', '#top']].map(([t, s]) => ({ t: 'Go to · ' + t, k: 'navigate', fn: () => go(s) })),
     ...COINS.filter(c => c.addr).map(c => ({ t: `Copy ${c.name} address`, k: c.sym, fn: () => copyCoin(c) })),
     { t: 'Open GitHub repository', k: 'link', fn: () => open(LINKS.repo, '_blank', 'noopener') },
     { t: 'Open downloads', k: 'link', fn: () => location.assign('/download/') },
@@ -583,11 +542,10 @@ const OS = {
   rise('.vbtn', '#vsw', { x: -40, y: 0 });
   gsap.from('#vstage', { opacity: 0, y: 60, scale: .97, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '#vstage', start: 'top 86%' } });
   gsap.from('.appwin', { opacity: 0, y: 80, scale: .96, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.appwin', start: 'top 88%' } });
-  ScrollTrigger.create({ trigger: '#term', start: 'top 60%', once: true, onEnter: async () => { await sleep(500); if (!touched) await typeRun('help'); } });
   rise('.xtab', '#xp', { x: -30, y: 0, stagger: .07 });
   gsap.from('.xp__panel', { opacity: 0, y: 70, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.xp__panel', start: 'top 88%' } });
   rise('#dlMain', '.dlx', { y: 24 });
-  rise('#dlSide .dlrow', '#dlSide', { y: 16, stagger: .08 });
+  rise('#dlSide', '.dlx', { y: 16 });
   rise('.dlsrc', '.dlsrc', { y: 16 });
   rise('#dpanel', '#dpanel', { y: 24, duration: .65 });
   rise('.uses__grid > div', '.uses__grid');

@@ -88,7 +88,7 @@
   <a href="#top" class="nav__logo" aria-label="Shellumi home"><svg class="logo" viewBox="0 0 120 120" width="30" height="30" aria-hidden="true"><use href="#logo"/></svg><span>Shellumi</span><small class="nav__tag mono">alpha</small></a>
   <nav class="nav__links" id="navLinks" aria-label="Primary">
     <i class="nav__ind" aria-hidden="true"></i>
-    <a href="#topology">Vaults</a><a href="#try">Try it</a><a href="#features">Features</a><a href="#gallery">Gallery</a><a href="#donate">Donate</a>
+    <a href="#topology">Vaults</a><a href="#try">Terminal</a><a href="#features">Features</a><a href="#gallery">Gallery</a><a href="#donate">Donate</a>
   </nav>
   <div class="nav__r">
     <button class="cmdbar" id="kbtn" type="button" aria-label="Open command palette"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span><kbd><span id="kmod">Ctrl</span> K</kbd></button>
@@ -99,7 +99,7 @@
 </header>
 <div class="mmenu" id="mmenu" aria-hidden="true">
   <nav aria-label="Mobile">
-    <a href="#topology">Vaults<i>→</i></a><a href="#try">Try it<i>→</i></a><a href="#features">Features<i>→</i></a><a href="#gallery">Gallery<i>→</i></a><a href="#download">Download<i>→</i></a><a href="#donate">Donate<i>→</i></a>
+    <a href="#topology">Vaults<i>→</i></a><a href="#try">Terminal<i>→</i></a><a href="#features">Features<i>→</i></a><a href="#gallery">Gallery<i>→</i></a><a href="#download">Download<i>→</i></a><a href="#donate">Donate<i>→</i></a>
   </nav>
   <div class="mmenu__foot mono"><a href="https://github.com/MJKhaani/Shellumi" target="_blank" rel="noopener">GitHub ↗</a><span>Open source · MIT licensed</span></div>
 </div>
@@ -212,39 +212,12 @@
 <section class="try sec" id="try">
   <div class="wrap">
     <div class="shd">
-      <div class="shd__top"><span class="shd__no">02</span><span class="shd__name mono">Try it</span><i class="shd__rule"></i><span class="shd__meta mono">Illustrative shell</span></div>
-      <div class="shd__main"><h2 class="h2 split">Talk to the <em>workspace.</em></h2><p class="lede">A tiny, illustrative shell. Nothing connects anywhere — but <code>donate btc</code> prints a real, scannable QR code.</p></div>
+      <div class="shd__top"><span class="shd__no">02</span><span class="shd__name mono">Terminal</span><i class="shd__rule"></i><span class="shd__meta mono">Actual application</span></div>
+      <div class="shd__main"><h2 class="h2 split">Your terminal.<br><em>One workspace.</em></h2><p class="lede">Run and organize remote shell sessions in the real Shellumi desktop application.</p></div>
       <span class="shd__ghost" aria-hidden="true">02</span>
     </div>
 
-    <div class="appwin" id="term">
-      <div class="appwin__bar">
-        <span class="tl"><i></i><i></i><i></i></span>
-        <svg class="logo" viewBox="0 0 120 120" width="22" height="22" aria-hidden="true"><use href="#logo"/></svg><b>Shellumi</b>
-        <span class="pill">Personal <em>⌄</em></span><span class="atab on">Terminal</span><span class="atab">SFTP</span><span class="atab plus">+</span>
-        <span class="kk mono">⌘K</span>
-      </div>
-      <div class="appwin__main">
-        <nav class="rail" aria-hidden="true">
-          <i class="on"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg></i>
-          <i><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l2 2"/></svg></i>
-          <i><svg viewBox="0 0 24 24"><path d="M8 4c-3 0-3 3-3 5s0 3-2 3c2 0 2 1 2 3s0 5 3 5M16 4c3 0 3 3 3 5s0 3 2 3c-2 0-2 1-2 3s0 5-3 5"/></svg></i>
-          <i><svg viewBox="0 0 24 24"><path d="M3 7h6l2 3h10v9H3z"/></svg></i>
-          <i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i>
-          <i class="end"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></i>
-        </nav>
-        <div class="appwin__pane">
-          <div class="qa mono" id="chips" aria-label="Quick commands">
-            <span>Quick commands</span>
-            <button type="button" class="primary" data-run="help">help</button><button type="button" data-run="hosts">hosts</button><button type="button" data-run="vaults">vaults</button><button type="button" data-run="connect web-01">connect web-01</button><button type="button" data-run="donate btc">donate btc</button><button type="button" data-run="download">download</button>
-          </div>
-          <div class="term__body mono" id="termBody" tabindex="-1">
-            <div id="termOut" aria-live="polite"></div>
-            <label class="term__in"><span class="ps">visitor@shellumi <b>~</b> %</span><input id="termIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal input"></label>
-          </div>
-        </div>
-      </div>
-    </div>
+    <div class="appwin" id="term"><img src="/gallery/terminal-splits.webp" alt="Actual Shellumi terminal with split sessions" style="display:block;width:100%;height:auto" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
@@ -265,67 +238,20 @@
         <button class="xtab" type="button" role="tab" aria-selected="false" data-i="3"><span class="xtab__ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></span><span class="xtab__t"><small class="mono">04 / Organization</small><b>Hosts and identities</b><span>Organize connection profiles, groups, credentials and workspaces in one place.</span></span><span class="xtab__bar"><i></i></span></button>
         <button class="xtab" type="button" role="tab" aria-selected="false" data-i="4"><span class="xtab__ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="xtab__t"><small class="mono">05 / Security</small><b>Encrypted vaults</b><span>Separate vaults, password-derived key protection and operating-system credential storage.</span></span><span class="xtab__bar"><i></i></span></button>
         <button class="xtab" type="button" role="tab" aria-selected="false" data-i="5"><span class="xtab__ic"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8 5.500 5.500 0 0 1 10.500 1.500A3.500 3.500 0 0 1 17 18z"/></svg></span><span class="xtab__t"><small class="mono">06 / Sync</small><b>Choose where data lives</b><span>Local-only use, optional Google Drive integration or your own Shellumi Server. Sync and recovery flows are under validation.</span></span><span class="xtab__bar"><i></i></span></button>
+        <button class="xtab" type="button" role="tab" aria-selected="false" data-i="6"><span class="xtab__ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 9V3M9 12H3M15 12h6M12 15v6"/><circle cx="12" cy="3" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="21" cy="12" r="1"/><circle cx="12" cy="21" r="1"/></svg></span><span class="xtab__t"><small class="mono">07 / Discovery</small><b>Find your infrastructure</b><span>Discover and import infrastructure from cloud, virtualization and network sources.</span></span><span class="xtab__bar"><i></i></span></button>
+        <button class="xtab" type="button" role="tab" aria-selected="false" data-i="7"><span class="xtab__ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M11 4v16M11 12h10"/></svg></span><span class="xtab__t"><small class="mono">08 / Workspaces</small><b>Return to your workflow</b><span>Save workspace layouts and manage sessions, snippets and tunnels.</span></span><span class="xtab__bar"><i></i></span></button>
       <button class="apbtn" type="button" data-ap="xp" aria-pressed="true"><i></i><span>Auto-play on</span></button>
       </div>
 
       <div class="xp__panel" role="tabpanel">
-        <!-- 1 terminal -->
-        <div class="mock on" data-i="0">
-          <div class="mock__bar mono"><span class="mt on">ssh · edge-01</span><span class="mt">ssh · db-01</span><span class="rec"><i></i>REC 00:42</span><span class="tun">tunnel :5432 → db-01</span></div>
-          <div class="mock__split mono">
-            <div><p><i>~</i> ssh deploy@edge-01</p><p class="ok">✓ vault unlocked · key from credential store</p><p><i>edge-01</i> tail -f app.log</p><p class="d">200 GET /health 3ms</p><p class="d">200 GET /hosts 11ms</p><p class="d">200 POST /sync 38ms</p><p><i>edge-01</i> <b class="blink"></b></p></div>
-            <div><p><i>~</i> ssh ops@db-01</p><p class="ok">✓ connected</p><p><i>db-01</i> psql -h 127.0.0.1</p><p class="d">psql (16.2) · connected via tunnel</p><p><i>db-01</i> <b class="blink"></b></p></div>
-          </div>
-          <div class="snips mono"><span>Snippets</span><b>deploy</b><b>tail logs</b><b>restart nginx</b><b>backup db</b></div>
-        </div>
-        <!-- 2 sftp -->
-        <div class="mock" data-i="1">
-          <div class="mock__bar mono"><span class="mt on">sftp · nas-01</span><span class="mt">local ⇄ remote</span></div>
-          <div class="two mono">
-            <ul><li class="h">Local · ~/projects</li><li>▸ app</li><li>▸ backups</li><li class="sel">app.tar.gz <em>48 MB</em></li><li>notes.md <em>2 KB</em></li></ul>
-            <b class="arr">⇄</b>
-            <ul><li class="h">Remote · /var/www</li><li>▸ releases</li><li>▸ shared</li><li>index.html <em>644</em></li><li>.env <em>600</em></li></ul>
-          </div>
-          <div class="xfer mono"><span>app.tar.gz → /var/www/releases</span><div class="bar"><i></i></div><b>64%</b></div>
-          <div class="chips2 mono"><span>Permissions</span><b>rw-r--r--</b><span>Remote editor</span><b>index.html</b></div>
-        </div>
-        <!-- 3 rdp -->
-        <div class="mock" data-i="2">
-          <div class="mock__bar mono"><span class="mt on">rdp · win-01</span><span class="mt">vnc · lab-desktop</span><span class="warn">Under active validation</span></div>
-          <div class="desk"><div class="desk__w a"><i></i><i></i><i></i></div><div class="desk__w b"><i></i><i></i></div><div class="desk__task"><span></span><span></span><span></span></div>
-            <svg class="ptr" viewBox="0 0 16 22"><path d="M1 1l12 11H7l4 8-3 1-4-8-3 3z"/></svg></div>
-          <div class="chips2 mono"><span>Engine</span><b>Native</b><span>Protocols</span><b>RDP · VNC</b></div>
-        </div>
-        <!-- 4 hosts -->
-        <div class="mock" data-i="3">
-          <div class="mock__bar mono"><span class="mt on">Hosts</span><span class="mt">Groups</span><span class="newb">New host</span></div>
-          <div class="grp mono"><span>Production <b>3</b></span><span>Staging <b>1</b></span><span>Lab <b>1</b></span><span>Office <b>1</b></span><span>Sandbox <b>0</b></span></div>
-          <div class="hosts">
-            <div><i></i><b>Core switch</b><small class="mono">ssh · operator</small></div><div><i></i><b>Lab desktop</b><small class="mono">vnc · demo</small></div>
-            <div><i></i><b>Remote desktop</b><small class="mono">rdp · demo</small></div><div><i></i><b>Dev workstation</b><small class="mono">ssh · demo</small></div>
-            <div><i></i><b>Edge gateway</b><small class="mono">ssh · operator</small></div><div><i></i><b>Web server</b><small class="mono">ssh · demo</small></div>
-          </div>
-        </div>
-        <!-- 5 vaults -->
-        <div class="mock" data-i="4">
-          <div class="mock__bar mono"><span class="mt on">Vaults</span><span class="mt">Credentials</span></div>
-          <div class="vrows">
-            <div class="on"><span class="vi"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V5a4 4 0 0 1 7-2"/></svg></span><b>Work vault</b><em class="mono">unlocked</em></div>
-            <div><span class="vi"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>Lab vault</b><em class="mono">locked</em></div>
-            <div><span class="vi"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>Personal vault</b><em class="mono">locked</em></div>
-          </div>
-          <div class="chips2 mono"><span>Key</span><b>password-derived</b><span>Credentials</span><b>OS credential store</b></div>
-        </div>
-        <!-- 6 sync -->
-        <div class="mock" data-i="5">
-          <div class="mock__bar mono"><span class="mt on">Synchronization</span><span class="warn">Under validation</span></div>
-          <div class="syncs">
-            <div class="on"><i></i><b>Local only</b><small>Data never leaves this machine</small></div>
-            <div><i></i><b>Google Drive</b><small>Optional integration</small></div>
-            <div><i></i><b>Your Shellumi Server</b><small>Self-hosted</small></div>
-          </div>
-          <div class="flow" aria-hidden="true"><span></span><i></i><span></span></div>
-        </div>
+        <div class="mock real-panel on" data-i="0"><div class="real-panel__image"><img src="/gallery/terminal-splits.webp" alt="Split terminal sessions" loading="lazy" decoding="async"></div><div class="real-panel__caption"><b>Split terminal sessions</b><p>The actual Shellumi desktop terminal workspace.</p></div></div>
+        <div class="mock real-panel real-panel--info" data-i="1"><img class="real-panel__icon" src="/icons/sftp.png" alt="" width="96" height="96"><h3>Manage files with SFTP</h3><p>Browse and transfer files without leaving your workspace.</p><ul><li>Local and remote file browsing</li><li>File transfers and permissions</li><li>Remote text editing</li></ul><small>Alpha capability · native validation may be incomplete.</small></div>
+        <div class="mock real-panel real-panel--info" data-i="2"><img class="real-panel__icon" src="/icons/rdp.png" alt="" width="96" height="96"><h3>Remote desktops</h3><p>Connect using RDP or VNC from the desktop workspace.</p><ul><li>RDP and VNC connection profiles</li><li>Native protocol engines</li><li>Interactive behavior under active validation</li></ul><small>Alpha capability · native validation may be incomplete.</small></div>
+        <div class="mock real-panel" data-i="3"><div class="real-panel__image"><img src="/gallery/hosts.webp" alt="Hosts and groups" loading="lazy" decoding="async"></div><div class="real-panel__caption"><b>Hosts and groups</b><p>Organize saved connection profiles and groups.</p></div></div>
+        <div class="mock real-panel" data-i="4"><div class="real-panel__image"><img src="/gallery/keys-and-identities.webp" alt="Keys and identities" loading="lazy" decoding="async"></div><div class="real-panel__caption"><b>Keys and identities</b><p>Manage connection identities alongside encrypted vaults.</p></div></div>
+        <div class="mock real-panel" data-i="5"><div class="real-panel__image"><img src="/gallery/synchronization.webp" alt="Synchronization settings" loading="lazy" decoding="async"></div><div class="real-panel__caption"><b>Synchronization settings</b><p>Choose local-only storage, optional Google Drive or a self-hosted server.</p></div></div>
+        <div class="mock real-panel real-panel--info" data-i="6"><img class="real-panel__icon" src="/icons/hosts.png" alt="" width="96" height="96"><h3>Infrastructure discovery</h3><p>Import connection profiles into your workspace. Discovery workflows are in alpha.</p><ul><li>Cloud infrastructure discovery</li><li>Virtualization and self-hosted inventory</li><li>Cisco CDP network discovery</li></ul><small>Alpha capability · native validation may be incomplete.</small></div>
+        <div class="mock real-panel" data-i="7"><div class="real-panel__image"><img src="/gallery/save-workspace.webp" alt="Saved workspaces" loading="lazy" decoding="async"></div><div class="real-panel__caption"><b>Saved workspaces</b><p>Save a workspace layout to return to your sessions.</p></div></div>
       </div>
     </div>
     <p class="alpha"><span class="tag">Alpha</span> Shellumi is in alpha. Builds are available for multiple platforms, but native interactive acceptance testing and selected remote desktop, onboarding and sync flows remain incomplete. <a href="https://github.com/MJKhaani/Shellumi/blob/main/docs/qa/verification-status.md" target="_blank" rel="noopener">Read verification status ↗</a></p>
@@ -372,11 +298,11 @@
         <span class="dlmain__os" id="dlOsIcon" aria-hidden="true"></span>
         <span class="dlmain__copy">
           <b class="dlmain__t" id="dlTitle">Browse desktop builds</b>
-          <span class="dlmain__s mono">Latest compatible build · installation guide</span>
+          <span class="dlmain__s mono" id="dlVersion" aria-live="polite">Latest compatible build · installation guide</span>
         </span>
         <span class="dlmain__go" aria-hidden="true">↗</span>
       </a>
-      <div class="dlside" id="dlSide"></div>
+      <div class="dlside" id="dlSide"><a id="dlOther" class="dl-other mono" href="https://github.com/MJKhaani/Shellumi/releases">Browse other platform ↗</a><div id="dlChoices" class="dl-choices" hidden></div></div>
       <div class="dlsrc">
         <p class="mono">Prefer source?</p>
         <div class="cmdbox mono"><span>$</span><code id="cloneCmd">git clone https://github.com/MJKhaani/Shellumi</code><button type="button" id="cloneCopy" aria-label="Copy clone command">Copy</button></div>

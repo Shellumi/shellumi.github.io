@@ -680,3 +680,12 @@ body.past-hero .gridlines{opacity:1}
 
 /* Website integration */
 .architecture-links{display:flex;gap:1.2rem;flex-wrap:wrap;margin:0 0 1.25rem;font-size:.85rem}.architecture-links a{color:inherit;text-decoration:underline;text-underline-offset:4px}.don [disabled]{opacity:.45;cursor:not-allowed}.don [hidden]{display:none!important}.foot__links{flex-wrap:wrap}
+
+/* Real product screenshots and compact release links */
+.real-panel{justify-content:center;gap:12px;padding:20px}
+.real-panel__image{min-height:0;flex:1;display:flex;align-items:center;justify-content:center}
+.real-panel__image img{display:block;width:100%;height:100%;object-fit:contain;border-radius:10px}
+.real-panel__caption{flex:none;padding:0 6px 6px}.real-panel__caption b{font-size:20px}.real-panel__caption p,.real-panel--info p,.real-panel--info small{color:var(--mut);margin:6px 0}
+.real-panel--info{align-items:flex-start;justify-content:center;padding:clamp(20px,4vw,48px)}.real-panel--info h3{font-size:clamp(24px,3vw,38px);margin:0}.real-panel--info ul{padding-left:22px;line-height:1.75}.real-panel__icon{object-fit:contain;max-width:96px;height:auto}
+.dlx{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.dlside{display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:0 4px}.dl-other{font-size:13px;color:var(--mut);text-decoration:underline;text-underline-offset:3px}.dl-other:hover,.dl-other:focus-visible{color:var(--acc)}.dl-choices:not([hidden]){display:flex;flex-wrap:wrap;gap:12px}.dl-choices[hidden]{display:none}
+@media(max-width:560px){.xp__panel{height:400px}.real-panel{padding:12px}.real-panel--info{padding:20px}.real-panel__icon{max-width:64px}.real-panel--info h3{font-size:24px}.real-panel--info ul{font-size:14px}}
