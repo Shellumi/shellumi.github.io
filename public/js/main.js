@@ -181,7 +181,7 @@ const OS = {
   }
 
   (async function ticker(){
-    const el = $('#ticker'), cmds = ['ssh deploy@edge-01', 'sftp backup@nas-01', 'rdp connect win-01', 'vault unlock work', 'tunnel -L 5432:db-01:5432'];
+    const el = $('#ticker'), cmds = ['shellumi-cli --help', 'shellumi-cli doctor --json', 'shellumi-cli serial-ports', 'shellumi-cli demo.db list', 'shellumi-cli demo.db workspace list', 'shellumi-cli demo.db quick-connect ops@demo.example'];
     if (reduce) { el.textContent = cmds[0]; return; }
     let i = 0;
     while (true) { const c = cmds[i++ % cmds.length]; for (let k = 1; k <= c.length; k++) { el.textContent = c.slice(0, k); await sleep(55); } await sleep(1700); for (let k = c.length; k >= 0; k--) { el.textContent = c.slice(0, k); await sleep(22); } await sleep(300); }

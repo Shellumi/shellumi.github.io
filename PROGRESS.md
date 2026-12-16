@@ -25,3 +25,5 @@
 - Added static regression checks. New supplied archive screenshots have not been uploaded or anonymized; the existing 11 sanitized gallery images remain. Local production build and visual browser acceptance were not run; CI verification pending.
 
 - Removed the redundant HTML dashboard title bar and traffic-light controls; the actual screenshot retains its original native window chrome. Added a static regression assertion. Deployment verification pending.
+
+- Corrected the hero command ticker against the upstream shellumi-cli main.rs USAGE and command dispatch; examples now invoke shellumi-cli with the required database path when applicable. Example database and hostname are illustrative, not live connections. Build and deployment not yet verified.

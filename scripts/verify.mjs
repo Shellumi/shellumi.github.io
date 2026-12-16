@@ -78,3 +78,6 @@ for (const match of home.matchAll(/src="(\/gallery\/[a-z0-9-]+\.webp)"/g)) await
 console.log('Verified real screenshot references, discovery tab and shared homepage download module.');
 
 if (home.includes('class="chrome"') || home.includes('shellumi — dashboard</span>')) throw Error("Duplicate decorative dashboard window chrome");
+
+for (const example of ["shellumi-cli --help","shellumi-cli doctor --json","shellumi-cli demo.db list","shellumi-cli demo.db quick-connect ops@demo.example"]) if (!designJs.includes(example)) throw Error("Missing real CLI example: "+example);
+if (designJs.includes("rdp connect win-01") || designJs.includes("vault unlock work")) throw Error("Invented CLI syntax in hero ticker");
