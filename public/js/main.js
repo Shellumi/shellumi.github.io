@@ -572,7 +572,7 @@ const OS = {
       const controlsHeight = $('.gallery__ui', galleryPin).offsetHeight;
       const captionReserve = 50;
       const available = galleryPin.clientHeight - verticalPadding - gaps - headingHeight - controlsHeight - captionReserve;
-      const cardWidth = Math.max(1, Math.floor(Math.min(520, galleryTrack.clientWidth * .32, available * 1.6)));
+      const cardWidth = Math.max(1, Math.floor(Math.min(780, galleryTrack.clientWidth * .60, available * 1.6)));
       galleryTrack.style.setProperty('--gallery-card-width', cardWidth + 'px');
       galleryRange = galleryLimit();
       galleryTravel = Math.ceil(galleryRange / gallerySpeed);
@@ -609,9 +609,7 @@ const OS = {
 
   /* ============ MOTION ============ */
   if (!hasGSAP || reduce) {
-    root.classList.remove('is-booting');
-    $('#loader').remove();
-    $('#progress').remove();
+    // The local startup script owns the curtain, including when GSAP is unavailable.
     return;
   }
   gsap.registerPlugin(ScrollTrigger);
@@ -670,59 +668,12 @@ const OS = {
 
   gsap.to('.hero__inner', { yPercent: 12, opacity: .25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
-  // Keep the curtain and entrance on one timeline so each frame has a single visual state.
-  const loader = $('#loader');
-  if (!root.classList.contains('is-booting')) {
-    loader.remove();
-    return;
+  // Startup curtain is driven independently by the inline homepage script.
+  // Refresh after the curtain unlocks scrolling, so other scroll effects use the final geometry.
+  if (root.classList.contains('is-booting')) {
+    const observer = new MutationObserver(() => {
+      if (!root.classList.contains('is-booting')) { observer.disconnect(); measureGallery(); ScrollTrigger.refresh(); }
+    });
+    observer.observe(root, {attributes:true,attributeFilter:['class']});
   }
-  const ldNum = $('#loaderNum'), ldBar = $('#loaderBar'), ldMsg = $('#loaderMsg'), ldLog = $('#loaderLog'), st = { n: 0 };
-  const seg = (p, a, b) => Math.max(0, Math.min(1, (p - a) / (b - a)));
-  const strokeDraw = (el, s) => { el.style.strokeDasharray = 1; el.style.strokeDashoffset = 1 - s; el.style.opacity = s > 0 ? 1 : 0; };
-  const mk = { body: $('#lmBody'), fill: $('.lm-fill'), lines: $$('.lm-line'), nodes: $$('.lm-node'), dots: $$('.lm-dot'), halo: $('.lm-halo'), hub: $('#lmHub'), hubfill: $('.lm-hubfill'), glyph: $$('.lm-glyph') };
-  function renderMark(p){
-    strokeDraw(mk.body, seg(p, 0, .3)); mk.fill.style.opacity = seg(p, .25, .5) * .95;
-    mk.lines.forEach((l, i) => strokeDraw(l, seg(p, .3 + i * .05, .52 + i * .05)));
-    mk.nodes.forEach((n, i) => { const s = seg(p, .36 + i * .07, .6 + i * .07); n.style.opacity = s; n.style.transform = 'scale(' + (.7 + .3 * s) + ')'; });
-    strokeDraw(mk.hub, seg(p, .6, .82)); mk.hubfill.style.opacity = seg(p, .78, .9);
-    mk.glyph.forEach((g, i) => strokeDraw(g, seg(p, .84 + i * .03, .97 + i * .02)));
-    mk.dots.forEach((d, i) => d.style.opacity = seg(p, .9 + i * .02, .98));
-    mk.halo.style.strokeOpacity = seg(p, .9, 1) * .4;
-  }
-  renderMark(0);
-  const boot = [[0, 'Mounting encrypted vaults'], [25, 'Reading host profiles'], [50, 'Starting terminal engine'], [75, 'Workspace ready']];
-  const lines = $$('.hero__title .line__in'), details = $$('.hero__inner .reveal, .fchips, .scrollhint');
-  gsap.set(lines, { yPercent: 112, opacity: 0 });
-  gsap.set(details, { y: 14, opacity: 0 });
-  gsap.set(navEl, { y: -16, opacity: 0 });
-  document.body.classList.add('is-loading');
-  root.classList.remove('is-booting');
-
-  let shown = 0;
-  gsap.timeline({ defaults: { ease: 'power3.out' } })
-    .to(st, { n: 100, duration: .95, ease: 'power2.inOut',
-      onUpdate: () => {
-        const n = Math.round(st.n);
-        ldNum.textContent = n;
-        ldBar.style.transform = 'scaleX(' + (n / 100) + ')';
-        renderMark(st.n / 100);
-        while (shown < boot.length && n >= boot[shown][0]) {
-          ldMsg.textContent = boot[shown][1];
-          if (shown) ldLog.insertAdjacentHTML('beforeend', '<div><b>[ ok ]</b> ' + boot[shown][1].toLowerCase() + '</div>');
-          shown++;
-        }
-      }
-    })
-    .to('#loaderUi,.loader__bar', { opacity: 0, duration: .24 }, 'open')
-    .to('#loaderSeam', { opacity: 1, scaleX: 1, duration: .23 }, 'open')
-    .to('.loader__half--t', { yPercent: -101, duration: .64, ease: 'power3.inOut' }, 'open+=.08')
-    .to('.loader__half--b', { yPercent: 101, duration: .64, ease: 'power3.inOut' }, 'open+=.08')
-    .to('#loaderSeam', { opacity: 0, duration: .32 }, 'open+=.22')
-    .to(lines, { yPercent: 0, opacity: 1, duration: .68, stagger: .08, clearProps: 'transform,opacity' }, 'open+=.16')
-    .to(navEl, { y: 0, opacity: 1, duration: .46, clearProps: 'transform,opacity' }, 'open+=.43')
-    .to(details, { y: 0, opacity: 1, duration: .49, stagger: .045, clearProps: 'transform,opacity' }, 'open+=.3')
-    .call(() => {
-      loader.remove();
-      document.body.classList.remove('is-loading');
-    }, [], 'open+=.72');
 })();

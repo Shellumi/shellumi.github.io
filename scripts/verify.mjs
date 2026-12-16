@@ -97,5 +97,9 @@ for(const marker of ['id="gPrev"','id="gNext"','data-lenis-prevent-horizontal'])
 if(!designJs.includes('galleryTrack.scrollLeft = fraction * galleryRange') || !designCss.includes('.gallery--scroll .gallery__pin{position:sticky') || !designCss.includes('grid-template-rows:auto auto auto') || !designCss.includes('gallery__track::-webkit-scrollbar{display:none}'))throw Error('Missing vertical-to-horizontal gallery or viewport constraints');
 if(designJs.includes("addEventListener('wheel'") || designJs.includes('trigger: galleryPin'))throw Error('Gallery must not hijack wheel input or use ScrollTrigger pinning');
 
-if (!designCss.includes('aspect-ratio:16/10') || !designCss.includes('object-fit:cover;object-position:center center') || !designJs.includes('Math.min(520, galleryTrack.clientWidth * .32, available * 1.6)')) throw Error('Gallery must use a unified compact centered crop');
+if (!designCss.includes('aspect-ratio:16/10') || !designCss.includes('object-fit:cover;object-position:center center') || !designJs.includes('Math.min(780, galleryTrack.clientWidth * .60, available * 1.6)')) throw Error('Gallery must use a unified large centered crop');
 if (!designCss.includes('padding:88px 0 max(40px,calc(env(safe-area-inset-bottom) + 24px))') || !designCss.includes('align-content:center')) throw Error('Gallery controls need viewport clearance');
+
+const galleryMarkup = home.slice(home.indexOf('id="gTrack"'), home.indexOf('class="gallery__ui"'));
+if ((galleryMarkup.match(/loading="eager"/g)||[]).length !== 29 || galleryMarkup.includes('loading="lazy"')) throw Error('Gallery images must load before horizontal scrolling');
+if (!designCss.includes('position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover') || !home.includes('Standalone startup: independent of GSAP') || !designCss.includes('.loader--opening .loader__half--t') || !home.includes('requestAnimationFrame(frame)')) throw Error('Missing deterministic gallery sizing or independent startup animation');

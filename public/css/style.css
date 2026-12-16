@@ -727,9 +727,9 @@ body.past-hero .gridlines{opacity:1}
 @supports(overflow:clip){body{overflow-x:clip}}
 .gallery__track{scrollbar-width:none;-ms-overflow-style:none}
 .gallery__track::-webkit-scrollbar{display:none}
-.gallery__track .shot{flex:0 0 min(84vw,520px);width:min(84vw,520px);height:auto;min-width:0}
-.gallery__track .shot__img{width:100%;height:auto;aspect-ratio:16/10;overflow:hidden}
-.gallery__track .shot__img img{width:100%;height:100%;object-fit:cover;object-position:center center}
+.gallery__track .shot{flex:0 0 min(84vw,780px);width:min(84vw,780px);height:auto;min-width:0}
+.gallery__track .shot__img{position:relative;width:100%;height:auto;aspect-ratio:16/10;overflow:hidden}
+.gallery__track .shot__img img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center center}
 .gallery__track .shot figcaption{line-height:1.4;min-height:2.8em;margin:8px 0 0;max-width:none;overflow-wrap:anywhere}
 .gallery__ui{min-width:0;gap:14px;padding-block:4px 8px}
 .gallery__bar{min-width:0}
@@ -740,11 +740,18 @@ body.past-hero .gridlines{opacity:1}
 .gallery--scroll .gallery__head .shd__top{margin-bottom:12px}
 .gallery--scroll .gallery__head .lede{margin-top:8px}
 .gallery--scroll .gallery__track{height:auto;min-height:0;min-width:0;max-width:100%;width:100%;padding:0 max(24px,calc((100vw - 1240px)/2));overflow:hidden;scroll-snap-type:none;scroll-behavior:auto;align-items:flex-start}
-.gallery--scroll .gallery__track .shot{flex:0 0 var(--gallery-card-width,min(32vw,520px));width:var(--gallery-card-width,min(32vw,520px));height:auto;min-height:0;display:flex;flex-direction:column;gap:8px;scroll-snap-align:none}
-.gallery--scroll .shot__img{flex:none;width:100%;height:auto;min-height:0;aspect-ratio:16/10}
+.gallery--scroll .gallery__track .shot{flex:0 0 var(--gallery-card-width,min(60vw,780px));width:var(--gallery-card-width,min(60vw,780px));height:auto;min-height:0;display:flex;flex-direction:column;gap:8px;scroll-snap-align:none}
+.gallery--scroll .shot__img{position:relative;flex:none;width:100%;height:auto;min-height:0;aspect-ratio:16/10}
 .gallery--scroll .shot__img img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center center}
 .gallery--scroll .shot figcaption{margin:0;min-height:2.8em;max-width:none}
 .gallery--scroll .gallery__ui{min-width:0;align-self:start}
 .gallery__hint{white-space:nowrap}
 @media(max-height:700px){.gallery--scroll .gallery__pin{padding:76px 0 max(28px,calc(env(safe-area-inset-bottom) + 16px));gap:10px}.gallery--scroll .gallery__head .h2{font-size:clamp(28px,4vw,46px)}.gallery--scroll .gallery__head .shd__top{margin-bottom:8px}.gallery--scroll .gallery__head .lede{font-size:14px;margin-top:6px}}
 @media(max-width:600px){.gallery__hint{display:none}.gallery__ui{gap:10px}}
+
+/* Local loading curtain: the progress/logo animation works without external libraries. */
+.loader--opening .loader__ui,.loader--opening .loader__bar{opacity:0;transition:opacity .24s ease}
+.loader--opening .loader__seam{animation:local-loader-seam .72s ease both}
+.loader--opening .loader__half--t{transform:translateY(-101%);transition:transform .65s cubic-bezier(.22,1,.36,1) .08s}
+.loader--opening .loader__half--b{transform:translateY(101%);transition:transform .65s cubic-bezier(.22,1,.36,1) .08s}
+@keyframes local-loader-seam{0%{opacity:0;transform:scaleX(0)}35%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}

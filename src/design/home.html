@@ -10,10 +10,11 @@
 <meta property="og:description" content="Remote connections, terminals, files and encrypted vaults. No mandatory cloud. No subscription.">
 <meta property="og:image" content="https://shellumi.github.io/gallery/current-overview.webp">
 <script>
-  if (!location.hash && (!matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]motion=1/.test(location.search))) {
+  if ((!location.hash || location.hash === '#top') && (!matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]motion=1/.test(location.search))) {
     const root = document.documentElement;
     root.classList.add('is-booting');
-    setTimeout(() => root.classList.remove('is-booting'), 3000);
+    // Emergency escape only: normal completion is managed by the local startup animation.
+    setTimeout(() => { root.classList.remove('is-booting'); document.body?.classList.remove('is-loading'); }, 8000);
   }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,7 +70,7 @@
         <rect id="lmHub" x="43" y="43" width="34" height="34" rx="10" fill="none" stroke="url(#lgRing)" stroke-width="3.4" pathLength="1"/>
         <g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path class="lm-glyph" d="M52 55l7 5-7 5" pathLength="1"/><path class="lm-glyph" d="M62 67h9" pathLength="1"/></g>
       </svg>
-      <p class="loader__status mono"><i></i><span id="loaderMsg">Mounting encrypted vaults</span></p>
+      <p class="loader__status mono"><i></i><span id="loaderMsg">Loading website</span></p>
     </div>
     <div class="loader__bot">
       <div class="loader__num"><span id="loaderNum">0</span><small>%</small></div>
@@ -264,35 +265,35 @@
       <p class="lede">Real Shellumi alpha screenshots, with infrastructure identifiers anonymized.</p>
     </div>
     <div class="gallery__track" id="gTrack" tabindex="0" data-lenis-prevent-horizontal aria-label="Shellumi screenshots; scroll the page or use the arrow keys to explore">
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-overview.webp" alt="Shellumi: Infrastructure dashboard" loading="lazy" decoding="async"></div><figcaption><b>01</b> Infrastructure dashboard</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-hosts.webp" alt="Shellumi: Hosts and groups" loading="lazy" decoding="async"></div><figcaption><b>02</b> Hosts and groups</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-identities.webp" alt="Shellumi: Keys and identities" loading="lazy" decoding="async"></div><figcaption><b>03</b> Keys and identities</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-terminal.webp" alt="Shellumi: Split terminals and input broadcasting" loading="lazy" decoding="async"></div><figcaption><b>04</b> Split terminals and input broadcasting</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-sftp.webp" alt="Shellumi: SFTP and transfer queue" loading="lazy" decoding="async"></div><figcaption><b>05</b> SFTP and transfer queue</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-rdp.webp" alt="Shellumi: Remote Desktop (RDP)" loading="lazy" decoding="async"></div><figcaption><b>06</b> Remote Desktop (RDP)</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-vnc.webp" alt="Shellumi: VNC and Apple VNC" loading="lazy" decoding="async"></div><figcaption><b>07</b> VNC and Apple VNC</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-cloud-discovery.webp" alt="Shellumi: Cloud discovery" loading="lazy" decoding="async"></div><figcaption><b>08</b> Cloud discovery</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-self-hosted-discovery.webp" alt="Shellumi: Self-hosted discovery" loading="lazy" decoding="async"></div><figcaption><b>09</b> Self-hosted discovery</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-aws.webp" alt="Shellumi: AWS discovery" loading="lazy" decoding="async"></div><figcaption><b>10</b> AWS discovery</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-azure.webp" alt="Shellumi: Microsoft Azure discovery" loading="lazy" decoding="async"></div><figcaption><b>11</b> Microsoft Azure discovery</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-digitalocean.webp" alt="Shellumi: DigitalOcean discovery" loading="lazy" decoding="async"></div><figcaption><b>12</b> DigitalOcean discovery</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-vcenter.webp" alt="Shellumi: VMware vCenter discovery" loading="lazy" decoding="async"></div><figcaption><b>13</b> VMware vCenter discovery</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-proxmox.webp" alt="Shellumi: Proxmox discovery" loading="lazy" decoding="async"></div><figcaption><b>14</b> Proxmox discovery</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-jumpserver.webp" alt="Shellumi: JumpServer discovery" loading="lazy" decoding="async"></div><figcaption><b>15</b> JumpServer discovery</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-cisco-cdp.webp" alt="Shellumi: Recursive Cisco CDP discovery" loading="lazy" decoding="async"></div><figcaption><b>16</b> Recursive Cisco CDP discovery</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-multiple-vaults.webp" alt="Shellumi: Multiple vaults" loading="lazy" decoding="async"></div><figcaption><b>17</b> Multiple vaults</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-google-drive.webp" alt="Shellumi: Google Drive backup and sync" loading="lazy" decoding="async"></div><figcaption><b>18</b> Google Drive backup and sync</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-ssh-keys.webp" alt="Shellumi: Local and vault-based SSH keys" loading="lazy" decoding="async"></div><figcaption><b>19</b> Local and vault-based SSH keys</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-known-hosts.webp" alt="Shellumi: Known hosts" loading="lazy" decoding="async"></div><figcaption><b>20</b> Known hosts</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-workspaces.webp" alt="Shellumi: Saved workspaces" loading="lazy" decoding="async"></div><figcaption><b>21</b> Saved workspaces</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-snippets.webp" alt="Shellumi: Snippet packages" loading="lazy" decoding="async"></div><figcaption><b>22</b> Snippet packages</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-tunnels.webp" alt="Shellumi: SSH tunnels" loading="lazy" decoding="async"></div><figcaption><b>23</b> SSH tunnels</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-recordings.webp" alt="Shellumi: Session recordings" loading="lazy" decoding="async"></div><figcaption><b>24</b> Session recordings</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-recording-playback.webp" alt="Shellumi: Recording playback and export" loading="lazy" decoding="async"></div><figcaption><b>25</b> Recording playback and export</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-legacy-ssh-monitoring.webp" alt="Shellumi: Legacy SSH and monitoring settings" loading="lazy" decoding="async"></div><figcaption><b>26</b> Legacy SSH and monitoring settings</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-settings.webp" alt="Shellumi: Application settings" loading="lazy" decoding="async"></div><figcaption><b>27</b> Application settings</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-app-themes.webp" alt="Shellumi: Application themes" loading="lazy" decoding="async"></div><figcaption><b>28</b> Application themes</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/current-terminal-themes.webp" alt="Shellumi: Terminal themes" loading="lazy" decoding="async"></div><figcaption><b>29</b> Terminal themes</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-overview.webp" alt="Shellumi: Infrastructure dashboard" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>01</b> Infrastructure dashboard</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-hosts.webp" alt="Shellumi: Hosts and groups" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>02</b> Hosts and groups</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-identities.webp" alt="Shellumi: Keys and identities" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>03</b> Keys and identities</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-terminal.webp" alt="Shellumi: Split terminals and input broadcasting" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>04</b> Split terminals and input broadcasting</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-sftp.webp" alt="Shellumi: SFTP and transfer queue" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>05</b> SFTP and transfer queue</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-rdp.webp" alt="Shellumi: Remote Desktop (RDP)" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>06</b> Remote Desktop (RDP)</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-vnc.webp" alt="Shellumi: VNC and Apple VNC" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>07</b> VNC and Apple VNC</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-cloud-discovery.webp" alt="Shellumi: Cloud discovery" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>08</b> Cloud discovery</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-self-hosted-discovery.webp" alt="Shellumi: Self-hosted discovery" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>09</b> Self-hosted discovery</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-aws.webp" alt="Shellumi: AWS discovery" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>10</b> AWS discovery</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-azure.webp" alt="Shellumi: Microsoft Azure discovery" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>11</b> Microsoft Azure discovery</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-digitalocean.webp" alt="Shellumi: DigitalOcean discovery" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>12</b> DigitalOcean discovery</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-vcenter.webp" alt="Shellumi: VMware vCenter discovery" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>13</b> VMware vCenter discovery</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-proxmox.webp" alt="Shellumi: Proxmox discovery" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>14</b> Proxmox discovery</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-jumpserver.webp" alt="Shellumi: JumpServer discovery" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>15</b> JumpServer discovery</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-cisco-cdp.webp" alt="Shellumi: Recursive Cisco CDP discovery" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>16</b> Recursive Cisco CDP discovery</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-multiple-vaults.webp" alt="Shellumi: Multiple vaults" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>17</b> Multiple vaults</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-google-drive.webp" alt="Shellumi: Google Drive backup and sync" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>18</b> Google Drive backup and sync</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-ssh-keys.webp" alt="Shellumi: Local and vault-based SSH keys" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>19</b> Local and vault-based SSH keys</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-known-hosts.webp" alt="Shellumi: Known hosts" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>20</b> Known hosts</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-workspaces.webp" alt="Shellumi: Saved workspaces" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>21</b> Saved workspaces</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-snippets.webp" alt="Shellumi: Snippet packages" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>22</b> Snippet packages</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-tunnels.webp" alt="Shellumi: SSH tunnels" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>23</b> SSH tunnels</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-recordings.webp" alt="Shellumi: Session recordings" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>24</b> Session recordings</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-recording-playback.webp" alt="Shellumi: Recording playback and export" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>25</b> Recording playback and export</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-legacy-ssh-monitoring.webp" alt="Shellumi: Legacy SSH and monitoring settings" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>26</b> Legacy SSH and monitoring settings</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-settings.webp" alt="Shellumi: Application settings" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>27</b> Application settings</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-app-themes.webp" alt="Shellumi: Application themes" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>28</b> Application themes</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-terminal-themes.webp" alt="Shellumi: Terminal themes" loading="eager" decoding="async" fetchpriority="low"></div><figcaption><b>29</b> Terminal themes</figcaption></figure>
     </div>
     <div class="gallery__ui mono"><span id="gCount">01 / 29</span><div class="gallery__bar" aria-hidden="true"><i id="gBar"></i></div><span class="gallery__hint" id="gHint">Explore screenshots</span><button id="gPrev" type="button" aria-label="Previous screenshot" hidden>←</button><button id="gNext" type="button" aria-label="Next screenshot" hidden>→</button></div>
   </div>
@@ -428,6 +429,39 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script>
+/* Standalone startup: independent of GSAP, fonts, and third-party script downloads. */
+(() => {
+  const root = document.documentElement, loader = document.getElementById('loader');
+  if (!root.classList.contains('is-booting') || !loader) { loader?.remove(); return; }
+  const q = s => loader.querySelector(s), all = s => [...loader.querySelectorAll(s)];
+  const num = q('#loaderNum'), bar = q('#loaderBar'), msg = q('#loaderMsg'), log = q('#loaderLog');
+  const stages = [[0,'Loading website'],[25,'Preparing interface'],[50,'Preparing screenshots'],[75,'Workspace preview ready']];
+  const seg = (p,a,b) => Math.max(0, Math.min(1,(p-a)/(b-a)));
+  const stroke = (el,p) => { if(el) {el.style.strokeDasharray='1';el.style.strokeDashoffset=String(1-p);el.style.opacity=p>0?'1':'0';} };
+  function renderMark(p) {
+    stroke(q('#lmBody'),seg(p,0,.3)); q('.lm-fill').style.opacity=seg(p,.25,.5);
+    all('.lm-line').forEach((el,i)=>stroke(el,seg(p,.3+i*.05,.52+i*.05)));
+    all('.lm-node').forEach((el,i)=>{const s=seg(p,.36+i*.07,.6+i*.07);el.style.opacity=s;el.style.transform='scale('+(.7+.3*s)+')';});
+    stroke(q('#lmHub'),seg(p,.6,.82));q('.lm-hubfill').style.opacity=seg(p,.78,.9);
+    all('.lm-glyph').forEach((el,i)=>stroke(el,seg(p,.84+i*.05,.96+i*.04)));
+    all('.lm-dot').forEach((el,i)=>el.style.opacity=seg(p,.9+i*.02,.98+i*.02));
+    q('.lm-halo').style.strokeOpacity=seg(p,.9,1)*.4;
+  }
+  let shown=0, start=null, finished=false;
+  function finish(){if(finished)return;finished=true;root.classList.remove('is-booting');document.body.classList.remove('is-loading');loader.remove();}
+  function frame(t){
+    if(finished || !root.classList.contains('is-booting')){finish();return;}
+    if(start===null)start=t;
+    const p=Math.min(1,(t-start)/1250), n=Math.round(p*100);
+    num.textContent=n;bar.style.transform='scaleX('+p+')';renderMark(p);
+    while(shown<stages.length&&n>=stages[shown][0]){msg.textContent=stages[shown][1];if(shown){const item=document.createElement('div');item.textContent='[ ok ] '+stages[shown][1].toLowerCase();log.append(item);}shown++;}
+    if(p<1)requestAnimationFrame(frame);
+    else { loader.classList.add('loader--opening');setTimeout(finish,780); }
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
