@@ -9,7 +9,7 @@ import '../styles/hero-motion.css';
   <div class="wrap">
     <slot />
     <div class="hero-visuals">
-      <figure class="shot"><img src={galleryReady ? "/gallery/hosts.webp" : "https://raw.githubusercontent.com/MJKhaani/Shellumi/main/resources/screenshots/shellumi-macos.png"} alt="Shellumi macOS application showing host inventory and vault navigation" fetchpriority="high" /><figcaption><strong>The Shellumi desktop workspace</strong><span>{galleryReady ? "Actual application screenshot with illustrative infrastructure identifiers." : "Actual application screenshot from the Shellumi repository."}</span></figcaption></figure>
+      <figure class="shot"><img src={galleryReady ? "/gallery/current-hosts.webp" : "https://raw.githubusercontent.com/MJKhaani/Shellumi/main/resources/screenshots/shellumi-macos.png"} alt="Shellumi macOS application showing host inventory and vault navigation" fetchpriority="high" /><figcaption><strong>The Shellumi desktop workspace</strong><span>{galleryReady ? "Actual application screenshot with illustrative infrastructure identifiers." : "Actual application screenshot from the Shellumi repository."}</span></figcaption></figure>
       <VaultGateway />
     </div>
   </div>

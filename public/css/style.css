@@ -685,3 +685,10 @@ body.past-hero .gridlines{opacity:1}
 .real-panel--info{align-items:flex-start;justify-content:center;padding:clamp(20px,4vw,48px)}.real-panel--info h3{font-size:clamp(24px,3vw,38px);margin:0}.real-panel--info ul{padding-left:22px;line-height:1.75}.real-panel__icon{object-fit:contain;max-width:96px;height:auto}
 .dlx{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.dlside{display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:0 4px}.dl-other{font-size:13px;color:var(--mut);text-decoration:underline;text-underline-offset:3px}.dl-other:hover,.dl-other:focus-visible{color:var(--acc)}.dl-choices:not([hidden]){display:flex;flex-wrap:wrap;gap:12px}.dl-choices[hidden]{display:none}
 @media(max-width:560px){.xp__panel{height:400px}.real-panel{padding:12px}.real-panel--info{padding:20px}.real-panel__icon{max-width:64px}.real-panel--info h3{font-size:24px}.real-panel--info ul{font-size:14px}}
+
+/* Keep the CLI ticker stable while typing, including on narrow viewports. */
+.hero__ticker{box-sizing:border-box;width:min(560px,100%);min-width:0;max-width:100%;text-align:left;overflow:hidden;white-space:nowrap;gap:8px;align-self:center}
+.hero__ticker .ps,.hero__ticker .caret{flex:none}.hero__ticker #ticker{min-width:0;overflow:hidden;text-overflow:clip;white-space:nowrap}.hero__ticker .caret{width:7px}
+@media(max-width:560px){.hero__ticker{padding:10px 12px;font-size:clamp(10px,2.7vw,13px)}}
+/* Updated real application images: keep their own chrome and native aspect. */
+.showcase__frame img{aspect-ratio:1442/902;object-fit:contain}.real-panel__image{overflow:hidden;border-radius:10px}.real-panel--crop .real-panel__image img{object-fit:cover;object-position:center top}.real-panel--vault .real-panel__icon{max-width:128px;width:128px;height:auto}.real-panel--vault a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}.shot__img img{display:block;object-fit:contain;transform:none}

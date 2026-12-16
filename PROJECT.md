@@ -32,3 +32,5 @@ The supplied design supersedes the previous landing-page-specific motion/layout 
 
 ## December 16, 2026 — Homepage content correction
 Replace simulated application screens with existing sanitized product images or clearly labeled text capability summaries. Preserve topology as an explicitly conceptual diagram. Homepage and download route share release selection and validation, with explicit architecture choices where detection is ambiguous. Import new screenshots only after privacy review and anonymization.
+
+- Current gallery uses 29 locally served screenshots from the maintainer's December 16 archive, with illustrative infrastructure identifiers and current- asset URLs. The security capability uses the original vault icon; file and remote desktop capabilities show real application images.

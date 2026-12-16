@@ -11,7 +11,7 @@ const canonical = new URL(Astro.url.pathname, 'https://shellumi.github.io');
 <title>{title} | Shellumi</title><meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 <link rel="icon" type="image/png" sizes="256x256" href="/icons/shellumi_logo.png" />
-<meta property="og:title" content={title + ' | Shellumi'} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={galleryReady ? "https://shellumi.github.io/gallery/hosts.webp" : "https://raw.githubusercontent.com/MJKhaani/Shellumi/main/resources/screenshots/shellumi-macos.png"} />
+<meta property="og:title" content={title + ' | Shellumi'} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={galleryReady ? "https://shellumi.github.io/gallery/current-hosts.webp" : "https://raw.githubusercontent.com/MJKhaani/Shellumi/main/resources/screenshots/shellumi-macos.png"} />
 <script is:inline>
 try { const saved = localStorage.getItem('shellumi-theme'); if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved; } catch {}
 </script>

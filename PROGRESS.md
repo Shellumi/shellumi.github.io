@@ -27,3 +27,5 @@
 - Removed the redundant HTML dashboard title bar and traffic-light controls; the actual screenshot retains its original native window chrome. Added a static regression assertion. Deployment verification pending.
 
 - Corrected the hero command ticker against the upstream shellumi-cli main.rs USAGE and command dispatch; examples now invoke shellumi-cli with the required database path when applicable. Example database and hostname are illustrative, not live connections. Build and deployment not yet verified.
+
+- Imported all 29 screenshots from the maintainer's supplied archive as WebP files with current- prefixes to avoid stale cached assets. Replaced host/group and identity/key names with illustrative labels, and sanitized other identifying details where identified. Homepage dashboard, terminal, feature panels, and gallery now reference this set. Added real SFTP and RDP images with cropped fit, cloud discovery, new sync and workspace screenshots, and the original vault icon in the security panel. Fixed ticker layout and removed unintended visible accessibility text. Source and blob hashes verified; full CI and browser layout not yet verified.

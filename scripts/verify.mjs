@@ -44,7 +44,7 @@ if (!docLogo.equals(publicLogo)) throw Error('Documentation logo differs');
 console.log('Verified original icon bytes, dimensions, local references, and motion markup.');
 
 // Gallery is enabled only when the full sanitized asset set is present.
-const galleryNames = ['hosts','dashboard','terminal-splits','save-workspace','keys-and-identities','known-hosts','command-palette','synchronization','appearance','light-theme','graphite-theme'];
+const galleryNames = ["current-overview","current-hosts","current-identities","current-terminal","current-sftp","current-rdp","current-vnc","current-cloud-discovery","current-self-hosted-discovery","current-aws","current-azure","current-digitalocean","current-vcenter","current-proxmox","current-jumpserver","current-cisco-cdp","current-multiple-vaults","current-google-drive","current-ssh-keys","current-known-hosts","current-workspaces","current-snippets","current-tunnels","current-recordings","current-recording-playback","current-legacy-ssh-monitoring","current-settings","current-app-themes","current-terminal-themes"];
 const galleryAssets = await Promise.all(galleryNames.map(name => readFile(new URL('../dist/gallery/' + name + '.webp', import.meta.url)).catch(error => { if (error.code === 'ENOENT') return null; throw error; })));
 if (galleryAssets.every(Boolean)) {
   if (!home.includes('id="gallery"') || !home.includes('id="gTrack"') || !home.includes('href="#gallery"')) throw Error('Gallery navigation or track missing');
@@ -53,7 +53,7 @@ if (galleryAssets.every(Boolean)) {
     if (bytes.toString('ascii', 0, 4) !== 'RIFF' || bytes.toString('ascii', 8, 12) !== 'WEBP') throw Error('Invalid WebP: ' + name);
     if (!home.includes('/gallery/' + name + '.webp')) throw Error('Missing gallery image: ' + name);
   }
-  console.log('Verified all 11 screenshot assets and gallery markup.');
+  console.log('Verified all 29 screenshot assets and gallery markup.');
 } else if (home.includes('id="gallery"') || home.includes('href="#gallery"')) {
   throw Error('Incomplete gallery must remain hidden');
 } else {
@@ -81,3 +81,7 @@ if (home.includes('class="chrome"') || home.includes('shellumi — dashboard</sp
 
 for (const example of ["shellumi-cli --help","shellumi-cli doctor --json","shellumi-cli demo.db list","shellumi-cli demo.db quick-connect ops@demo.example"]) if (!designJs.includes(example)) throw Error("Missing real CLI example: "+example);
 if (designJs.includes("rdp connect win-01") || designJs.includes("vault unlock work")) throw Error("Invented CLI syntax in hero ticker");
+
+for(const name of ["overview","terminal","sftp","rdp","hosts","google-drive","cloud-discovery","workspaces"]) if(!home.includes("/gallery/current-"+name+".webp"))throw Error("Missing current capability image: "+name);
+if(!home.includes('class="mock real-panel real-panel--info real-panel--vault"')||!home.includes('src="/icons/vaults.png"')) throw Error("Missing original vault icon");
+if(home.includes('class="sr-only">Run shellumi-cli')||home.includes('/gallery/dashboard.webp')||home.includes('/gallery/terminal-splits.webp'))throw Error("Obsolete homepage asset or ticker content");

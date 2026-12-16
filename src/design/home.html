@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#080d19">
 <meta property="og:title" content="Shellumi — Your infrastructure. One workspace.">
 <meta property="og:description" content="Remote connections, terminals, files and encrypted vaults. No mandatory cloud. No subscription.">
-<meta property="og:image" content="https://shellumi.github.io/gallery/dashboard.webp">
+<meta property="og:image" content="https://shellumi.github.io/gallery/current-overview.webp">
 <script>
   if (!location.hash && (!matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]motion=1/.test(location.search))) {
     const root = document.documentElement;
@@ -128,7 +128,7 @@
       <a href="#download" class="btn" data-magnet data-cursor="Get it"><span>Download Shellumi</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a href="https://github.com/MJKhaani/Shellumi" target="_blank" rel="noopener" class="btn btn--ghost" data-magnet><span>View source ↗</span></a>
     </div>
-    <div class="hero__ticker reveal mono" aria-label="Shellumi CLI example commands"><span class="ps" aria-hidden="true">$</span><span id="ticker" aria-hidden="true">shellumi-cli --help</span><i class="caret" aria-hidden="true"></i><span class="sr-only">Run shellumi-cli --help for the supported commands. Database examples use an illustrative demo.db path.</span></div>
+    <div class="hero__ticker reveal mono" aria-label="Shellumi CLI example commands; run shellumi-cli --help for usage"><span class="ps" aria-hidden="true">$</span><span id="ticker" aria-hidden="true">shellumi-cli --help</span><i class="caret" aria-hidden="true"></i></div>
     <p class="hero__meta reveal"><span>macOS</span><span>Linux</span><span>Windows</span><span class="tag">Alpha</span></p>
   </div>
   <div class="scrollhint" aria-hidden="true"><span>Scroll</span><i></i></div>
@@ -146,10 +146,8 @@
 <section class="showcase" id="showcase">
   <div class="showcase__stage">
     <div class="showcase__frame" id="frame">
-      <img src="/gallery/dashboard.webp" alt="Shellumi infrastructure dashboard showing saved hosts, connections and quick actions" width="1425" height="893" loading="lazy" decoding="async">
+      <img src="/gallery/current-overview.webp" alt="Shellumi infrastructure dashboard showing saved hosts, connections and quick actions" width="1442" height="902" loading="lazy" decoding="async">
       <div class="glow"></div>
-      <span class="frame__tag mono t1">saved connections</span>
-      <span class="frame__tag mono t2">quick actions</span>
     </div>
     <p class="showcase__cap"><b>The Shellumi desktop workspace.</b> Actual application screenshot with illustrative infrastructure identifiers.</p>
   </div>
@@ -216,7 +214,7 @@
       <span class="shd__ghost" aria-hidden="true">02</span>
     </div>
 
-    <div class="appwin" id="term"><img src="/gallery/terminal-splits.webp" alt="Actual Shellumi terminal with split sessions" style="display:block;width:100%;height:auto" loading="lazy" decoding="async"></div>
+    <div class="appwin" id="term"><img src="/gallery/current-terminal.webp" alt="Actual Shellumi terminal with split sessions" style="display:block;width:100%;height:auto" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
@@ -243,14 +241,14 @@
       </div>
 
       <div class="xp__panel" role="tabpanel">
-        <div class="mock real-panel on" data-i="0"><div class="real-panel__image"><img src="/gallery/terminal-splits.webp" alt="Split terminal sessions" loading="lazy" decoding="async"></div><div class="real-panel__caption"><b>Split terminal sessions</b><p>The actual Shellumi desktop terminal workspace.</p></div></div>
-        <div class="mock real-panel real-panel--info" data-i="1"><img class="real-panel__icon" src="/icons/sftp.png" alt="" width="96" height="96"><h3>Manage files with SFTP</h3><p>Browse and transfer files without leaving your workspace.</p><ul><li>Local and remote file browsing</li><li>File transfers and permissions</li><li>Remote text editing</li></ul><small>Alpha capability · native validation may be incomplete.</small></div>
-        <div class="mock real-panel real-panel--info" data-i="2"><img class="real-panel__icon" src="/icons/rdp.png" alt="" width="96" height="96"><h3>Remote desktops</h3><p>Connect using RDP or VNC from the desktop workspace.</p><ul><li>RDP and VNC connection profiles</li><li>Native protocol engines</li><li>Interactive behavior under active validation</li></ul><small>Alpha capability · native validation may be incomplete.</small></div>
-        <div class="mock real-panel" data-i="3"><div class="real-panel__image"><img src="/gallery/hosts.webp" alt="Hosts and groups" loading="lazy" decoding="async"></div><div class="real-panel__caption"><b>Hosts and groups</b><p>Organize saved connection profiles and groups.</p></div></div>
-        <div class="mock real-panel" data-i="4"><div class="real-panel__image"><img src="/gallery/keys-and-identities.webp" alt="Keys and identities" loading="lazy" decoding="async"></div><div class="real-panel__caption"><b>Keys and identities</b><p>Manage connection identities alongside encrypted vaults.</p></div></div>
-        <div class="mock real-panel" data-i="5"><div class="real-panel__image"><img src="/gallery/synchronization.webp" alt="Synchronization settings" loading="lazy" decoding="async"></div><div class="real-panel__caption"><b>Synchronization settings</b><p>Choose local-only storage, optional Google Drive or a self-hosted server.</p></div></div>
-        <div class="mock real-panel real-panel--info" data-i="6"><img class="real-panel__icon" src="/icons/hosts.png" alt="" width="96" height="96"><h3>Infrastructure discovery</h3><p>Import connection profiles into your workspace. Discovery workflows are in alpha.</p><ul><li>Cloud infrastructure discovery</li><li>Virtualization and self-hosted inventory</li><li>Cisco CDP network discovery</li></ul><small>Alpha capability · native validation may be incomplete.</small></div>
-        <div class="mock real-panel" data-i="7"><div class="real-panel__image"><img src="/gallery/save-workspace.webp" alt="Saved workspaces" loading="lazy" decoding="async"></div><div class="real-panel__caption"><b>Saved workspaces</b><p>Save a workspace layout to return to your sessions.</p></div></div>
+        <div class="mock real-panel on" data-i="0"><div class="real-panel__image"><img src="/gallery/current-terminal.webp" alt="Split terminals and input broadcasting" loading="lazy" decoding="async"></div><div class="real-panel__caption"><b>Split terminals and input broadcasting</b><p>Multiple SSH panes and terminal tools in the actual desktop workspace.</p></div></div>
+        <div class="mock real-panel real-panel--crop" data-i="1"><div class="real-panel__image"><img src="/gallery/current-sftp.webp" alt="SFTP and transfer queue" loading="lazy" decoding="async"></div><div class="real-panel__caption"><b>SFTP and transfer queue</b><p>Local and remote files, permissions and a transfer queue.</p></div></div>
+        <div class="mock real-panel real-panel--crop" data-i="2"><div class="real-panel__image"><img src="/gallery/current-rdp.webp" alt="Remote Desktop (RDP)" loading="lazy" decoding="async"></div><div class="real-panel__caption"><b>Remote Desktop (RDP)</b><p>Remote desktop session and connection controls; VNC is also available in alpha.</p></div></div>
+        <div class="mock real-panel" data-i="3"><div class="real-panel__image"><img src="/gallery/current-hosts.webp" alt="Hosts and groups" loading="lazy" decoding="async"></div><div class="real-panel__caption"><b>Hosts and groups</b><p>Organize connection profiles, nested groups and reusable identities.</p></div></div>
+        <div class="mock real-panel real-panel--info real-panel--vault" data-i="4"><img class="real-panel__icon" src="/icons/vaults.png" alt="Shellumi vault icon" width="128" height="128"><h3>Encrypted vaults</h3><p>Keep personal and company infrastructure in separate vaults.</p><ul><li>Password-derived key protection</li><li>Local or separately enrolled remote vaults</li><li>Optional encrypted synchronization</li></ul><a href="/vault-security/">Explore vault security ↗</a></div>
+        <div class="mock real-panel" data-i="5"><div class="real-panel__image"><img src="/gallery/current-google-drive.webp" alt="Google Drive backup and sync" loading="lazy" decoding="async"></div><div class="real-panel__caption"><b>Google Drive backup and sync</b><p>Optional Google Drive backup and synchronization, shown in the setup wizard.</p></div></div>
+        <div class="mock real-panel" data-i="6"><div class="real-panel__image"><img src="/gallery/current-cloud-discovery.webp" alt="Cloud discovery" loading="lazy" decoding="async"></div><div class="real-panel__caption"><b>Cloud discovery</b><p>Discover cloud, virtualization and network infrastructure; see the gallery for individual providers.</p></div></div>
+        <div class="mock real-panel" data-i="7"><div class="real-panel__image"><img src="/gallery/current-workspaces.webp" alt="Saved workspaces" loading="lazy" decoding="async"></div><div class="real-panel__caption"><b>Saved workspaces</b><p>Save and reopen a workspace layout.</p></div></div>
       </div>
     </div>
     <p class="alpha"><span class="tag">Alpha</span> Shellumi is in alpha. Builds are available for multiple platforms, but native interactive acceptance testing and selected remote desktop, onboarding and sync flows remain incomplete. <a href="https://github.com/MJKhaani/Shellumi/blob/main/docs/qa/verification-status.md" target="_blank" rel="noopener">Read verification status ↗</a></p>
@@ -263,22 +261,40 @@
     <div class="gallery__head">
       <div class="shd__top"><span class="shd__no">04</span><span class="shd__name mono">Inside</span><i class="shd__rule"></i><span class="shd__meta mono">Real screenshots</span></div>
       <h2 class="h2">See the workspace<br><em>in action.</em></h2>
-      <p class="lede">Actual macOS alpha screenshots. Infrastructure identifiers replaced with illustrative values for privacy.</p>
+      <p class="lede">Actual Shellumi alpha screenshots from the latest supplied screenshot set. Infrastructure identifiers replaced with illustrative values for privacy.</p>
     </div>
     <div class="gallery__track" id="gTrack">
-      <figure class="shot"><div class="shot__img"><img src="/gallery/dashboard.webp" alt="Shellumi: Infrastructure dashboard" loading="lazy"></div><figcaption><b>01</b> Infrastructure dashboard</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/hosts.webp" alt="Shellumi: Hosts and groups" loading="lazy"></div><figcaption><b>02</b> Hosts &amp; groups</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/command-palette.webp" alt="Shellumi: Command palette" loading="lazy"></div><figcaption><b>03</b> Command palette — commands, connections and actions from the keyboard.</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/synchronization.webp" alt="Shellumi: Vault synchronization" loading="lazy"></div><figcaption><b>04</b> Vault synchronization</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/graphite-theme.webp" alt="Shellumi: Graphite Dark theme" loading="lazy"></div><figcaption><b>05</b> Graphite Dark — plus a light theme for daytime.</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/terminal-splits.webp" alt="Shellumi: Terminal splits" loading="lazy"></div><figcaption><b>06</b> Terminal splits</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/save-workspace.webp" alt="Shellumi: Saved workspaces" loading="lazy"></div><figcaption><b>07</b> Saved workspaces</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/keys-and-identities.webp" alt="Shellumi: Keys and identities" loading="lazy"></div><figcaption><b>08</b> Keys and identities</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/known-hosts.webp" alt="Shellumi: Known hosts" loading="lazy"></div><figcaption><b>09</b> Known hosts</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/appearance.webp" alt="Shellumi: Appearance settings" loading="lazy"></div><figcaption><b>10</b> Appearance settings</figcaption></figure>
-      <figure class="shot"><div class="shot__img"><img src="/gallery/light-theme.webp" alt="Shellumi: Light theme" loading="lazy"></div><figcaption><b>11</b> Light theme</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-overview.webp" alt="Shellumi: Infrastructure dashboard" loading="lazy" decoding="async"></div><figcaption><b>01</b> Infrastructure dashboard</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-hosts.webp" alt="Shellumi: Hosts and groups" loading="lazy" decoding="async"></div><figcaption><b>02</b> Hosts and groups</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-identities.webp" alt="Shellumi: Keys and identities" loading="lazy" decoding="async"></div><figcaption><b>03</b> Keys and identities</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-terminal.webp" alt="Shellumi: Split terminals and input broadcasting" loading="lazy" decoding="async"></div><figcaption><b>04</b> Split terminals and input broadcasting</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-sftp.webp" alt="Shellumi: SFTP and transfer queue" loading="lazy" decoding="async"></div><figcaption><b>05</b> SFTP and transfer queue</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-rdp.webp" alt="Shellumi: Remote Desktop (RDP)" loading="lazy" decoding="async"></div><figcaption><b>06</b> Remote Desktop (RDP)</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-vnc.webp" alt="Shellumi: VNC and Apple VNC" loading="lazy" decoding="async"></div><figcaption><b>07</b> VNC and Apple VNC</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-cloud-discovery.webp" alt="Shellumi: Cloud discovery" loading="lazy" decoding="async"></div><figcaption><b>08</b> Cloud discovery</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-self-hosted-discovery.webp" alt="Shellumi: Self-hosted discovery" loading="lazy" decoding="async"></div><figcaption><b>09</b> Self-hosted discovery</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-aws.webp" alt="Shellumi: AWS discovery" loading="lazy" decoding="async"></div><figcaption><b>10</b> AWS discovery</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-azure.webp" alt="Shellumi: Microsoft Azure discovery" loading="lazy" decoding="async"></div><figcaption><b>11</b> Microsoft Azure discovery</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-digitalocean.webp" alt="Shellumi: DigitalOcean discovery" loading="lazy" decoding="async"></div><figcaption><b>12</b> DigitalOcean discovery</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-vcenter.webp" alt="Shellumi: VMware vCenter discovery" loading="lazy" decoding="async"></div><figcaption><b>13</b> VMware vCenter discovery</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-proxmox.webp" alt="Shellumi: Proxmox discovery" loading="lazy" decoding="async"></div><figcaption><b>14</b> Proxmox discovery</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-jumpserver.webp" alt="Shellumi: JumpServer discovery" loading="lazy" decoding="async"></div><figcaption><b>15</b> JumpServer discovery</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-cisco-cdp.webp" alt="Shellumi: Recursive Cisco CDP discovery" loading="lazy" decoding="async"></div><figcaption><b>16</b> Recursive Cisco CDP discovery</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-multiple-vaults.webp" alt="Shellumi: Multiple vaults" loading="lazy" decoding="async"></div><figcaption><b>17</b> Multiple vaults</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-google-drive.webp" alt="Shellumi: Google Drive backup and sync" loading="lazy" decoding="async"></div><figcaption><b>18</b> Google Drive backup and sync</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-ssh-keys.webp" alt="Shellumi: Local and vault-based SSH keys" loading="lazy" decoding="async"></div><figcaption><b>19</b> Local and vault-based SSH keys</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-known-hosts.webp" alt="Shellumi: Known hosts" loading="lazy" decoding="async"></div><figcaption><b>20</b> Known hosts</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-workspaces.webp" alt="Shellumi: Saved workspaces" loading="lazy" decoding="async"></div><figcaption><b>21</b> Saved workspaces</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-snippets.webp" alt="Shellumi: Snippet packages" loading="lazy" decoding="async"></div><figcaption><b>22</b> Snippet packages</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-tunnels.webp" alt="Shellumi: SSH tunnels" loading="lazy" decoding="async"></div><figcaption><b>23</b> SSH tunnels</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-recordings.webp" alt="Shellumi: Session recordings" loading="lazy" decoding="async"></div><figcaption><b>24</b> Session recordings</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-recording-playback.webp" alt="Shellumi: Recording playback and export" loading="lazy" decoding="async"></div><figcaption><b>25</b> Recording playback and export</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-legacy-ssh-monitoring.webp" alt="Shellumi: Legacy SSH and monitoring settings" loading="lazy" decoding="async"></div><figcaption><b>26</b> Legacy SSH and monitoring settings</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-settings.webp" alt="Shellumi: Application settings" loading="lazy" decoding="async"></div><figcaption><b>27</b> Application settings</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-app-themes.webp" alt="Shellumi: Application themes" loading="lazy" decoding="async"></div><figcaption><b>28</b> Application themes</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/current-terminal-themes.webp" alt="Shellumi: Terminal themes" loading="lazy" decoding="async"></div><figcaption><b>29</b> Terminal themes</figcaption></figure>
     </div>
-    <div class="gallery__ui mono"><span id="gCount">01 / 11</span><div class="gallery__bar"><i id="gBar"></i></div><span>Scroll →</span></div>
+    <div class="gallery__ui mono"><span id="gCount">01 / 29</span><div class="gallery__bar"><i id="gBar"></i></div><span>Scroll →</span></div>
   </div>
 </section>
 
