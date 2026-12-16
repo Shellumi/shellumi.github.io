@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shellumi — Your infrastructure. One workspace.</title>
+<meta name="description" content="Shellumi is an open-source, local-first workspace for SSH, SFTP, RDP, VNC and encrypted vaults. Built in Rust. MIT licensed.">
+<meta name="theme-color" content="#080d19">
+<meta property="og:title" content="Shellumi — Your infrastructure. One workspace.">
+<meta property="og:description" content="Remote connections, terminals, files and encrypted vaults. No mandatory cloud. No subscription.">
+<meta property="og:image" content="https://shellumi.github.io/gallery/dashboard.webp">
+<script>
+  if (!location.hash && (!matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]motion=1/.test(location.search))) {
+    const root = document.documentElement;
+    root.classList.add('is-booting');
+    setTimeout(() => root.classList.remove('is-booting'), 3000);
+  }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/icons/shellumi_logo.png">
+<link rel="stylesheet" href="/css/style.css">
+<noscript><style>.loader,.cursor{display:none!important}.reveal,.split{opacity:1!important;transform:none!important}.gallery__pin{overflow:auto!important}.don__placeholder{display:block!important}</style></noscript>
+</head>
+<body>
+<!-- SVG SPRITE: Shellumi mark (redrawn from the app icon: hub + four host nodes) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="lgBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22304c"/><stop offset="1" stop-color="#0c1425"/></linearGradient>
+    <linearGradient id="lgRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fd0ff"/><stop offset=".55" stop-color="#7b6bff"/><stop offset="1" stop-color="#ff6bd0"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 120 120">
+      <rect x="3" y="3" width="114" height="114" rx="31" fill="url(#lgBody)" stroke="#3a4b70" stroke-width="2"/>
+      <g class="lg-lines" fill="none" stroke="#4c9bff" stroke-width="2.6" stroke-linecap="round"><path d="M60 32V43"/><path d="M60 77V88"/><path d="M33 60H43"/><path d="M77 60H87"/></g>
+      <g class="lg-node" fill="#18233b" stroke="#5d7098" stroke-width="1.6">
+        <rect x="46" y="12" width="28" height="19" rx="5"/><rect x="46" y="89" width="28" height="19" rx="5"/>
+        <rect x="6" y="50.5" width="28" height="19" rx="5"/><rect x="86" y="50.5" width="28" height="19" rx="5"/>
+      </g>
+      <g stroke="#9db0d6" stroke-width="1.8" stroke-linecap="round"><path d="M51 18h10M51 25h10M51 95h10M51 102h10M11 56.500h10M11 63.500h10M91 56.500h10M91 63.500h10"/></g>
+      <g class="lg-dots" fill="#3ddc84"><circle cx="68" cy="21.500" r="2.600"/><circle cx="68" cy="98.500" r="2.600"/><circle cx="28" cy="60" r="2.600"/><circle cx="108" cy="60" r="2.600"/></g>
+      <rect class="lg-halo" x="38" y="38" width="44" height="44" rx="14" fill="none" stroke="url(#lgRing)" stroke-width="7" stroke-opacity=".28"/>
+      <rect x="43" y="43" width="34" height="34" rx="10" fill="#0c1222" stroke="url(#lgRing)" stroke-width="3.4"/>
+      <g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M52 55l7 5-7 5"/><path d="M62 67h9"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- PRELOADER -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__half loader__half--t"></div><div class="loader__half loader__half--b"></div>
+  <div class="loader__seam" id="loaderSeam"></div>
+  <div class="loader__ui" id="loaderUi">
+    <div class="loader__top mono"><span><i></i>Shellumi</span><span>Open source · Alpha</span></div>
+    <div class="loader__mid">
+      <svg class="loader__mark" id="loaderMark" viewBox="0 0 120 120" aria-hidden="true">
+        <rect class="lm-fill" x="3" y="3" width="114" height="114" rx="31" fill="url(#lgBody)"/>
+        <rect id="lmBody" x="3" y="3" width="114" height="114" rx="31" fill="none" stroke="#4a5f8c" stroke-width="2" pathLength="1"/>
+        <g fill="none" stroke="#4c9bff" stroke-width="2.6" stroke-linecap="round">
+          <path class="lm-line" d="M60 32V43" pathLength="1"/><path class="lm-line" d="M77 60H87" pathLength="1"/><path class="lm-line" d="M60 77V88" pathLength="1"/><path class="lm-line" d="M33 60H43" pathLength="1"/>
+        </g>
+        <g class="lm-node"><rect x="46" y="12" width="28" height="19" rx="5"/><path d="M51 18h10M51 25h10"/><circle class="lm-dot" cx="68" cy="21.5" r="2.6"/></g>
+        <g class="lm-node"><rect x="86" y="50.5" width="28" height="19" rx="5"/><path d="M91 56.5h10M91 63.5h10"/><circle class="lm-dot" cx="108" cy="60" r="2.6"/></g>
+        <g class="lm-node"><rect x="46" y="89" width="28" height="19" rx="5"/><path d="M51 95h10M51 102h10"/><circle class="lm-dot" cx="68" cy="98.5" r="2.6"/></g>
+        <g class="lm-node"><rect x="6" y="50.5" width="28" height="19" rx="5"/><path d="M11 56.5h10M11 63.5h10"/><circle class="lm-dot" cx="28" cy="60" r="2.6"/></g>
+        <rect class="lm-halo" x="38" y="38" width="44" height="44" rx="14" fill="none" stroke="url(#lgRing)" stroke-width="7"/>
+        <rect class="lm-hubfill" x="43" y="43" width="34" height="34" rx="10" fill="#0c1222"/>
+        <rect id="lmHub" x="43" y="43" width="34" height="34" rx="10" fill="none" stroke="url(#lgRing)" stroke-width="3.4" pathLength="1"/>
+        <g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path class="lm-glyph" d="M52 55l7 5-7 5" pathLength="1"/><path class="lm-glyph" d="M62 67h9" pathLength="1"/></g>
+      </svg>
+      <p class="loader__status mono"><i></i><span id="loaderMsg">Mounting encrypted vaults</span></p>
+    </div>
+    <div class="loader__bot">
+      <div class="loader__num"><span id="loaderNum">0</span><small>%</small></div>
+      <div class="loader__log mono" id="loaderLog"></div>
+    </div>
+  </div>
+  <div class="loader__bar"><i id="loaderBar"></i></div>
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true"><span></span><b id="curLabel"></b></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav__logo" aria-label="Shellumi home"><svg class="logo" viewBox="0 0 120 120" width="30" height="30" aria-hidden="true"><use href="#logo"/></svg><span>Shellumi</span><small class="nav__tag mono">alpha</small></a>
+  <nav class="nav__links" id="navLinks" aria-label="Primary">
+    <i class="nav__ind" aria-hidden="true"></i>
+    <a href="#topology">Vaults</a><a href="#try">Try it</a><a href="#features">Features</a><a href="#gallery">Gallery</a><a href="#donate">Donate</a>
+  </nav>
+  <div class="nav__r">
+    <button class="cmdbar" id="kbtn" type="button" aria-label="Open command palette"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span><kbd><span id="kmod">Ctrl</span> K</kbd></button>
+    <a href="#download" class="btn btn--sm nav__download"><span>Download</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m-4-4 4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button>
+  </div>
+  <i class="nav__prog" id="navProg" aria-hidden="true"></i>
+</header>
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <a href="#topology">Vaults<i>→</i></a><a href="#try">Try it<i>→</i></a><a href="#features">Features<i>→</i></a><a href="#gallery">Gallery<i>→</i></a><a href="#download">Download<i>→</i></a><a href="#donate">Donate<i>→</i></a>
+  </nav>
+  <div class="mmenu__foot mono"><a href="https://github.com/MJKhaani/Shellumi" target="_blank" rel="noopener">GitHub ↗</a><span>Open source · MIT licensed</span></div>
+</div>
+<div class="gridlines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <canvas class="glyph-field" data-glyph-field="hero" aria-hidden="true"></canvas>
+  <div class="hero__vignette"></div>
+  <div class="fchips" aria-hidden="true">
+    <div class="fchip" data-d="18" style="left:6%;top:27%"><i class="g"></i><span>ssh · edge-01</span><b>connected</b></div>
+    <div class="fchip" data-d="-26" style="right:6%;top:25%"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Work vault</span><b>unlocked</b></div>
+    <div class="fchip" data-d="-14" style="left:8%;bottom:22%"><svg viewBox="0 0 24 24"><path d="M4 8h12l-3-3M20 16H8l3 3"/></svg><span>sftp</span><b>3 files</b></div>
+    <div class="fchip" data-d="24" style="right:8%;bottom:20%"><kbd>⌘</kbd><kbd>K</kbd><span>command palette</span></div>
+  </div>
+  <div class="hero__inner">
+    <svg class="hero__logo logo reveal" viewBox="0 0 120 120" width="84" height="84" role="img" aria-label="Shellumi logo"><use href="#logo"/></svg>
+    <p class="eyebrow reveal"><span class="dot"></span>Open source · MIT licensed · Built in Rust</p>
+    <h1 class="hero__title" aria-label="Your infrastructure. One workspace.">
+      <span class="line"><span class="line__in">Your infrastructure.</span></span>
+      <span class="line"><span class="line__in"><em>One</em> workspace.</span></span>
+    </h1>
+    <p class="hero__sub reveal">Manage remote connections, terminals, files and encrypted vaults — without a mandatory cloud account or subscription.</p>
+    <div class="hero__cta reveal">
+      <a href="#download" class="btn" data-magnet data-cursor="Get it"><span>Download Shellumi</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://github.com/MJKhaani/Shellumi" target="_blank" rel="noopener" class="btn btn--ghost" data-magnet><span>View source ↗</span></a>
+    </div>
+    <div class="hero__ticker reveal mono" aria-hidden="true"><span class="ps">$</span><span id="ticker"></span><i class="caret"></i></div>
+    <p class="hero__meta reveal"><span>macOS</span><span>Linux</span><span>Windows</span><span class="tag">Alpha</span></p>
+  </div>
+  <div class="scrollhint" aria-hidden="true"><span>Scroll</span><i></i></div>
+</section>
+
+<!-- MARQUEE -->
+<section class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>SSH</span><b>✦</b><span>SFTP</span><b>✦</b><span>RDP</span><b>✦</b><span>VNC</span><b>✦</b><span>Tunnels</span><b>✦</b><span>Vaults</span><b>✦</b><span>Snippets</span><b>✦</b><span>Recording</span><b>✦</b>
+    <span>SSH</span><b>✦</b><span>SFTP</span><b>✦</b><span>RDP</span><b>✦</b><span>VNC</span><b>✦</b><span>Tunnels</span><b>✦</b><span>Vaults</span><b>✦</b><span>Snippets</span><b>✦</b><span>Recording</span><b>✦</b>
+  </div>
+</section>
+
+<!-- SHOWCASE -->
+<section class="showcase" id="showcase">
+  <div class="showcase__stage">
+    <div class="showcase__frame" id="frame">
+      <div class="chrome"><i></i><i></i><i></i><span class="mono">shellumi — dashboard</span></div>
+      <img src="/gallery/dashboard.webp" alt="Shellumi infrastructure dashboard showing saved hosts, connections and quick actions" width="1425" height="893" loading="lazy" decoding="async">
+      <div class="glow"></div>
+      <span class="frame__tag mono t1">saved connections</span>
+      <span class="frame__tag mono t2">quick actions</span>
+    </div>
+    <p class="showcase__cap"><b>The Shellumi desktop workspace.</b> Actual application screenshot with illustrative infrastructure identifiers.</p>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <div class="wrap">
+    <div class="shd__top"><span class="shd__no">00</span><span class="shd__name mono">Why</span><i class="shd__rule"></i><span class="shd__meta mono">Principles</span></div>
+    <p class="manifesto__t" id="manifesto">A free alternative to proprietary infrastructure managers. Your hosts, keys and sessions stay on your machine unless you decide otherwise. Open to inspect, fork and run.</p>
+  </div>
+</section>
+
+<!-- ================= VAULTS ================= -->
+<section class="topo sec" id="topology">
+  <div class="wrap">
+    <div class="shd">
+      <div class="shd__top"><span class="shd__no">01</span><span class="shd__name mono">Vaults</span><i class="shd__rule"></i><span class="shd__meta mono">Conceptual demo</span></div>
+      <div class="shd__main"><h2 class="h2 split">One workspace.<br><em>Separate vaults.</em></h2><p class="lede">Each vault is protected on its own and holds its own host profiles. Pick one and watch the workspace re-route. A conceptual demo — not live telemetry.</p></div>
+      <span class="shd__ghost" aria-hidden="true">01</span>
+    </div>
+
+    <div class="architecture-links mono" aria-label="Architecture documentation"><a href="/vault-security/">Vault security ↗</a><a href="/workflows/">Multi-company workflows ↗</a><a href="/server/">Self-hosted server ↗</a></div>
+    <div class="vsw" id="vsw">
+      <div class="vsw__list" role="tablist" aria-label="Vaults">
+        <button class="vbtn is-on" type="button" role="tab" aria-selected="true" data-v="work">
+          <span class="vbtn__ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="sh" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+          <span class="vbtn__t"><b>Work vault</b><small>Organization A · 2 host profiles</small></span><i class="vbtn__st">Unlocked</i><span class="vbtn__bar"><i></i></span>
+        </button>
+        <button class="vbtn" type="button" role="tab" aria-selected="false" data-v="lab">
+          <span class="vbtn__ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="sh" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+          <span class="vbtn__t"><b>Lab vault</b><small>Organization B · 2 host profiles</small></span><i class="vbtn__st">Locked</i><span class="vbtn__bar"><i></i></span>
+        </button>
+        <button class="vbtn" type="button" role="tab" aria-selected="false" data-v="personal">
+          <span class="vbtn__ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="sh" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+          <span class="vbtn__t"><b>Personal vault</b><small>Private workspace · 2 host profiles</small></span><i class="vbtn__st">Locked</i><span class="vbtn__bar"><i></i></span>
+        </button>
+        <div class="vsw__foot"><button class="apbtn" type="button" data-ap="vsw" aria-pressed="true"><i></i><span>Auto-play on</span></button><p class="mono">One client. Independent vaults. Illustrative isolated vaults; sync and recovery remain under validation.</p></div>
+      </div>
+
+      <div class="vstage" id="vstage" aria-live="polite">
+        <div class="vstage__grid" aria-hidden="true"></div>
+        <svg class="vstage__orbit" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="62" /><circle cx="100" cy="100" r="86" /><circle class="o3" cx="100" cy="100" r="98" /></svg>
+        <svg class="vstage__lines" id="vlines" aria-hidden="true"></svg>
+        <div class="vstage__hub"><div class="vstage__pulse"></div><svg class="logo" viewBox="0 0 120 120"><use href="#logo"/></svg><span class="mono">Shellumi</span></div>
+        <button class="vnode" type="button" data-v="work" data-h="web-01" data-label="Web server"><i></i><span>Web server</span><small class="mono">web-01</small></button>
+        <button class="vnode" type="button" data-v="work" data-h="db-01" data-label="Database"><i></i><span>Database</span><small class="mono">db-01</small></button>
+        <button class="vnode" type="button" data-v="lab" data-h="lin-01" data-label="Linux host"><i></i><span>Linux host</span><small class="mono">lin-01</small></button>
+        <button class="vnode" type="button" data-v="lab" data-h="win-01" data-label="Windows host"><i></i><span>Windows host</span><small class="mono">win-01</small></button>
+        <button class="vnode" type="button" data-v="personal" data-h="nas-01" data-label="Home NAS"><i></i><span>Home NAS</span><small class="mono">nas-01</small></button>
+        <button class="vnode" type="button" data-v="personal" data-h="vps-01" data-label="VPS"><i></i><span>VPS</span><small class="mono">vps-01</small></button>
+        <div class="vstage__status mono" id="vstatus"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRY ================= -->
+<section class="try sec" id="try">
+  <div class="wrap">
+    <div class="shd">
+      <div class="shd__top"><span class="shd__no">02</span><span class="shd__name mono">Try it</span><i class="shd__rule"></i><span class="shd__meta mono">Illustrative shell</span></div>
+      <div class="shd__main"><h2 class="h2 split">Talk to the <em>workspace.</em></h2><p class="lede">A tiny, illustrative shell. Nothing connects anywhere — but <code>donate btc</code> prints a real, scannable QR code.</p></div>
+      <span class="shd__ghost" aria-hidden="true">02</span>
+    </div>
+
+    <div class="appwin" id="term">
+      <div class="appwin__bar">
+        <span class="tl"><i></i><i></i><i></i></span>
+        <svg class="logo" viewBox="0 0 120 120" width="22" height="22" aria-hidden="true"><use href="#logo"/></svg><b>Shellumi</b>
+        <span class="pill">Personal <em>⌄</em></span><span class="atab on">Terminal</span><span class="atab">SFTP</span><span class="atab plus">+</span>
+        <span class="kk mono">⌘K</span>
+      </div>
+      <div class="appwin__main">
+        <nav class="rail" aria-hidden="true">
+          <i class="on"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg></i>
+          <i><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l2 2"/></svg></i>
+          <i><svg viewBox="0 0 24 24"><path d="M8 4c-3 0-3 3-3 5s0 3-2 3c2 0 2 1 2 3s0 5 3 5M16 4c3 0 3 3 3 5s0 3 2 3c-2 0-2 1-2 3s0 5-3 5"/></svg></i>
+          <i><svg viewBox="0 0 24 24"><path d="M3 7h6l2 3h10v9H3z"/></svg></i>
+          <i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i>
+          <i class="end"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></i>
+        </nav>
+        <div class="appwin__pane">
+          <div class="qa mono" id="chips" aria-label="Quick commands">
+            <span>Quick commands</span>
+            <button type="button" class="primary" data-run="help">help</button><button type="button" data-run="hosts">hosts</button><button type="button" data-run="vaults">vaults</button><button type="button" data-run="connect web-01">connect web-01</button><button type="button" data-run="donate btc">donate btc</button><button type="button" data-run="download">download</button>
+          </div>
+          <div class="term__body mono" id="termBody" tabindex="-1">
+            <div id="termOut" aria-live="polite"></div>
+            <label class="term__in"><span class="ps">visitor@shellumi <b>~</b> %</span><input id="termIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal input"></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="features sec" id="features">
+  <div class="wrap">
+    <div class="shd">
+      <div class="shd__top"><span class="shd__no">03</span><span class="shd__name mono">Capabilities</span><i class="shd__rule"></i><span class="shd__meta mono">Local-first</span></div>
+      <div class="shd__main"><h2 class="h2 split">Everything<br><em>in reach.</em></h2><p class="lede">One local-first workspace for infrastructure operations, from terminal sessions to remote desktops.</p></div>
+      <span class="shd__ghost" aria-hidden="true">03</span>
+    </div>
+
+    <div class="xp" id="xp">
+      <div class="xp__tabs" role="tablist" aria-label="Capabilities">
+        <button class="xtab is-on" type="button" role="tab" aria-selected="true" data-i="0"><span class="xtab__ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10l3 2-3 2M12 15h4"/></svg></span><span class="xtab__t"><small class="mono">01 / Terminal</small><b>One workspace for SSH</b><span>GPU-accelerated terminal, reusable snippets, split panes, session recording and SSH tunnels.</span></span><span class="xtab__bar"><i></i></span></button>
+        <button class="xtab" type="button" role="tab" aria-selected="false" data-i="1"><span class="xtab__ic"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 3h10v9H3z"/></svg></span><span class="xtab__t"><small class="mono">02 / Files</small><b>Move files with SFTP</b><span>Dual-pane browsing, local and remote transfers, permissions and remote text editing.</span></span><span class="xtab__bar"><i></i></span></button>
+        <button class="xtab" type="button" role="tab" aria-selected="false" data-i="2"><span class="xtab__ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span class="xtab__t"><small class="mono">03 / Remote desktop</small><b>RDP and VNC</b><span>Native remote desktop engines; interactive behavior and integrations remain under active validation.</span></span><span class="xtab__bar"><i></i></span></button>
+        <button class="xtab" type="button" role="tab" aria-selected="false" data-i="3"><span class="xtab__ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></span><span class="xtab__t"><small class="mono">04 / Organization</small><b>Hosts and identities</b><span>Organize connection profiles, groups, credentials and workspaces in one place.</span></span><span class="xtab__bar"><i></i></span></button>
+        <button class="xtab" type="button" role="tab" aria-selected="false" data-i="4"><span class="xtab__ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="xtab__t"><small class="mono">05 / Security</small><b>Encrypted vaults</b><span>Separate vaults, password-derived key protection and operating-system credential storage.</span></span><span class="xtab__bar"><i></i></span></button>
+        <button class="xtab" type="button" role="tab" aria-selected="false" data-i="5"><span class="xtab__ic"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8 5.500 5.500 0 0 1 10.500 1.500A3.500 3.500 0 0 1 17 18z"/></svg></span><span class="xtab__t"><small class="mono">06 / Sync</small><b>Choose where data lives</b><span>Local-only use, optional Google Drive integration or your own Shellumi Server. Sync and recovery flows are under validation.</span></span><span class="xtab__bar"><i></i></span></button>
+      <button class="apbtn" type="button" data-ap="xp" aria-pressed="true"><i></i><span>Auto-play on</span></button>
+      </div>
+
+      <div class="xp__panel" role="tabpanel">
+        <!-- 1 terminal -->
+        <div class="mock on" data-i="0">
+          <div class="mock__bar mono"><span class="mt on">ssh · edge-01</span><span class="mt">ssh · db-01</span><span class="rec"><i></i>REC 00:42</span><span class="tun">tunnel :5432 → db-01</span></div>
+          <div class="mock__split mono">
+            <div><p><i>~</i> ssh deploy@edge-01</p><p class="ok">✓ vault unlocked · key from credential store</p><p><i>edge-01</i> tail -f app.log</p><p class="d">200 GET /health 3ms</p><p class="d">200 GET /hosts 11ms</p><p class="d">200 POST /sync 38ms</p><p><i>edge-01</i> <b class="blink"></b></p></div>
+            <div><p><i>~</i> ssh ops@db-01</p><p class="ok">✓ connected</p><p><i>db-01</i> psql -h 127.0.0.1</p><p class="d">psql (16.2) · connected via tunnel</p><p><i>db-01</i> <b class="blink"></b></p></div>
+          </div>
+          <div class="snips mono"><span>Snippets</span><b>deploy</b><b>tail logs</b><b>restart nginx</b><b>backup db</b></div>
+        </div>
+        <!-- 2 sftp -->
+        <div class="mock" data-i="1">
+          <div class="mock__bar mono"><span class="mt on">sftp · nas-01</span><span class="mt">local ⇄ remote</span></div>
+          <div class="two mono">
+            <ul><li class="h">Local · ~/projects</li><li>▸ app</li><li>▸ backups</li><li class="sel">app.tar.gz <em>48 MB</em></li><li>notes.md <em>2 KB</em></li></ul>
+            <b class="arr">⇄</b>
+            <ul><li class="h">Remote · /var/www</li><li>▸ releases</li><li>▸ shared</li><li>index.html <em>644</em></li><li>.env <em>600</em></li></ul>
+          </div>
+          <div class="xfer mono"><span>app.tar.gz → /var/www/releases</span><div class="bar"><i></i></div><b>64%</b></div>
+          <div class="chips2 mono"><span>Permissions</span><b>rw-r--r--</b><span>Remote editor</span><b>index.html</b></div>
+        </div>
+        <!-- 3 rdp -->
+        <div class="mock" data-i="2">
+          <div class="mock__bar mono"><span class="mt on">rdp · win-01</span><span class="mt">vnc · lab-desktop</span><span class="warn">Under active validation</span></div>
+          <div class="desk"><div class="desk__w a"><i></i><i></i><i></i></div><div class="desk__w b"><i></i><i></i></div><div class="desk__task"><span></span><span></span><span></span></div>
+            <svg class="ptr" viewBox="0 0 16 22"><path d="M1 1l12 11H7l4 8-3 1-4-8-3 3z"/></svg></div>
+          <div class="chips2 mono"><span>Engine</span><b>Native</b><span>Protocols</span><b>RDP · VNC</b></div>
+        </div>
+        <!-- 4 hosts -->
+        <div class="mock" data-i="3">
+          <div class="mock__bar mono"><span class="mt on">Hosts</span><span class="mt">Groups</span><span class="newb">New host</span></div>
+          <div class="grp mono"><span>Production <b>3</b></span><span>Staging <b>1</b></span><span>Lab <b>1</b></span><span>Office <b>1</b></span><span>Sandbox <b>0</b></span></div>
+          <div class="hosts">
+            <div><i></i><b>Core switch</b><small class="mono">ssh · operator</small></div><div><i></i><b>Lab desktop</b><small class="mono">vnc · demo</small></div>
+            <div><i></i><b>Remote desktop</b><small class="mono">rdp · demo</small></div><div><i></i><b>Dev workstation</b><small class="mono">ssh · demo</small></div>
+            <div><i></i><b>Edge gateway</b><small class="mono">ssh · operator</small></div><div><i></i><b>Web server</b><small class="mono">ssh · demo</small></div>
+          </div>
+        </div>
+        <!-- 5 vaults -->
+        <div class="mock" data-i="4">
+          <div class="mock__bar mono"><span class="mt on">Vaults</span><span class="mt">Credentials</span></div>
+          <div class="vrows">
+            <div class="on"><span class="vi"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V5a4 4 0 0 1 7-2"/></svg></span><b>Work vault</b><em class="mono">unlocked</em></div>
+            <div><span class="vi"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>Lab vault</b><em class="mono">locked</em></div>
+            <div><span class="vi"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>Personal vault</b><em class="mono">locked</em></div>
+          </div>
+          <div class="chips2 mono"><span>Key</span><b>password-derived</b><span>Credentials</span><b>OS credential store</b></div>
+        </div>
+        <!-- 6 sync -->
+        <div class="mock" data-i="5">
+          <div class="mock__bar mono"><span class="mt on">Synchronization</span><span class="warn">Under validation</span></div>
+          <div class="syncs">
+            <div class="on"><i></i><b>Local only</b><small>Data never leaves this machine</small></div>
+            <div><i></i><b>Google Drive</b><small>Optional integration</small></div>
+            <div><i></i><b>Your Shellumi Server</b><small>Self-hosted</small></div>
+          </div>
+          <div class="flow" aria-hidden="true"><span></span><i></i><span></span></div>
+        </div>
+      </div>
+    </div>
+    <p class="alpha"><span class="tag">Alpha</span> Shellumi is in alpha. Builds are available for multiple platforms, but native interactive acceptance testing and selected remote desktop, onboarding and sync flows remain incomplete. <a href="https://github.com/MJKhaani/Shellumi/blob/main/docs/qa/verification-status.md" target="_blank" rel="noopener">Read verification status ↗</a></p>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="gallery" id="gallery">
+  <div class="gallery__pin">
+    <div class="gallery__head">
+      <div class="shd__top"><span class="shd__no">04</span><span class="shd__name mono">Inside</span><i class="shd__rule"></i><span class="shd__meta mono">Real screenshots</span></div>
+      <h2 class="h2">See the workspace<br><em>in action.</em></h2>
+      <p class="lede">Actual macOS alpha screenshots. Infrastructure identifiers replaced with illustrative values for privacy.</p>
+    </div>
+    <div class="gallery__track" id="gTrack">
+      <figure class="shot"><div class="shot__img"><img src="/gallery/dashboard.webp" alt="Shellumi: Infrastructure dashboard" loading="lazy"></div><figcaption><b>01</b> Infrastructure dashboard</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/hosts.webp" alt="Shellumi: Hosts and groups" loading="lazy"></div><figcaption><b>02</b> Hosts &amp; groups</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/command-palette.webp" alt="Shellumi: Command palette" loading="lazy"></div><figcaption><b>03</b> Command palette — commands, connections and actions from the keyboard.</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/synchronization.webp" alt="Shellumi: Vault synchronization" loading="lazy"></div><figcaption><b>04</b> Vault synchronization</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/graphite-theme.webp" alt="Shellumi: Graphite Dark theme" loading="lazy"></div><figcaption><b>05</b> Graphite Dark — plus a light theme for daytime.</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/terminal-splits.webp" alt="Shellumi: Terminal splits" loading="lazy"></div><figcaption><b>06</b> Terminal splits</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/save-workspace.webp" alt="Shellumi: Saved workspaces" loading="lazy"></div><figcaption><b>07</b> Saved workspaces</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/keys-and-identities.webp" alt="Shellumi: Keys and identities" loading="lazy"></div><figcaption><b>08</b> Keys and identities</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/known-hosts.webp" alt="Shellumi: Known hosts" loading="lazy"></div><figcaption><b>09</b> Known hosts</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/appearance.webp" alt="Shellumi: Appearance settings" loading="lazy"></div><figcaption><b>10</b> Appearance settings</figcaption></figure>
+      <figure class="shot"><div class="shot__img"><img src="/gallery/light-theme.webp" alt="Shellumi: Light theme" loading="lazy"></div><figcaption><b>11</b> Light theme</figcaption></figure>
+    </div>
+    <div class="gallery__ui mono"><span id="gCount">01 / 11</span><div class="gallery__bar"><i id="gBar"></i></div><span>Scroll →</span></div>
+  </div>
+</section>
+
+<!-- ================= DOWNLOAD ================= -->
+<section class="download sec" id="download">
+  <div class="wrap">
+    <div class="shd">
+      <div class="shd__top"><span class="shd__no">05</span><span class="shd__name mono">Get it</span><i class="shd__rule"></i><span class="shd__meta mono">Alpha builds</span></div>
+      <div class="shd__main"><h2 class="h2 split">Download <em>Shellumi.</em></h2><p class="lede">Alpha builds for macOS, Linux and Windows. Free, MIT licensed, no account.</p></div>
+      <span class="shd__ghost" aria-hidden="true">05</span>
+    </div>
+    <div class="dlx">
+      <a class="dlmain" id="dlMain" href="/download/" data-cursor="Download">
+        <svg class="dlmain__bg logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo"/></svg>
+        <span class="dlmain__badge mono"><i></i><span id="dlDetected">Choose your platform</span></span>
+        <span class="dlmain__os" id="dlOsIcon" aria-hidden="true"></span>
+        <span class="dlmain__copy">
+          <b class="dlmain__t" id="dlTitle">Browse desktop builds</b>
+          <span class="dlmain__s mono">Latest compatible build · installation guide</span>
+        </span>
+        <span class="dlmain__go" aria-hidden="true">↗</span>
+      </a>
+      <div class="dlside" id="dlSide"></div>
+      <div class="dlsrc">
+        <p class="mono">Prefer source?</p>
+        <div class="cmdbox mono"><span>$</span><code id="cloneCmd">git clone https://github.com/MJKhaani/Shellumi</code><button type="button" id="cloneCopy" aria-label="Copy clone command">Copy</button></div>
+        <p class="dlsrc__n">Alpha software — <a href="https://github.com/MJKhaani/Shellumi/blob/main/docs/qa/verification-status.md" target="_blank" rel="noopener">verification status ↗</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DONATE ================= -->
+<section class="donate sec" id="donate">
+  <div class="donate__glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="shd">
+      <div class="shd__top"><span class="shd__no">06</span><span class="shd__name mono">Support</span><i class="shd__rule"></i><span class="shd__meta mono">Crypto</span></div>
+      <div class="shd__main"><h2 class="h2 split">Fuel the <em>open source.</em></h2><p class="lede">Shellumi has no subscription and no paywall. Crypto support is planned; verified wallet addresses have not been published yet. You can support development by reporting issues or contributing code.</p></div>
+      <span class="shd__ghost" aria-hidden="true">06</span>
+    </div>
+
+    <div class="dtrust mono" aria-label="Why donate this way">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.200 8-8 9-4.800-1-8-4.500-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg>Direct to wallet — no middleman</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></svg>No account, no sign-up</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Open source, MIT licensed</span>
+    </div>
+
+    <div class="don">
+      <div class="dpanel" id="dpanel">
+        <p class="dlist__h mono" id="assetLabel">Choose a cryptocurrency</p>
+        <div class="dlist" id="coins" role="tablist" aria-labelledby="assetLabel"></div>
+        <div class="dpay" id="wcard" role="tabpanel">
+          <div class="dpay__main">
+            <div class="dpay__side">
+              <div class="dpay__head">
+                <span class="wbadge" id="wBadge" aria-hidden="true"></span>
+                <div class="dpay__id"><h3 id="wName"></h3><p class="mono" id="wNet"></p></div>
+              </div>
+              <p class="dpay__label mono">Wallet address</p>
+              <div class="addr" id="addrView" tabindex="0" aria-label="Wallet address"></div>
+              <div class="dpay__btns">
+                <button class="btn" id="donCopy" type="button" disabled><span>Copy address</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+                <a class="btn btn--ghost" id="walletLink" href="#" hidden><span>Open in wallet</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+              </div>
+            </div>
+            <figure class="qrbox" hidden>
+              <div class="qrbox__frame"><div class="qrbox__qr" id="donQr"></div></div>
+              <figcaption class="qrbox__cap mono">Scan with your wallet app</figcaption>
+            </figure>
+          </div>
+          <div class="dpay__notes">
+            <div><p class="dpay__label mono">Before you send</p><ul class="check" id="wNotes"></ul></div>
+            <div class="alert" id="wWarn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><span></span></div>
+          </div>
+          <p class="don__placeholder mono">Donations are not enabled until the maintainer publishes verified wallet addresses. Do not send funds to placeholders.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="uses">
+      <p class="kicker">Where support goes</p>
+      <div class="uses__grid">
+        <div class="spot"><i>01</i><b>Remote desktop</b><span>Finishing RDP &amp; VNC validation.</span></div>
+        <div class="spot"><i>02</i><b>Sync &amp; recovery</b><span>Hardening Drive and server flows.</span></div>
+        <div class="spot"><i>03</i><b>Every platform</b><span>Native acceptance testing on macOS, Linux and Windows.</span></div>
+        <div class="spot"><i>04</i><b>Docs &amp; care</b><span>Onboarding, docs and maintenance.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPEN SOURCE -->
+<section class="open" aria-labelledby="openTitle">
+  <canvas class="glyph-field" data-glyph-field="open" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="open__body">
+      <svg class="open__logo logo" viewBox="0 0 120 120" width="72" height="72" aria-hidden="true"><use href="#logo"/></svg>
+      <h2 class="open__title" id="openTitle">Built in <em>the open.</em></h2>
+      <p class="lede">Inspect the code, report problems and help shape a free alternative to proprietary infrastructure managers.</p>
+      <div class="hero__cta">
+        <a href="https://github.com/MJKhaani/Shellumi/issues" target="_blank" rel="noopener" class="btn"><span>Join development ↗</span></a>
+        <a href="/docs/" target="_blank" rel="noopener" class="btn btn--ghost"><span>Read the docs</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot__mast" aria-hidden="true">
+    <canvas class="glyph-field" data-glyph-field="footer"></canvas>
+    <div class="wrap foot__display">
+      <div class="foot__word">Shellumi</div>
+    </div>
+  </div>
+  <div class="wrap foot__row">
+    <span class="foot__brand"><svg class="logo" viewBox="0 0 120 120" width="28" height="28" aria-hidden="true"><use href="#logo"/></svg><span>© <span id="yr"></span> Shellumi · MIT licensed</span></span>
+    <nav class="foot__links" aria-label="Footer"><a href="https://github.com/MJKhaani/Shellumi" target="_blank" rel="noopener">GitHub ↗</a><a href="#donate">Donate</a><a href="/download/">Download</a><a href="/docs/">Docs</a><a href="/server/">Server</a><a href="/changelog/">Changelog</a></nav>
+    <a class="foot__top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+
+<!-- COMMAND PALETTE -->
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk__box" role="dialog" aria-modal="true" aria-label="Command palette">
+    <input id="cmdkIn" type="text" placeholder="Type a command…" autocomplete="off" spellcheck="false" aria-label="Search commands">
+    <ul id="cmdkList" role="listbox"></ul>
+    <div class="cmdk__foot mono"><span>↑↓ navigate</span><span>↵ run</span><span>esc close</span></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script defer src="/js/main.js"></script>
+</body>
+</html>

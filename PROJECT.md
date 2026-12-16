@@ -26,3 +26,6 @@ The public server, vault-security and multi-company workflow pages explain the e
 
 ## Platform-aware downloads
 Use the public releases list (including previews), select the highest semantic version containing a matching desktop package or executable per platform/architecture, and prefer the package within that release. Build-time snapshot and live browser refresh share validation and selection logic. Platform hints are processed locally; ambiguous CPU or unsupported OS requires manual selection. Never guess Apple Silicon from a MacIntel user agent or trigger automatic downloads. Daily Pages refresh remains a fallback.
+
+## December 16, 2026 — Supplied landing-page design
+The supplied design supersedes the previous landing-page-specific motion/layout implementation. Keep the Astro/Starlight documentation and existing release selector, architecture and changelog routes. The landing page uses its own CSS and JavaScript, including pinned third-party animation libraries from CDNs; the terminal and topology are illustrative. Preserve original image bytes, reduced-motion support and offline/no-script fallbacks. Crypto support remains disabled until maintainer-approved public addresses are supplied.

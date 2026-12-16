@@ -11,16 +11,21 @@ for (const path of paths) {
 console.log('Verified ' + paths.length + ' built pages and their internal directory links.');
 
 const home = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
-for (const marker of ['matrix-field', 'gateway-diagram', 'gateway-title', 'gateway-description', 'Work vault', 'Lab vault', 'Personal vault', 'matrix-trail', 'feature-icons', 'data-motion="off"', 'ILLUSTRATIVE']) {
-  if (!home.includes(marker)) throw Error('Missing accessible hero visual: ' + marker);
+for (const marker of ['id="topology"', 'id="vstage"', 'Work vault', 'Lab vault', 'Personal vault', 'Conceptual demo', 'id="termIn"', 'id="features"', 'id="cmdk"', 'id="download"', 'id="donate"', 'href="/download/"', 'href="/docs/"', 'href="/css/style.css"', 'src="/js/main.js"', 'donations are not enabled'.toLowerCase()]) {
+  if (!home.toLowerCase().includes(marker.toLowerCase())) throw Error('Missing new homepage element: ' + marker);
 }
-const motionCss = await readFile(new URL('../src/styles/hero-motion.css', import.meta.url), 'utf8');
-for (const marker of ['prefers-reduced-motion:reduce', 'animation-play-state:paused', 'data-in-view="false"', '@keyframes matrix-drift', 'height:calc(100% + var(--trail-height))', 'translateY(100%)', '@keyframes gateway-packet']) {
-  if (!motionCss.includes(marker)) throw Error('Missing motion safeguard: ' + marker);
+const designCss = await readFile(new URL('../dist/css/style.css', import.meta.url), 'utf8');
+const designJs = await readFile(new URL('../dist/js/main.js', import.meta.url), 'utf8');
+for (const marker of ['prefers-reduced-motion:reduce', '.no-motion .gallery__pin']) {
+  if (!designCss.includes(marker)) throw Error('Missing motion safeguard: ' + marker);
 }
-console.log('Verified hero topology markup and motion safeguard declarations (static checks, not browser tests).');
+for (const marker of ["'no-motion'", "if (!hasGSAP || reduce)", "'/download/#' + routes[key]", "if (!selected.addr) return", "COINS.filter(c => c.addr)"]) {
+  if (!designJs.includes(marker)) throw Error('Missing homepage interaction safeguard: ' + marker);
+}
+if (/addr:\s*['"][^'"]+['"]/.test(designJs)) throw Error('Unapproved donation wallet address');
+if (!home.includes('id="donCopy" type="button" disabled') || home.includes('assets/gallery/') || home.includes('assets/icons/')) throw Error('Unsafe donation or unresolved archive asset paths');
+console.log('Verified redesign markup, local assets, reduced-motion fallback, downloads routing and disabled donations (static checks).');
 
-if (home.includes('motion-toggle') || home.includes('Pause animations')) throw Error('Unrequested motion control still present');
 const assets = JSON.parse(await readFile(new URL('../public/icons/manifest.json', import.meta.url),'utf8'));
 for (const [name, info] of Object.entries(assets)) {
   const file = await readFile(new URL('../dist/icons/' + name + '.png', import.meta.url));
@@ -29,7 +34,7 @@ for (const [name, info] of Object.entries(assets)) {
   const sha = createHash('sha1').update('blob ' + file.length + '\0').update(file).digest('hex');
   if (sha !== info.sha) throw Error('Icon differs from upstream: ' + name);
 }
-for (const [page, names] of [['index',['terminal','sftp','rdp','vnc','hosts','vaults','server_sync','local_terminal','google_drive','server']],['download/index',['os_macos','os_linux','os_windows']],['server/index',['server_sync','vaults','server']]]) {
+for (const [page, names] of [['index',[]],['download/index',['os_macos','os_linux','os_windows']],['server/index',['server_sync','vaults','server']]]) {
   const html = await readFile(new URL('../dist/' + page + '.html',import.meta.url),'utf8');
   for (const name of ['shellumi_logo', ...names]) if (!html.includes('/icons/' + name + '.png')) throw Error('Missing local icon ' + name + ' on ' + page);
 }
@@ -42,14 +47,14 @@ console.log('Verified original icon bytes, dimensions, local references, and mot
 const galleryNames = ['hosts','dashboard','terminal-splits','save-workspace','keys-and-identities','known-hosts','command-palette','synchronization','appearance','light-theme','graphite-theme'];
 const galleryAssets = await Promise.all(galleryNames.map(name => readFile(new URL('../dist/gallery/' + name + '.webp', import.meta.url)).catch(error => { if (error.code === 'ENOENT') return null; throw error; })));
 if (galleryAssets.every(Boolean)) {
-  if (!home.includes('id="gallery"') || !home.includes('id="gallery-dialog"') || !home.includes('href="/#gallery"')) throw Error('Gallery navigation or lightbox missing');
+  if (!home.includes('id="gallery"') || !home.includes('id="gTrack"') || !home.includes('href="#gallery"')) throw Error('Gallery navigation or track missing');
   for (const [index, bytes] of galleryAssets.entries()) {
     const name = galleryNames[index];
     if (bytes.toString('ascii', 0, 4) !== 'RIFF' || bytes.toString('ascii', 8, 12) !== 'WEBP') throw Error('Invalid WebP: ' + name);
     if (!home.includes('/gallery/' + name + '.webp')) throw Error('Missing gallery image: ' + name);
   }
   console.log('Verified all 11 screenshot assets and gallery markup.');
-} else if (home.includes('id="gallery"') || home.includes('href="/#gallery"')) {
+} else if (home.includes('id="gallery"') || home.includes('href="#gallery"')) {
   throw Error('Incomplete gallery must remain hidden');
 } else {
   console.log('Gallery awaiting complete sanitized screenshot asset upload.');
