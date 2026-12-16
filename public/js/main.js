@@ -551,12 +551,25 @@ const OS = {
   rise('.uses__grid > div', '.uses__grid');
   rise('.open__body', '.open__body', { y: 24, duration: .7 });
 
-  // gallery horizontal pin
-  const track = $('#gTrack'), dist = () => Math.max(0, track.scrollWidth - innerWidth + 48), shots = $$('.shot').length;
-  const gTween = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.gallery__pin', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .8, invalidateOnRefresh: true, anticipatePin: 1,
-    onUpdate: s => { $('#gBar').style.transform = `scaleX(${s.progress})`; $('#gCount').textContent = String(Math.min(shots, Math.floor(s.progress * shots) + 1)).padStart(2, '0') + ' / ' + String(shots).padStart(2, '0'); } } });
-  $$('.shot__img img').forEach(img => gsap.fromTo(img, { x: 40 }, { x: -40, ease: 'none', scrollTrigger: { trigger: img.parentElement, containerAnimation: gTween, start: 'left right', end: 'right left', scrub: true } }));
-  $$('.shot').forEach(s => s.dataset.cursor = 'Scroll');
+  // Pin only when there is enough viewport space. Short/mobile screens use native horizontal scrolling.
+  const galleryPin = $('.gallery__pin'), track = $('#gTrack'), shots = $$('.shot', track);
+  function galleryProgress(progress) {
+    const value = Math.max(0, Math.min(1, progress));
+    $('#gBar').style.transform = `scaleX(${value})`;
+    $('#gCount').textContent = String(Math.min(shots.length, Math.floor(value * shots.length) + 1)).padStart(2, '0') + ' / ' + String(shots.length).padStart(2, '0');
+  }
+  track.addEventListener('scroll', () => {
+    if (!galleryPin.classList.contains('is-pinned')) galleryProgress(track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth));
+  }, {passive:true});
+  gsap.matchMedia().add('(min-width: 760px) and (min-height: 600px)', () => {
+    galleryPin.classList.add('is-pinned');
+    track.scrollLeft = 0;
+    const dist = () => Math.max(0, track.scrollWidth - galleryPin.clientWidth);
+    gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: galleryPin, start: 'top top', end: () => '+=' + Math.max(1, dist()), pin: true, scrub: .8, invalidateOnRefresh: true, anticipatePin: 1,
+      onUpdate: s => galleryProgress(s.progress) } });
+    return () => { galleryPin.classList.remove('is-pinned'); galleryProgress(0); };
+  });
+  // Never translate individual images inside their clipped frames.
   gsap.to('.hero__inner', { yPercent: 12, opacity: .25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   // Keep the curtain and entrance on one timeline so each frame has a single visual state.

@@ -85,3 +85,6 @@ if (designJs.includes("rdp connect win-01") || designJs.includes("vault unlock w
 for(const name of ["overview","terminal","sftp","rdp","hosts","google-drive","cloud-discovery","workspaces"]) if(!home.includes("/gallery/current-"+name+".webp"))throw Error("Missing current capability image: "+name);
 if(!home.includes('class="mock real-panel real-panel--info real-panel--vault"')||!home.includes('src="/icons/vaults.png"')) throw Error("Missing original vault icon");
 if(home.includes('class="sr-only">Run shellumi-cli')||home.includes('/gallery/dashboard.webp')||home.includes('/gallery/terminal-splits.webp'))throw Error("Obsolete homepage asset or ticker content");
+
+if (!designCss.includes('grid-template-rows:auto minmax(0,1fr) auto') || !designCss.includes('height:100svh;min-height:0;max-height:100svh') || !designJs.includes('(min-width: 760px) and (min-height: 600px)')) throw Error('Gallery viewport fitting or short-screen fallback missing');
+if (designJs.includes('containerAnimation: gTween')) throw Error('Gallery screenshot parallax can clip image content');

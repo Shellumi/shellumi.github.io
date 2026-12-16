@@ -692,3 +692,19 @@ body.past-hero .gridlines{opacity:1}
 @media(max-width:560px){.hero__ticker{padding:10px 12px;font-size:clamp(10px,2.7vw,13px)}}
 /* Updated real application images: keep their own chrome and native aspect. */
 .showcase__frame img{aspect-ratio:1442/902;object-fit:contain}.real-panel__image{overflow:hidden;border-radius:10px}.real-panel--crop .real-panel__image img{object-fit:cover;object-position:center top}.real-panel--vault .real-panel__icon{max-width:128px;width:128px;height:auto}.real-panel--vault a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}.shot__img img{display:block;object-fit:contain;transform:none}
+
+/* Gallery: the pinned frame must fit the viewport, including its captions and controls. */
+.gallery__pin{min-height:0;gap:24px;padding:24px 0 40px;overflow:visible}
+.gallery__head .shd__top{margin-bottom:18px}.gallery__head .h2{font-size:clamp(34px,4.6vw,64px);line-height:1.04}.gallery__head .lede{max-width:none;margin-top:12px;font-size:clamp(15px,1.3vw,18px)}
+.gallery__track{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:thin;padding-bottom:10px;align-items:flex-start}
+.shot{width:min(78vw,800px);min-width:0;scroll-snap-align:center}.shot__img img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;transform:none!important;display:block}.shot figcaption{margin-top:10px;line-height:1.4}
+.gallery__pin.is-pinned{height:100svh;min-height:0;max-height:100svh;padding:88px 0 24px;gap:18px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;justify-content:stretch;align-items:stretch}
+.gallery__pin.is-pinned .gallery__track{width:max-content;max-width:none;min-height:0;height:100%;overflow:visible;padding-bottom:0;scroll-snap-type:none;align-items:stretch}
+.gallery__pin.is-pinned .shot{width:min(72vw,800px,max(260px,calc((100svh - 260px)*1.6)));height:100%;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:8px;scroll-snap-align:none}
+.gallery__pin.is-pinned .shot__img{min-height:0;flex:0 1 auto;display:flex;align-items:center;justify-content:center;box-shadow:none}
+.gallery__pin.is-pinned .shot__img img{width:100%;height:auto;max-height:100%;object-fit:contain;aspect-ratio:auto;min-height:0}
+.gallery__pin.is-pinned .shot figcaption{flex:none;margin:0;max-width:none}
+.gallery__pin.is-pinned .gallery__ui{align-self:end}
+@media(max-height:740px){.gallery__pin.is-pinned{padding:80px 0 16px;gap:12px}.gallery__pin.is-pinned .gallery__head .shd__top{margin-bottom:10px}.gallery__pin.is-pinned .gallery__head .h2{font-size:clamp(30px,4vw,48px)}.gallery__pin.is-pinned .gallery__head .lede{margin-top:8px;font-size:14px}}
+.no-motion .gallery__pin{overflow:visible;min-height:0}
+@media(max-width:759px){.gallery__pin{gap:20px}.shot{width:84vw}}
