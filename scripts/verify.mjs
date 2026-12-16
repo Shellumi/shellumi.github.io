@@ -94,5 +94,8 @@ if (!designJs.includes('ghost.textContent = version ? version[1].padStart') || !
 
 for(const marker of ['id="gPrev"','id="gNext"','data-lenis-prevent-horizontal']) if(!home.includes(marker))throw Error('Missing native gallery navigation: '+marker);
 
-if(!designJs.includes('galleryTrack.scrollLeft = fraction * galleryRange') || !designCss.includes('.gallery--scroll .gallery__pin{position:sticky') || !designCss.includes('grid-template-rows:auto minmax(0,1fr) auto') || !designCss.includes('gallery__track::-webkit-scrollbar{display:none}'))throw Error('Missing vertical-to-horizontal gallery or viewport constraints');
+if(!designJs.includes('galleryTrack.scrollLeft = fraction * galleryRange') || !designCss.includes('.gallery--scroll .gallery__pin{position:sticky') || !designCss.includes('grid-template-rows:auto auto auto') || !designCss.includes('gallery__track::-webkit-scrollbar{display:none}'))throw Error('Missing vertical-to-horizontal gallery or viewport constraints');
 if(designJs.includes("addEventListener('wheel'") || designJs.includes('trigger: galleryPin'))throw Error('Gallery must not hijack wheel input or use ScrollTrigger pinning');
+
+if (!designCss.includes('aspect-ratio:16/10') || !designCss.includes('object-fit:cover;object-position:center center') || !designJs.includes('Math.min(520, galleryTrack.clientWidth * .32, available * 1.6)')) throw Error('Gallery must use a unified compact centered crop');
+if (!designCss.includes('padding:88px 0 max(40px,calc(env(safe-area-inset-bottom) + 24px))') || !designCss.includes('align-content:center')) throw Error('Gallery controls need viewport clearance');

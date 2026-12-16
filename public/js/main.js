@@ -564,9 +564,15 @@ const OS = {
     gallery.style.removeProperty('--gallery-height');
     galleryTrack.style.removeProperty('--gallery-card-width');
     if (active) {
-      // The sticky element has a definite viewport height and three bounded rows.
-      // Measure the screenshot row after the header and controls have taken their space.
-      const cardWidth = Math.max(1, Math.min(780, galleryTrack.clientWidth * .78, (galleryTrack.clientHeight - 36) * 1.6));
+      // Fit one shared 16:10 frame to the smallest available space, not the height of the track.
+      const pinStyle = getComputedStyle(galleryPin);
+      const verticalPadding = parseFloat(pinStyle.paddingTop) + parseFloat(pinStyle.paddingBottom);
+      const gaps = 2 * parseFloat(pinStyle.rowGap);
+      const headingHeight = $('.gallery__head', galleryPin).offsetHeight;
+      const controlsHeight = $('.gallery__ui', galleryPin).offsetHeight;
+      const captionReserve = 50;
+      const available = galleryPin.clientHeight - verticalPadding - gaps - headingHeight - controlsHeight - captionReserve;
+      const cardWidth = Math.max(1, Math.floor(Math.min(520, galleryTrack.clientWidth * .32, available * 1.6)));
       galleryTrack.style.setProperty('--gallery-card-width', cardWidth + 'px');
       galleryRange = galleryLimit();
       galleryTravel = Math.ceil(galleryRange / gallerySpeed);
